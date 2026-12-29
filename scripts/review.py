@@ -4,22 +4,24 @@ from pathlib import Path
 from PIL import Image
 
 world = "m2" in sys.argv
-if "m3a" in sys.argv or "m3b" in sys.argv:
+if any(key in sys.argv for key in ("m3a","m3b","m3c")):
     import json
-    swamp = "m3b" in sys.argv
-    root = Path("artifacts/screenshots") / ("m3b-hither" if swamp else "m3a-carnival")
+    stage, folder, w, budget = next(row for row in (
+        ("m3a", "carnival", 480, 221000), ("m3b", "hither", 416, 132000),
+        ("m3c", "thither", 352, 80000)) if row[0] in sys.argv)
+    root = Path("artifacts/screenshots") / f"{stage}-{folder}"
     names = list(json.loads((root / "report.json").read_text())["readings"])
-    w, h = (416, 234) if swamp else (480, 270)
+    h = w * 9 // 16
     sheet = Image.new("RGB", (w * 4, h * ((len(names) + 3) // 4)), "#112331")
     for i, name in enumerate(names):
         with Image.open(root / f"{name}.jpg") as im:
             im.thumbnail((w, h))
             sheet.paste(im, (w * (i % 4), h * (i // 4)))
-    out = Path("artifacts/review") / f"{'m3b' if swamp else 'm3a'}-{int(sys.argv[1])}.webp"
+    out = Path("artifacts/review") / f"{stage}-{int(sys.argv[1])}.webp"
     out.parent.mkdir(parents=True, exist_ok=True)
-    for quality in range(60, 0, -5):
+    for quality in range(60, -1, -5):
         sheet.save(out, quality=quality)
-        if out.stat().st_size < (132000 if swamp else 221000):
+        if out.stat().st_size < budget:
             break
     print(out, sheet.size, out.stat().st_size)
     sys.exit()

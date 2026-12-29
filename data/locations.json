@@ -535,7 +535,7 @@
         "maps/more-others-Maps/Maps JPG Grid 100ppi/3-01 Thither Fairy Ring Uncorrupted 20x16.jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/3-02 Thither Fairy Ring Corrupted 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "grandfather",
@@ -547,7 +547,7 @@
         "maps/free_Thither/free_Thither_Grandfather_Tree(22x22).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/3-07 Thither Grandfather Tree 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "nib",
@@ -560,7 +560,7 @@
         "maps/free_Thither/free_Thither_Nibs_cave_inside(20x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/3-10 Thither Nibs Cave 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "oak",
@@ -572,7 +572,7 @@
         "maps/free_Thither/free_Thither_Little_Oak(25x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/3-11 Thither Little Oak 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "pool",
@@ -588,7 +588,7 @@
         "maps/free_Thither/free_Thither_Wayward_Pool_full_lit(73x20).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/3-12 Thither Wayward Pool 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "loomlurch",
@@ -604,7 +604,7 @@
         "maps/巫光之外的荒野：模组地图/062-map-3.2-loomlurch.jpg",
         "maps/巫光之外的荒野：模组地图/063-map-3.2-loomlurch-player.jpg"
       ],
-      "status": "indexed",
+      "status": "verified",
       "alias": "织暗树屋",
       "rooms": {
         "L1": {
