@@ -3,9 +3,11 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 import { checkCottage } from './check-cottage.mjs'
+import { checkWorld } from './check-world.mjs'
 
 const basic = process.argv.includes('m0')
-const dir = `artifacts/screenshots/${basic ? 'm0' : 'm1-bavlorna'}`
+const world = process.argv.includes('m2')
+const dir = `artifacts/screenshots/${basic ? 'm0' : world ? 'm2-world' : 'm1-bavlorna'}`
 await mkdir(dir, {recursive: true})
 const server = await preview({preview: {host: '127.0.0.1', port: 4180}})
 const errors = []
@@ -18,7 +20,7 @@ try {
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
   page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`) })
   page.on('requestfailed', r => errors.push(r.url()))
-  await page.goto(`${server.resolvedUrls.local[0]}?check&step${basic ? '&stage=m0' : ''}`)
+  await page.goto(`${server.resolvedUrls.local[0]}?check&step&stage=${basic ? 'm0' : world ? 'm2' : 'm1'}`)
   await page.waitForFunction(() => window.sandbox)
   async function sample() {
     return page.evaluate(() => {
@@ -43,6 +45,11 @@ try {
     await page.screenshot({path: `${dir}/${name}.jpg`, quality: 91})
     console.log(name, info.calls, info.triangles, info.geometries, info.textures, info.range)
   }
+  if(world){
+    const trips=await checkWorld(page,sample,snap)
+    assert.deepEqual(errors, [])
+    if(!process.argv.includes('smoke')) await writeFile(`${dir}/report.json`,JSON.stringify({readings,errors,trips,retiredCollected:true},null,2))
+  }else{
   if (basic) {
     await snap('orbit')
     await page.getByTitle('等距沙盘').click()
@@ -111,6 +118,7 @@ try {
   }
   assert.deepEqual(errors, [])
   await writeFile(`${dir}/report.json`, JSON.stringify({readings, errors, reloads: 4, retiredCollected: true}, null, 2))
+  }
 } finally {
   if (errors.length) console.error(errors)
   await browser?.close()

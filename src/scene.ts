@@ -8,6 +8,8 @@ export interface Stage {
   scene: T.Scene
   grid: T.GridHelper
   home: Shot
+  floor?: () => number
+  setFloor?: (level:number) => void
   mount?(rig: import('./camera').Rig): void
   update(time: number, camera: T.Camera, publicView: boolean): void
   dispose?(): void

@@ -1,6 +1,6 @@
 # WitchlightAstra · 2026-12-30
 
-**M0、M1 通过。下一步 M2 棱境全境与转场。** 默认加载小屋，`?stage=m0` 为测试星仪。五章 41 处核心地点、128 个编号区域、179 张图与 4 份尺寸说明均已索引。PDF 页号从 1 起，中文以书签为准，路线图异名保留在 alias。grid 是图格数，未标定的地图为 null，不能按默认五尺套用。
+**M0、M1、M2 通过。下一步 M3a 巫光嘉年华。** 默认加载棱境全图，`#bavlorna` 可直接打开小屋，`?stage=m0` 为测试星仪。五章 41 处核心地点、128 个编号区域、179 张图与 4 份尺寸说明均已索引。PDF 页号从 1 起，中文以书签为准，路线图异名保留在 alias。grid 是图格数，未标定的地图为 null，不能按默认五尺套用。
 
 - WSL 在本目录运行 `npm run dev`。当前使用本机已有包的未跟踪链接，不曾联网安装。新环境需手动 `npm install`、`npx playwright install chromium`；仅重新索引需要 `python3 -m pip install pymupdf Pillow` 和 `npm run index`。
 - M0 的 `npm run build` 通过，571916 字节，主包体积提示，未包含 Reference；开发服务直取资料返回 403。`npm run screenshots -- m0` 针对最新 dist。M0 见 `artifacts/screenshots/m0/{orbit,iso,mobile}.jpg`、`report.json`。
@@ -13,3 +13,11 @@
 - `npm run build` 通过，626984 字节，主包体积提示，未包含 Reference。`npm run screenshots` 通过，`artifacts/screenshots/m1-bavlorna/` 有 overview、close、rear、shore、first、second、attic、flood、workshop、dining、hoard（1920×1080）和 mobile（390×844）JPG 及 report.json。
 - 六轮用本地拼图检查所有生成视图，见 `artifacts/review/m1-1.jpg` 至 `m1-6.jpg`。前三轮调整倒影、曲瓦、圆窗、井水、雾、曲撑、墙帽穿板、垂藤和灯饰。后三轮核查背面和室内，改叶簇、补天花板、重做柳条马头、沙漏柜、餐厅和铜蛙，调整水梯开孔及外梯；第五轮移动端截图前发现复选框阻断穿墙按键，第六轮已修复并全量复验。
 - Chromium SwiftShader 主视角主通道 87 次绘制、501626 三角面（不含倒影和阴影），0 控制台错误、0 请求失败。房号实测 6/11/2，玩家模式 0。对图、导出隔离、墙体与门洞测试通过。四轮重载并切网格后维持 17 几何、4 纹理，旧舞台、场景与网格弱引用均已回收。未验证真实显卡帧率或长期内存。
+
+## M2 棱境
+
+- 依据 PDF 55–63、98–101、131–132、167–168 与 036、037、054、072 图。北向上、西他境、东彼境、南此境，心愿宫在交界。总览地图按英里图相对位置做艺术压缩，纵向与地标比例夸张，不用于五尺测距。嘉年华以镜门表示，不是棱境内的第四块土地。
+- 点击小屋标签或目录进入独立场景，地球按钮或 Home 返回全境。目录按章节折叠、搜索中英文和别名、本地收藏；URL 保存视角、相机模式和楼层，不保存 GM 设置。目录里的“区域定位”“缩景定位”不代表已完成高精度地点，目前只有小屋有独立实景。
+- `npm run build` 通过，654923 字节，主包体积提示，未包含 Reference。`npm run screenshots -- m2` 通过；两轮合计 18 张均已看图，第二轮调整远景雾、地平线、手机标签、桥拱、镜门旋涡、山脊与河岸。`artifacts/screenshots/m2-world/` 有 overview、oblique、directory、yon、thither、palace、hither、carnival、mobile 及 report.json，拼图 `artifacts/review/m2-{1,2}.jpg`。
+- Chromium SwiftShader 全景主通道 20 次绘制、310716 三角面，冷启动 14 几何、2 纹理；转场预热后四轮往返，全境 15/3，小屋 17/4，八次旧场景、舞台与网格弱引用均已回收。控制台和请求错误均为 0。另实测非步进开发服务点击、三楼刷新恢复、返回全境。未验证硬件帧率和长期堆占用。
+- M3a 前需读第一章场地全文与 015、free_ch1 图，校准园区和分区坐标后再建模。本轮内嵌审图已满 6 张，任务累计 12 张、6555529 字节；后续应优先使用小尺寸拼图。

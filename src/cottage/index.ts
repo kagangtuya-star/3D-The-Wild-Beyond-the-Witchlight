@@ -128,6 +128,8 @@ export function create(renderer:T.WebGLRenderer):Stage {
   setFloor(0)
   return {
     scene,grid:lines,title:'巴弗洛娜的小屋',subtitle:"此境 · Bavlorna’s Cottage",home:views.overview,
+    floor:()=>cut,
+    setFloor(n){buttons[n]?.click()},
     mount(rig){
       document.body.append(panel)
       rigRef=rig

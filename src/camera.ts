@@ -15,6 +15,7 @@ export class Rig {
   mode: Mode = 'orbit'
   keys = new Set<string>()
   surface?: WalkSurface
+  framing = 1.03
   private footHeight = 1.65
   private height = 10
   private origin!: Shot
@@ -74,7 +75,7 @@ export class Rig {
       this.footHeight = this.surface ? eye.y : 1.65
       eye.y = this.footHeight
     } else if (shot === this.origin) {
-      eye.sub(target).multiplyScalar(Math.max(1, 1.03 * innerHeight / innerWidth)).add(target)
+      eye.sub(target).multiplyScalar(Math.max(1, this.framing * innerHeight / innerWidth)).add(target)
     }
     this.resize()
     this.camera.lookAt(target)
@@ -83,6 +84,27 @@ export class Rig {
       this.controls.update()
       this.controls.enableDamping = true
     }
+  }
+
+  snapshot(){
+    const target=this.controls.enabled ? this.controls.target :
+      this.camera.getWorldDirection(new T.Vector3()).add(this.camera.position)
+    return [this.mode,...this.camera.position.toArray().map(n=>n.toFixed(3)),...target.toArray().map(n=>n.toFixed(3)),this.camera.zoom.toFixed(3)].join(',')
+  }
+
+  restore(value:string){
+    const [mode,...parts]=value.split(',')
+    const coords=parts.map(Number)
+    if(!['orbit','iso','fly','walk'].includes(mode)||coords.length!==7||coords.some(n=>!Number.isFinite(n)||Math.abs(n)>640)) return
+    if(mode==='walk'&&!this.surface) return
+    this.view(mode as Mode)
+    this.camera.position.fromArray(coords)
+    this.controls.target.fromArray(coords,3)
+    if(mode==='walk') this.camera.position.y=this.footHeight
+    if(mode==='iso') this.camera.zoom=T.MathUtils.clamp(coords[6],.05,100)
+    this.camera.lookAt(this.controls.target)
+    this.camera.updateProjectionMatrix()
+    if(this.controls.enabled) this.controls.update()
   }
 
   tick(dt: number) {

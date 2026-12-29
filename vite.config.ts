@@ -1,7 +1,12 @@
 import { defineConfig } from 'vite'
+import { readFileSync } from 'node:fs'
+
+const catalogue = JSON.parse(readFileSync('data/locations.json','utf8')).locations
+  .map(({id,chapter,zh,en,alias})=>({id,chapter,zh,en,alias}))
 
 export default defineConfig({
   base: './',
+  define: { __PLACES__: JSON.stringify(catalogue) },
   publicDir: false,
   server: {
     fs: { deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml',

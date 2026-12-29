@@ -11,6 +11,8 @@ import crest from 'lucide-static/icons/compass.svg?raw'
 import stats from 'lucide-static/icons/activity.svg?raw'
 import { Rig, type Mode } from './camera'
 import { Scenes } from './scene'
+import { atlas, focusShot, places } from './atlas'
+import { veil } from './world/sky'
 import './style.css'
 
 const canvas = document.querySelector('canvas')!
@@ -23,6 +25,18 @@ const stages = new Scenes()
 const nav = document.querySelector('nav')!
 const tools = document.querySelector('aside')!
 const output = document.querySelector('output')!
+const params = new URLSearchParams(location.search)
+const basic=params.get('stage')==='m0'
+const directory=basic?undefined:atlas(id=>void travel(id))
+const mist=veil()
+let current='',busy=false
+let lastView=''
+let queued: string|undefined
+function route(){
+  const id=location.hash.slice(1).split('?')[0]
+  return basic?'m0':places.some(p=>p.id===id)?id:params.get('stage')==='m1'?'bavlorna':'prismeer'
+}
+const world=(id:string)=>id!=='bavlorna'&&id!=='m0'
 document.querySelector('#crest')!.innerHTML = crest
 
 function button(parent: HTMLElement, label: string, icon: string, action: () => void) {
@@ -38,7 +52,10 @@ const modes = { orbit, iso, fly, walk }
 const labels = { orbit: '轨道观察', iso: '等距沙盘', fly: '自由飞行', walk: '地面漫游' }
 function view(mode: Mode) {
   rig.view(mode)
-  nav.querySelectorAll('button').forEach(el => el.ariaPressed = String(el.title === labels[mode]))
+  markView()
+}
+function markView(){
+  nav.querySelectorAll('button').forEach(el => el.ariaPressed = String(el.title === labels[rig.mode]))
 }
 for (const mode of Object.keys(modes) as Mode[]) {
   button(nav, labels[mode], modes[mode], () => view(mode))
@@ -63,9 +80,12 @@ button(tools, '隐藏界面', hide, () => document.body.classList.add('clean'))
 canvas.addEventListener('dblclick', () => document.body.classList.remove('clean'))
 function keydown(e: KeyboardEvent) {
   if (e.repeat || e.ctrlKey || e.metaKey) return
+  if(e.code==='Escape') directory?.close()
+  if(e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || busy) return
   if (e.code === 'KeyH') document.body.classList.toggle('clean')
   if (e.code === 'Escape') document.body.classList.remove('clean')
-  if (e.code === 'Home' || e.code === 'KeyF') view('orbit')
+  if (e.code === 'Home' && !basic) void travel('prismeer')
+  if (e.code === 'KeyF'||(basic&&e.code==='Home')) view('orbit')
 }
 function resize() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75))
@@ -76,24 +96,103 @@ window.addEventListener('resize', resize)
 window.addEventListener('keydown', keydown)
 resize()
 
-async function load() {
-  const stage = await stages.load(async () => location.search.includes('stage=m0')
-    ? (await import('./stage')).create() : (await import('./cottage')).create(renderer))
+function saveView(){
+  if(basic||busy||!current) return
+  const hash=`#${current}?floor=${stages.current?.floor?.()??0}&view=${rig.snapshot()}`
+  if(hash!==lastView){
+    history.replaceState(null,'',hash)
+    lastView=hash
+  }
+}
+async function load(id=route(),restore=false) {
+  const stage = await stages.load(async () => basic ? (await import('./stage')).create()
+    : world(id)? (await import('./world')).create(id=>void travel(id)) : (await import('./cottage')).create(renderer))
   if (!stage) return
+  current=id
+  renderer.shadowMap.needsUpdate=true
+  document.body.classList.toggle('world',world(id))
   document.querySelector('h1')!.textContent = stage.title
   document.querySelector('small')!.textContent = stage.subtitle
-  rig.setHome(stage.home)
-  view('orbit')
+  rig.framing=id==='prismeer'?1.37:1.03
+  rig.setHome(world(id)&&id!=='prismeer'?focusShot(id):stage.home)
   stage.mount?.(rig)
+  if(restore){
+    const query=new URLSearchParams(location.hash.split('?')[1])
+    const floor=Number(query.get('floor'))
+    if(floor) stage.setFloor?.(floor)
+    rig.restore(query.get('view')??'')
+  }
+  markView()
   gridButton.ariaPressed = 'false'
 }
+let cloud=0
+const stepped=params.has('check') && params.has('step')
+function animate(duration:number,frame:(t:number)=>void){
+  return new Promise<void>(resolve=>{
+    const start=performance.now()
+    function tick(ms:number){
+      const t=T.MathUtils.clamp((ms-start)/duration,0,1)
+      frame(t*t*(3-2*t))
+      if(stepped) draw(ms)
+      if(t<1) requestAnimationFrame(tick)
+      else resolve()
+    }
+    requestAnimationFrame(tick)
+  })
+}
+async function travel(id:string,restore=false){
+  if(basic||!stages.current) return
+  if(busy){queued=location.hash;return}
+  if(!restore) saveView()
+  busy=true
+  directory?.close()
+  document.body.classList.add('travelling')
+  const from=rig.camera.position.clone(),target=rig.controls.target.clone()
+  const focus=new T.Vector3(...(world(current)&&id!=='prismeer'?focusShot(id).target:stages.current.home.target))
+  const eye=from.clone().sub(target).normalize().multiplyScalar(world(id)?18:5).add(focus)
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  rig.controls.enabled=false
+  try{
+    await animate(reduced?1:710,t=>{
+      cloud=Math.min(1,t*1.18)
+      rig.camera.position.lerpVectors(from,eye,t)
+      rig.camera.lookAt(rig.controls.target.lerpVectors(target,focus,t))
+    })
+    if(world(current)&&world(id)&&!restore){
+      current=id
+      rig.framing=id==='prismeer'?1.37:1.03
+      rig.setHome(id==='prismeer'?stages.current.home:focusShot(id))
+      markView()
+    }else await load(id,restore)
+    const landing=rig.camera.position.clone()
+    const origin=landing.clone().lerp(rig.controls.target,world(id)?.28:-.25)
+    await animate(reduced?1:650,t=>{
+      cloud=1-t
+      rig.camera.position.lerpVectors(origin,landing,t)
+    })
+    if(!restore&&!queued) history.pushState(null,'',`#${id}`)
+    lastView=''
+  }finally{
+    cloud=0
+    busy=false
+    rig.controls.enabled=rig.mode==='iso'||rig.mode==='orbit'
+    document.body.classList.remove('travelling')
+    if(queued!==undefined){queued=undefined;void travel(route(),true)}
+    else saveView()
+  }
+}
+const back=()=>void travel(route(),true)
+window.addEventListener('popstate',back)
 let last = 0, frames = 0, start = 0
+let lastSync=0
 function draw(ms: number) {
   const stage = stages.current!
-  rig.tick(Math.min(0.1, (ms - last) / 1000))
+  if(!busy) rig.tick(Math.min(0.1, (ms - last) / 1000))
   last = ms
   stage.update(ms / 1000, rig.camera, document.body.classList.contains('clean'))
   renderer.render(stage.scene, rig.camera)
+  if(cloud>0) mist.draw(renderer,cloud)
+  if(ms-lastSync>350){saveView();lastSync=ms}
   frames++
   if (ms - start > 750) {
     const {render, memory} = renderer.info
@@ -102,14 +201,16 @@ function draw(ms: number) {
     frames = 0
   }
 }
-load().then(() => {
-  const params = new URLSearchParams(location.search)
-  if (params.has('check')) Object.assign(window, {sandbox: {renderer, rig, stages, load, draw}})
-  if (!params.has('check') || !params.has('step')) renderer.setAnimationLoop(draw)
+load(route(),true).then(() => {
+  if (params.has('check')) Object.assign(window, {sandbox: {renderer, rig, stages, load, draw, travel, saveView}})
+  if (!stepped) renderer.setAnimationLoop(draw)
 })
 if (import.meta.hot) import.meta.hot.dispose(() => {
   window.removeEventListener('resize', resize)
   window.removeEventListener('keydown', keydown)
+  window.removeEventListener('popstate',back)
+  directory?.dispose()
+  mist.dispose()
   renderer.setAnimationLoop(null)
   stages.dispose()
   rig.dispose()
