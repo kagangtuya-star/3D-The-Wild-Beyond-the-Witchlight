@@ -1460,6 +1460,7 @@
         84,
         76
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         100.0,
         100.0
@@ -3333,14 +3334,30 @@
         4200,
         5700
       ],
-      "grid": null
+      "grid": [
+        42,
+        57
+      ],
+      "feetPerCell": 10,
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
     },
     "maps/巫光之外的荒野：模组地图/045-map-2.3-downfall-player.jpg": {
       "pixels": [
         4200,
         5700
       ],
-      "grid": null
+      "grid": [
+        42,
+        57
+      ],
+      "feetPerCell": 10,
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
     },
     "maps/巫光之外的荒野：模组地图/049-map-2.4-bavlornas-cottage.jpg": {
       "pixels": [

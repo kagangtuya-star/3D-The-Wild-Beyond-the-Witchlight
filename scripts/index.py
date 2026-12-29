@@ -77,11 +77,14 @@ def scan_maps():
         grid = list(map(int, match.groups())) if match else None
         if "Carnival_inside" in file.name:
             grid = [178, 198]  # 8900 x 9900 at 50 px, not the Roll20 room size
-        if file.name.startswith(("049-map-2.4-", "050-map-2.4-")):
+        town_sheet = file.name.startswith(("044-map-2.3-", "045-map-2.3-"))
+        if town_sheet or file.name.startswith(("049-map-2.4-", "050-map-2.4-")):
             grid = [42, 57]
         maps[path] = dict(pixels=[w, h], grid=grid)
-        if "bavlornas" in file.name.lower():
-            maps[path]["feetPerCell"] = 5  # Map 2.4 scale bar, aligned VTT copies
+        if town_sheet:
+            maps[path]["feetPerCell"] = 10  # Map 2.3 includes the illustration above town.
+        elif file.name == "free_Hither_Downfall(84x76).jpg" or "bavlornas" in file.name.lower():
+            maps[path]["feetPerCell"] = 5  # Town VTT doubles the lower 42 x 38 cells.
         if grid:
             maps[path]["pixelsPerCell"] = [round(w / grid[0], 3), round(h / grid[1], 3)]
     assert len(maps) == 179 and len(notes) == 4, (len(maps), len(notes))
