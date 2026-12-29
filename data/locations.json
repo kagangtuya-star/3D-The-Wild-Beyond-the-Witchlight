@@ -3456,14 +3456,28 @@
         4200,
         5700
       ],
-      "grid": null
+      "grid": [
+        42,
+        57
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
     },
     "maps/巫光之外的荒野：模组地图/082-map-4.2-motherhorn-player.jpg": {
       "pixels": [
         4200,
         5700
       ],
-      "grid": null
+      "grid": [
+        42,
+        57
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
     },
     "maps/巫光之外的荒野：模组地图/091-map-5.1-palace-lower.jpg": {
       "pixels": [
