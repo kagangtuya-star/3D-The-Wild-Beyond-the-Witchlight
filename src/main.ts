@@ -15,6 +15,9 @@ import './style.css'
 
 const canvas = document.querySelector('canvas')!
 const renderer = new T.WebGLRenderer({canvas, antialias: true})
+renderer.shadowMap.enabled = true
+renderer.shadowMap.type = T.PCFShadowMap
+renderer.shadowMap.autoUpdate = false
 const rig = new Rig(canvas)
 const stages = new Scenes()
 const nav = document.querySelector('nav')!
@@ -72,12 +75,14 @@ window.addEventListener('keydown', keydown)
 resize()
 
 async function load() {
-  const stage = await stages.load(async () => (await import('./stage')).create())
+  const stage = await stages.load(async () => location.search.includes('stage=m0')
+    ? (await import('./stage')).create() : (await import('./cottage')).create(renderer))
   if (!stage) return
   document.querySelector('h1')!.textContent = stage.title
   document.querySelector('small')!.textContent = stage.subtitle
   rig.setHome(stage.home)
   view('orbit')
+  stage.mount?.(rig)
   gridButton.ariaPressed = 'false'
 }
 let last = 0, frames = 0, start = 0
@@ -96,10 +101,9 @@ function draw(ms: number) {
   }
 }
 load().then(() => {
-  renderer.setAnimationLoop(draw)
-  if (new URLSearchParams(location.search).has('check')) {
-    Object.assign(window, {sandbox: {renderer, rig, stages, load}})
-  }
+  const params = new URLSearchParams(location.search)
+  if (params.has('check')) Object.assign(window, {sandbox: {renderer, rig, stages, load, draw}})
+  if (!params.has('check') || !params.has('step')) renderer.setAnimationLoop(draw)
 })
 if (import.meta.hot) import.meta.hot.dispose(() => {
   window.removeEventListener('resize', resize)

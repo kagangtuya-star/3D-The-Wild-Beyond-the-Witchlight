@@ -3,7 +3,8 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 
-const dir = 'artifacts/screenshots/m0'
+const basic = process.argv.includes('m0')
+const dir = `artifacts/screenshots/${basic ? 'm0' : 'm1-bavlorna'}`
 await mkdir(dir, {recursive: true})
 const server = await preview({preview: {host: '127.0.0.1', port: 4180}})
 const errors = []
@@ -16,12 +17,13 @@ try {
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
   page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`) })
   page.on('requestfailed', r => errors.push(r.url()))
-  await page.goto(`${server.resolvedUrls.local[0]}?check`)
+  await page.goto(`${server.resolvedUrls.local[0]}?check&step${basic ? '&stage=m0' : ''}`)
   await page.waitForFunction(() => window.sandbox)
   async function sample() {
     return page.evaluate(() => {
-      const { renderer, rig, stages } = window.sandbox
-      renderer.render(stages.current.scene, rig.camera)
+      const { renderer, draw } = window.sandbox
+      window.frameTime=(window.frameTime ?? 0)+360
+      draw(window.frameTime)
       const gl = renderer.getContext()
       const debug = gl.getExtension('WEBGL_debug_renderer_info')
       const ctx = document.createElement('canvas').getContext('2d')
@@ -37,28 +39,75 @@ try {
     assert(info.range > 50 && info.triangles > 0, `Empty canvas: ${name}`)
     readings[name] = info
     await page.screenshot({path: `${dir}/${name}.jpg`, quality: 91})
-    console.log(name, info)
+    console.log(name, info.calls, info.triangles, info.geometries, info.textures, info.range)
   }
-  await snap('orbit')
-  await page.getByTitle('等距沙盘').click()
-  await page.getByTitle('五尺网格').click()
-  await snap('iso')
-  assert.notEqual(readings.orbit.sum, readings.iso.sum)
+  if (basic) {
+    await snap('orbit')
+    await page.getByTitle('等距沙盘').click()
+    await page.getByTitle('五尺网格').click()
+    await snap('iso')
+    assert.notEqual(readings.orbit.sum, readings.iso.sum)
+  } else {
+    const cuts = {first: 1, second: 2, attic: 3}
+    for(const name of ['overview','close','shore','first','second','attic','flood']) {
+      if (cuts[name]) {
+        await page.getByRole('button',{name:`${cuts[name]}F`}).click()
+        if(name==='first') {
+          await page.getByTitle('环境与展示').click()
+          await page.locator('#gm').check()
+          await page.getByTitle('环境与展示').click()
+        }
+      }
+      if(name==='flood') {
+        await page.getByTitle('环境与展示').click()
+        await page.locator('#gm').uncheck()
+        await page.getByTitle('环境与展示').click()
+        await sample()
+        assert.equal(await page.locator('#cottage span:visible').count(),0)
+        await page.getByTitle('完整外观').click()
+      }
+      await page.evaluate(name => {
+        const change = (id, value) => {
+          const control = document.getElementById(id)
+          if (id==='gm') control.checked=value
+          else control.value=value
+          control.dispatchEvent(new Event('input',{bubbles:true}))
+        }
+        change('time', ['first','second','attic','close'].includes(name)?'白昼':'黄昏')
+        change('tide', name==='flood' ? '.5' : '0')
+        if(['close','shore','flood'].includes(name)) window.pose(name)
+      },name)
+      await snap(name)
+      const labels = await page.locator('#cottage span:visible').count()
+      assert.equal(labels, ({first:6,second:11,attic:2})[name] ?? 0)
+    }
+  }
   await page.setViewportSize({width: 390, height: 844})
-  await page.getByTitle('复位视角').click()
-  await page.getByTitle('五尺网格').click()
+  await page.evaluate(()=>window.sandbox.load())
+  async function toggleGrid(){
+    await page.getByTitle('五尺网格').click()
+    const gridInfo=await sample()
+    await page.getByTitle('五尺网格').click()
+    const info=await sample()
+    assert.equal(gridInfo.calls,info.calls+1)
+    return info
+  }
+  await toggleGrid()
   await snap('mobile')
   assert.notEqual((await sample()).sum, readings.mobile.sum)
   for (let i = 0; i < 4; i++) {
-    await page.evaluate(() => window.sandbox.load())
-    await page.getByTitle('五尺网格').click()
-    assert.equal((await sample()).calls, readings.mobile.calls + 1)
-    await page.getByTitle('五尺网格').click()
-    const info = await sample()
+    await page.evaluate(() => {
+      const {stages,load}=window.sandbox
+      window.retired=[stages.current,stages.current.scene,stages.current.grid].map(o=>new WeakRef(o))
+      return load()
+    })
+    const info = await toggleGrid()
     for (const key of ['geometries', 'textures']) assert.equal(info[key], readings.mobile[key], key)
+    await page.requestGC()
+    assert.deepEqual(await page.evaluate(()=>window.retired.map(ref=>!ref.deref())),[true,true,true])
   }
   assert.deepEqual(errors, [])
-  await writeFile(`${dir}/report.json`, JSON.stringify({readings, errors, reloads: 4}, null, 2))
+  await writeFile(`${dir}/report.json`, JSON.stringify({readings, errors, reloads: 4, retiredCollected: true}, null, 2))
 } finally {
   if (errors.length) console.error(errors)
   await browser?.close()

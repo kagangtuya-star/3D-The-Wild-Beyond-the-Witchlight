@@ -429,7 +429,7 @@
         "maps/巫光之外的荒野：模组地图/049-map-2.4-bavlornas-cottage.jpg",
         "maps/巫光之外的荒野：模组地图/050-map-2.4-bavlornas-cottage-player.jpg"
       ],
-      "status": "indexed",
+      "status": "modeled",
       "alias": "巴甫洛娜女巫小屋",
       "rooms": {
         "B1": {
@@ -1445,6 +1445,7 @@
         42,
         57
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         100.0,
         100.0
@@ -1697,6 +1698,7 @@
         42,
         57
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         100.0,
         100.0
@@ -3345,14 +3347,30 @@
         4200,
         5700
       ],
-      "grid": null
+      "grid": [
+        42,
+        57
+      ],
+      "feetPerCell": 5,
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
     },
     "maps/巫光之外的荒野：模组地图/050-map-2.4-bavlornas-cottage-player.jpg": {
       "pixels": [
         4200,
         5700
       ],
-      "grid": null
+      "grid": [
+        42,
+        57
+      ],
+      "feetPerCell": 5,
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
     },
     "maps/巫光之外的荒野：模组地图/054-map-3.1-thither.jpg": {
       "pixels": [
