@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
+import { checkCottage } from './check-cottage.mjs'
 
 const basic = process.argv.includes('m0')
 const dir = `artifacts/screenshots/${basic ? 'm0' : 'm1-bavlorna'}`
@@ -30,6 +31,7 @@ try {
       ctx.drawImage(renderer.domElement, 0, 0, 96, 64)
       const pixels = [...ctx.getImageData(0, 0, 96, 64).data].filter((_, i) => i % 4 !== 3)
       const { calls, triangles } = renderer.info.render
+      if(gl.getError()!==gl.NO_ERROR) throw Error('WebGL error')
       return {calls, triangles, ...renderer.info.memory, range: Math.max(...pixels) - Math.min(...pixels),
         sum: pixels.reduce((a,b) => a + b), gpu: debug && gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)}
     })
@@ -49,7 +51,7 @@ try {
     assert.notEqual(readings.orbit.sum, readings.iso.sum)
   } else {
     const cuts = {first: 1, second: 2, attic: 3}
-    for(const name of ['overview','close','shore','first','second','attic','flood']) {
+    for(const name of ['overview','close','shore','first','second','attic','flood','rear','workshop','dining','hoard']) {
       if (cuts[name]) {
         await page.getByRole('button',{name:`${cuts[name]}F`}).click()
         if(name==='first') {
@@ -75,7 +77,7 @@ try {
         }
         change('time', ['first','second','attic','close'].includes(name)?'白昼':'黄昏')
         change('tide', name==='flood' ? '.5' : '0')
-        if(['close','shore','flood'].includes(name)) window.pose(name)
+        if(!['overview','first','second','attic'].includes(name)) window.pose(name)
       },name)
       await snap(name)
       const labels = await page.locator('#cottage span:visible').count()
@@ -83,6 +85,7 @@ try {
     }
   }
   await page.setViewportSize({width: 390, height: 844})
+  if(!basic) await checkCottage(page, sample)
   await page.evaluate(()=>window.sandbox.load())
   async function toggleGrid(){
     await page.getByTitle('五尺网格').click()

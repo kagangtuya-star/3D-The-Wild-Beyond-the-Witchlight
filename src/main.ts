@@ -50,7 +50,9 @@ const gridButton = button(tools, '五尺网格', grid, () => {
   gridButton.ariaPressed = String(g.visible)
 })
 button(tools, '导出画面', photo, () => {
-  renderer.render(stages.current!.scene, rig.camera)
+  const stage = stages.current!
+  stage.update(last / 1000, rig.camera, true)
+  renderer.render(stage.scene, rig.camera)
   const a = document.createElement('a')
   a.href = canvas.toDataURL()
   a.download = `${stages.current!.title}.png`
@@ -90,7 +92,7 @@ function draw(ms: number) {
   const stage = stages.current!
   rig.tick(Math.min(0.1, (ms - last) / 1000))
   last = ms
-  stage.update(ms / 1000, rig.camera)
+  stage.update(ms / 1000, rig.camera, document.body.classList.contains('clean'))
   renderer.render(stage.scene, rig.camera)
   frames++
   if (ms - start > 750) {

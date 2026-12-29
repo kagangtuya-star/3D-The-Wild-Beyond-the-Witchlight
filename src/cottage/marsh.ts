@@ -25,14 +25,20 @@ export function marsh(w:Workshop) {
         const center=v(end).add(new T.Vector3(Math.cos(a2)*h*.124,rng()*h*.14,Math.sin(a2)*h*.13))
         const c=w.pick([0x2b6e5a,0x275962,0x46794f,0x538d5c,0x9da843,0x749635])
         w.piece('stone',center.toArray(),[h*.155,h*(.051+rng()*.05),h*.135],c,[.1,rng()*3,.17])
-        for(let m=0;m<26;m++){
-          const angle=foliage()*tau,r=.072+foliage()*.105
-          const base=center.clone().add(new T.Vector3(h*r*Math.sin(angle),h*(foliage()-.44)*.15,h*r*Math.cos(angle)))
-          const spread=new T.Vector3(Math.cos(angle)*h*.04,0,-Math.sin(angle)*h*.04)
-          leaves.push(base.clone().add(spread),base.clone().sub(spread),base.clone().add(new T.Vector3(
-            h*.071*Math.sin(angle),h*(foliage()-.57)*.14,h*.071*Math.cos(angle))))
-          const rgb=new T.Color(c).multiplyScalar(.83+foliage()*.86)
-          for(let k=0;k<3;k++) hues.push(...rgb.toArray())
+        for(let m=0;m<15;m++){
+          const angle=foliage()*tau,r=.06+foliage()*.055
+          const base=center.clone().add(new T.Vector3(h*r*Math.sin(angle),h*(foliage()-.32)*.122,h*r*Math.cos(angle)))
+          const spread=new T.Vector3(Math.cos(angle),0,-Math.sin(angle)).multiplyScalar(h*(.016+.022*foliage()))
+          const axis=new T.Vector3(.097*Math.sin(angle),(foliage()-.73)*.104,.097*Math.cos(angle)).multiplyScalar(h)
+          const mid=base.clone().addScaledVector(axis,.47)
+          mid.y+=h*.024
+          const left=mid.clone().add(spread),right=mid.clone().sub(spread)
+          mid.y+=h*.009
+          const tip=base.clone().add(axis)
+          leaves.push(base,left,mid,mid,left,tip,base,mid,right,mid,tip,right)
+          const rgb=new T.Color(c).multiplyScalar(.71+foliage()*.61)
+          for(const value of [.65,1,1.2,1.2,1,1.5,.61,1.1,.84,1.1,1.5,.84])
+            hues.push(rgb.r*value,rgb.g*value,rgb.b*value)
         }
         for(let l=0;l<5;l++){
           const a3=rng()*tau, size=h*(.057+rng()*.147)
@@ -79,7 +85,15 @@ export function marsh(w:Workshop) {
   const canopy=new T.BufferGeometry().setFromPoints(leaves)
   canopy.setAttribute('color',new T.Float32BufferAttribute(hues,3))
   canopy.computeVertexNormals()
-  wetland.add(new T.Mesh(canopy,new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})))
+  const willow=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})
+  willow.onBeforeCompile=shader=>{
+    shader.uniforms.clock=w.clock
+    shader.vertexShader='uniform float clock;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      `#include <begin_vertex>
+       transformed.x+=.057*sin(position.x*.63+position.y*1.9+clock*1.6);
+       transformed.y+=.031*cos(position.z*3.+position.x+clock*1.32);`)
+  }
+  wetland.add(new T.Mesh(canopy,willow))
   w.group=floating
   for(let i=0;i<78;i++){
     const a=tau*rng(),d=7+rng()*10

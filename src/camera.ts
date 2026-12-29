@@ -3,6 +3,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import type { Shot } from './scene'
 
 export type Mode = 'orbit' | 'iso' | 'fly' | 'walk'
+export interface WalkSurface {
+  start(): Shot
+  allows(x: number, z: number): boolean
+}
 export class Rig {
   private perspective = new T.PerspectiveCamera(44, 1, 0.06, 650)
   private orthographic = new T.OrthographicCamera(-1, 1, 1, -1, 0.06, 650)
@@ -10,6 +14,8 @@ export class Rig {
   controls: OrbitControls
   mode: Mode = 'orbit'
   keys = new Set<string>()
+  surface?: WalkSurface
+  private footHeight = 1.65
   private height = 10
   private origin!: Shot
   private events = new AbortController()
@@ -21,7 +27,10 @@ export class Rig {
     this.controls.maxDistance = 160
     this.controls.minDistance = 0.5
     const options = { signal: this.events.signal }
-    window.addEventListener('keydown', e => this.keys.add(e.code), options)
+    window.addEventListener('keydown', e => {
+      if (e.target instanceof HTMLSelectElement || (e.target instanceof HTMLInputElement && e.target.type !== 'checkbox')) return
+      this.keys.add(e.code)
+    }, options)
     window.addEventListener('keyup', e => this.keys.delete(e.code), options)
     window.addEventListener('blur', () => this.keys.clear(), options)
     canvas.addEventListener('pointerdown', e => canvas.setPointerCapture(e.pointerId), options)
@@ -49,6 +58,7 @@ export class Rig {
   }
 
   view(mode: Mode, shot = this.origin) {
+    if (mode === 'walk' && this.surface) shot = this.surface.start()
     this.mode = mode
     this.camera = mode === 'iso' ? this.orthographic : this.perspective
     this.controls.object = this.camera
@@ -61,7 +71,8 @@ export class Rig {
       eye.setScalar(distance * 0.58).add(target)
       this.camera.zoom = 1
     } else if (mode === 'walk') {
-      eye.y = 1.65
+      this.footHeight = this.surface ? eye.y : 1.65
+      eye.y = this.footHeight
     } else if (shot === this.origin) {
       eye.sub(target).multiplyScalar(Math.max(1, 1.03 * innerHeight / innerWidth)).add(target)
     }
@@ -78,10 +89,24 @@ export class Rig {
     if (this.controls.enabled) return this.controls.update()
     const key = (k: string) => Number(this.keys.has(`Key${k}`))
     const speed = dt * (this.keys.has('ShiftLeft') ? 14 : 4)
-    this.camera.translateX((key('D') - key('A')) * speed)
-    this.camera.translateZ((key('S') - key('W')) * speed)
+    const dx = (key('D') - key('A')) * speed, dz = (key('S') - key('W')) * speed
+    if (this.mode === 'walk') {
+      const p = this.camera.position
+      p.y = this.footHeight
+      if (!dx && !dz) return
+      const forward = this.camera.getWorldDirection(new T.Vector3()).setY(0).normalize()
+      const steps = Math.ceil(Math.hypot(dx,dz) / .1)
+      for (let i = 0; i < steps; i++) {
+        const x = p.x - (forward.z * dx + forward.x * dz) / steps
+        if (!this.surface || this.surface.allows(x,p.z)) p.x = x
+        const z = p.z + (forward.x * dx - forward.z * dz) / steps
+        if (!this.surface || this.surface.allows(p.x,z)) p.z = z
+      }
+      return
+    }
+    this.camera.translateX(dx)
+    this.camera.translateZ(dz)
     this.camera.position.y += (key('E') - key('Q')) * speed
-    if (this.mode === 'walk') this.camera.position.y = 1.65
   }
 
   dispose() {

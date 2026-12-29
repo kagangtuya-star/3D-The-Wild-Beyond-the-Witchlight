@@ -104,21 +104,54 @@ export function furnish(w:Workshop,floors:T.Group[]) {
     w.piece('round',[x,y+h,z],[.24,.33,.16],w.pick(fabric))
     w.piece('stone',[x,y+h+.4,z],[.14,.17,.14],0xb47442)
   }
-  for(const x of [-2.37,3.83]) table(x,4.98,2.1,.66)
+  table(-2.37,4.98,2.1,.66)
+  table(4.11,4.98,1.87,.66)
   table(-1.26,-5,2.6,.75)
   candle(-1.26,-5,.57)
-  table(-7.65,1.96,2.26,.95)
+  table(-7.65,1.96,2.26,.95,false)
   rug(-7.45,.79,2.38,2.63,0x60534a)
   table(-7.02,-2.91,2.07,.79)
-  for(let i=0;i<4;i++){
-    const x=-8.3+i*.59,z=-.97+i*.21
-    w.piece('stone',[x,7.33,z],[.23,.23,.32],w.pick([0x8b6147,0x916449,0x70442e]))
-    w.piece('round',[x,7.6,z+.21],[.16,.14,.19],0xcda972)
-    for(const s of [-1,1]){
-      w.piece('leaf',[x+s*.13,7.73,z+.21],[.064,.145,.082],bark,[.1,0,-s*.42])
-      w.piece('round',[x+s*.098,7.635,z+.36],[.049,.05,.049],iron)
-      w.beam([x+s*.154,7.34,z],[x+s*.16,7.04,z+.16],.046,oak,true)
-    }
+  // B2: woven armature facing the east door, with a stitched leather muzzle.
+  const hx=-7.73
+  w.piece('disk',[hx,7.065,0],[.48,.11,.48],oak)
+  for(let i=0;i<10;i++){
+    const a=i*tau/10,dx=Math.cos(a),dz=Math.sin(a)
+    w.path([[hx+.31*dx,7.1,.31*dz],[hx+.39*dx,7.69,.39*dz],[hx+.17*dx,8.07,.17*dz]],.022,0xb68548)
+    const r=i<6?.305+i*.014:.39-(i-6)*.045
+    w.piece('ring',[hx,7.12+i*.093,0],[r,.28,r],i%3?0xba8346:iron)
+  }
+  w.piece('round',[hx+.096,8.17,0],[.312,.38,.226],0x975433,[0,0,-.44])
+  w.piece('round',[hx+.35,8.065,0],[.378,.185,.171],0xc47c48,[0,0,-.47])
+  w.piece('round',[hx+.61,7.96,0],[.175,.137,.19],0x633737)
+  w.piece('round',[hx+.482,7.88,0],[.244,.081,.179],0x311d29)
+  w.piece('round',[hx+.442,7.802,0],[.256,.057,.156],0x7c4435,[0,0,-.096])
+  for(const s of [-1,1]){
+    w.piece('leaf',[hx-.035,8.55,s*.152],[.088,.174,.083],oak,[s*.25,0,.35])
+    w.piece('round',[hx+.208,8.259,s*.197],[.072,.076,.044],0x161526)
+    w.piece('round',[hx+.24,8.283,s*.23],[.021,.022,.018],milk,undefined,'light')
+    w.piece('round',[hx+.741,8.007,s*.089],[.027,.038,.032],bark)
+    for(let i=0;i<5;i++) w.piece('leaf',[hx+.374+i*.056,7.878,s*.156],[.028,.046,.025],milk)
+    w.beam([hx-.137,8.23,s*.17],[hx+.46,7.962,s*.17],.034,bark)
+  }
+  for(let i=0;i<8;i++) w.piece('leaf',[hx-.15-i*.021,8.43-i*.074,0],[.096,.178,.16],bark,[0,0,.74])
+  chest(-6.69,-.95)
+  w.box([-8.36,7.698,1.82],[.51,.26,.37],oak)
+  for(let i=0;i<2;i++){
+    w.box([-8.36,7.64+.129*i,2.018],[.456,.099,.036],bark)
+    w.piece('round',[-8.36,7.64+.129*i,2.049],[.036,.036,.036],brass)
+  }
+  for(let i=0;i<3;i++){
+    const x=-7.99+i*.155
+    w.piece('disk',[x,7.67,1.671],[.06,.18,.06],fabric[i])
+    for(const h of [7.584,7.761]) w.piece('disk',[x,h,1.671],[.073,.023,.073],brass)
+  }
+  w.box([-7.72,7.593,2.14],[.71,.036,.141],0x92afbb,0,'paint')
+  for(let i=0;i<13;i++) w.box([-8.04+i*.053,7.594,2.212],[.04,.029,.042],0xc5d3cc,.79,'paint')
+  w.piece('ring',[-7.29,7.606,2.131],[.14,.44,.091],bark)
+  for(let i=0;i<3;i++){
+    const z=1.66+i*.126
+    w.box([-7.189,7.6,z],[.268,.025,.049],0xc5d3cc,.1,'paint')
+    w.box([-6.92,7.6,z-.026],[.24,.06,.06],oak,.1)
   }
   for(let i=0;i<3;i++) {
     const x=-4.81+i*.34
@@ -133,13 +166,24 @@ export function furnish(w:Workshop,floors:T.Group[]) {
   }
   shelf(-9.13,0,2.42,true)
   chest(-8.41,-2.83)
-  for(let i=0;i<12;i++) w.box([-8.5+w.rng()*1.62,7.61,1.62+w.rng()*.6],[.042,.054,.34],iron,w.rng())
   for(let i=0;i<14;i++) w.piece('round',[5.94+w.rng()*1.12,7.21+w.rng()*.39,-4.1+w.rng()*1.24],[.24,.23,.28],w.pick(fabric))
-  shelf(7.13,3,2.1,true)
+  w.box([7.01,7.84,3],[.677,1.65,2.1],bark)
+  for(const s of [-1,1]){
+    w.box([6.64,7.84,3+.51*s],[.102,1.56,.975],0x905031)
+    for(const y of [7.44,8.24]) w.piece('ring',[6.575,y,3+.51*s],[.31,.39,.34],brass,[0,0,Math.PI/2])
+    w.beam([6.498,7.646,3+.122*s],[6.498,8.034,3-.122*s],.032,0xd4e4e6)
+    w.box([6.498,7.84+.194*s,3],[.045,.036,.282],0xd4e4e6)
+  }
+  w.piece('disk',[6.564,7.84,3],[.301,.086,.301],0x27212c,[0,0,Math.PI/2])
   cage(6.18,1.96,.7,.28)
   for(let i=0;i<82;i++){
     const x=w.rng()*8.3-4.15,z=5.82+w.rng()*1.34
-    w.piece('stone',[x,y+.08,z],[.12,.087,.12],w.pick([0x659240,0x6d8527,0xa7b738]))
+    const skin=w.pick([0x659240,0x6d8527,0xa7b738])
+    w.piece('stone',[x,y+.08,z],[.12,.087,.12],skin)
+    for(const s of [-1,1]) {
+      w.piece('stone',[x+s*.092,y+.045,z-.034],[.061,.053,.088],skin)
+      w.piece('stone',[x+s*.056,y+.147,z+.052],[.025,.025,.025],iron)
+    }
   }
   light(0,0,1.45,3,0x77ffd9)
   light(-7,1,1.39,8)
@@ -195,15 +239,35 @@ export function furnish(w:Workshop,floors:T.Group[]) {
   for(const z of [-.12,5.14]) shelf(-1.46,z,3.14)
   rug(-6.56,1,4.62,3.15,0x4e4e70)
   table(-6.56,1,3.83,.97,false)
+  w.box([-6.56,9.577,1],[3.89,.016,.321],0x993449,0,'paint')
   for(const x of [-7.83,-6.56,-5.29]) for(const s of [-1,1]){
     plate(x,1+s*.32,.592)
-    table(x,1+s*.93,.54,.53,false)
-    w.box([x,y+.71,1+s*1.21],[.56,.66,.083],w.pick(fabric))
+    const cloth=w.pick([0x44726c,0x81394c,0x445473])
+    for(const dx of [-.214,.214]){
+      w.box([x+dx,9.19,1+s*.75],[.065,.38,.065],oak)
+      w.box([x+dx,9.54,1+s*1.19],[.073,1.08,.073],oak)
+      w.piece('round',[x+dx,10.09,1+s*1.19],[.06,.076,.06],brass)
+    }
+    w.box([x,9.397,1+s*.953],[.54,.073,.55],oak)
+    w.piece('round',[x,9.439,1+s*.953],[.269,.083,.262],cloth)
+    w.box([x,9.832,1+s*1.19],[.414,.424,.066],cloth,0,'paint')
+    w.box([x,10.04,1+s*1.19],[.48,.067,.089],bark)
+    w.box([x,9.841,1+s*1.19],[.128,.128,.087],brass,0,'paint')
+    for(const dx of [-.174,.174]) w.box([x+dx,9.582,1+s*.32],[.019,.029,.22],brass,0,'paint')
+    w.piece('log',[x+.284,9.699,1+s*.248],[.063,.143,.063],brass)
+    w.piece('disk',[x+.284,9.606,1+s*.248],[.023,.068,.023],brass)
+    w.piece('disk',[x+.284,9.581,1+s*.248],[.051,.021,.051],brass)
   }
-  for(const x of [-7.3,-6,-5.7]) candle(x,1,.57)
+  for(const x of [-7.3,-6,-5.7]) candle(x,1,.59)
+  for(let i=0;i<14;i++) w.piece('round',[-6.72+w.rng()*.411,9.64+w.rng()*.086,.957+w.rng()*.13],[.074,.076,.077],w.pick([0x9a2331,0xe89a39,0x739831]))
   shelf(-3.9,1,2.5,true)
-  w.piece('ring',[-6.56,10.5,1],[.54,.85,.54],brass)
-  for(let i=0;i<6;i++) candle(-6.56+Math.cos(i*tau/6)*.54,1+Math.sin(i*tau/6)*.54,1.53)
+  w.piece('ring',[-6.56,10.402,1],[.54,.85,.54],brass)
+  for(let i=0;i<6;i++){
+    const x=-6.56+Math.cos(i*tau/6)*.54,z=1+Math.sin(i*tau/6)*.54
+    candle(x,z,1.437)
+    if(i%2) w.beam([x,10.4,z],[-6.56,10.91,1],.019,iron,true)
+    w.piece('leaf',[x,10.302,z],[.048,.085,.048],0x53ac92)
+  }
   w.piece('round',[-7.59,9.68,5.39],[.78,.79,.78],0xb35324)
   for(let i=0;i<12;i++){
     const a=i*tau/12,x=-7.59+Math.sin(a)*1.21,z=5.39+Math.cos(a)*1.21
@@ -225,15 +289,57 @@ export function furnish(w:Workshop,floors:T.Group[]) {
   chest(-.25,2.92)
   table(-1.91,-3.92,2.5,.71)
   shelf(3.1,-1.2,4.3,true)
-  for(let i=0;i<24;i++){
-    const x=1.06+w.rng()*1.78,z=-4.03+w.rng()*4
-    w.piece('stone',[x,11.18+w.rng()*.32,z],[.41,.28,.38],w.pick(fabric))
+  for(let i=0;i<8;i++){
+    const x=1.02+i%4*.51,z=-4.06+Math.floor(i/4)*.497
+    if(i===3||i===6){
+      pot(x,z,.245,0xba7938)
+      continue
+    }
+    const n=2+Math.floor(w.rng()*6)
+    for(let j=0;j<n;j++){
+      const angle=w.rng()*.49-.23,color=w.pick(fabric),h=11.02+j*.092
+      w.box([x,h,z],[.44,.092,.31],color,angle,'paint')
+      w.box([x,h+.001,z+.023],[.416,.056,.297],milk,angle,'paint')
+    }
   }
+  for(let i=0;i<8;i++) jar(2.32+w.rng()*.35,-2.86+i*.31,0,.102+w.rng()*.056)
+  // B19: a stag skull above the statue, and the wooden helmet stand.
+  const bone=0xe9d2a2
+  w.box([1.03,12.09,3.36],[.491,.79,.1],bark)
+  w.piece('round',[1.03,12.123,3.27],[.206,.229,.165],bone)
+  w.piece('log',[1.03,11.934,3.158],[.106,.32,.094],bone,[.36,0,0])
+  for(const s of [-1,1]){
+    const x=1.03+s*.27
+    w.piece('round',[1.03+s*.126,12.114,3.146],[.064,.077,.061],bark)
+    w.path([[1.03,12.143,3.23],[x,12.382,3.23],[x+s*.147,12.62,3.11],[x+s*.093,12.88,3.052]],.049,bone,.73)
+    w.path([[x,12.382,3.23],[x-.066*s,12.554,3.2],[x-.04*s,12.741,3.18]],.031,bone,.62)
+  }
+  const mx=3.014
+  w.piece('disk',[mx,11.064,2.806],[.29,.122,.29],oak)
+  w.beam([mx,11.12,2.806],[mx,12.173,2.806],.066,oak,true)
+  w.piece('round',[mx,11.69,2.806],[.211,.339,.149],0xb87b45)
+  w.piece('round',[mx,12.098,2.806],[.139,.189,.153],oak)
+  w.piece('round',[mx,12.206,2.806],[.17,.146,.17],iron)
+  w.piece('ring',[mx,12.18,2.806],[.176,.424,.176],brass)
+  w.piece('leaf',[mx,12.263,2.644],[.038,.141,.05],0x74dcce,undefined,'light')
+  for(const s of [-1,1]) w.path([[mx,11.903,2.806],[mx+s*.26,11.821,2.806],[mx+s*.277,11.41,2.674]],.062,oak)
   const bronze=0xa96a32
-  w.piece('round',[2,11.4,2.31],[.65,.51,.69],bronze)
-  w.piece('round',[2,11.7,2.11],[.62,.34,.42],bronze)
-  w.piece('round',[2,11.68,1.76],[.51,.224,.107],0x190d29)
-  for(const x of [1.63,2.37]) w.piece('round',[x,12,2],[.154,.17,.133],brass)
+  w.piece('disk',[2,11.069,2.31],[.824,.137,.803],0x38685a)
+  w.piece('ring',[2,11.118,2.31],[.806,.49,.79],brass)
+  w.piece('round',[2,11.51,2.381],[.538,.418,.561],bronze)
+  w.piece('round',[2,11.813,2.158],[.62,.339,.414],bronze)
+  w.piece('round',[2,11.72,1.786],[.515,.232,.128],0x190d29)
+  w.piece('ring',[2,11.718,1.742],[.51,.52,.239],brass,[Math.PI/2,0,0])
+  for(const s of [-1,1]){
+    const x=2+.344*s
+    w.piece('round',[x,12.059,2.019],[.196,.185,.175],bronze)
+    w.piece('round',[x,12.072,1.929],[.14,.142,.135],brass)
+    w.piece('round',[x,12.092,1.813],[.105,.044,.038],iron)
+    w.piece('round',[x-.04,12.11,1.781],[.019,.021,.019],milk,undefined,'light')
+    w.piece('round',[2+s*.498,11.378,2.444],[.232,.225,.337],bronze,[.09,s*.32,.12])
+    w.path([[x,11.639,2.16],[x+s*.17,11.351,2.063],[x,11.218,1.92]],.081,0x9c6f3e)
+    for(let i=-1;i<=1;i++) w.beam([x,11.202,1.92],[x+i*.089,11.164,1.768],.028,brass,true)
+  }
   for(let i=0;i<4;i++) {
     const x=-4.87+i*.64,z=-3.8+w.rng()*.65
     w.piece('log',[x,11.21,z],[.19,.42,.19],0xb65338,[0,0,.38])
@@ -241,8 +347,13 @@ export function furnish(w:Workshop,floors:T.Group[]) {
   }
   for(let i=0;i<12;i++) plate(-3.3+w.rng()*2.3,-2.05+w.rng()*.51,.073)
   chest(1.74,-2.53,0x497674)
-  table(1.81,.35,1.45,.76)
-  w.piece('round',[1.78,11.9,.41],[.21,.31,.21],0xffecd5)
-  w.piece('disk',[1.78,12.17,.41],[.16,.19,.16],milk)
+  table(2.826,.52,.81,.95,false)
+  w.piece('round',[2.811,11.781,.54],[.184,.224,.184],0xfff5ed)
+  w.piece('disk',[2.811,12.008,.54],[.086,.175,.086],0xfff5ed)
+  for(const [h,r] of [[11.605,.133],[11.817,.183],[12.096,.093]])
+    w.piece('ring',[2.811,h,.54],[r,.226,r],0x3875a2)
+  for(const s of [-1,1]) w.piece('ring',[2.811+s*.126,11.96,.54],[.071,.227,.081],milk,[Math.PI/2,0,0])
+  candle(3.017,.797,.57)
+  light(1.821,1.33,1.93,7,0xffc479)
   light(-2,1,1.65,11,0x89dfff)
 }

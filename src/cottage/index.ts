@@ -5,6 +5,8 @@ import { house, trim } from './house'
 import { roofs } from './roof'
 import { furnish } from './interior'
 import { atmosphere, marsh } from './marsh'
+import { referenceOverlay } from './overlay'
+import houseIcon from 'lucide-static/icons/house.svg?raw'
 import sliders from 'lucide-static/icons/sliders-horizontal.svg?raw'
 import layers from 'lucide-static/icons/layers.svg?raw'
 import './style.css'
@@ -18,7 +20,17 @@ const views = {
   second:shot([-.5,34,12],[-.5,9,0]),
   attic:shot([-1,26,7],[-1,11,0]),
   flood:shot([12,12.4,30],[0,10.7,0]),
+  rear:shot([-17,23,-29],[-.5,11.7,0]),
+  workshop:shot([-5.81,8.47,2.93],[-7.88,7.83,.6]),
+  dining:shot([-4.15,10.35,3.21],[-6.88,9.86,1]),
+  hoard:shot([.85,12.52,-1.6],[2.05,11.74,1.85]),
 }
+const walks=[
+  shot([0,1.08,13],[0,2.7,0]),
+  shot([-4.18,8.08,2.15],[.6,7.6,-.24]),
+  shot([6.32,10.08,6.24],[3.65,9.64,4.23]),
+  shot([-.37,12.08,.52],[-3.83,11.6,1.6]),
+]
 const markers: [number,number,number][] = [
   [1,-1.6,-2],[2,-7.6,-1.2],[3,6.5,-3.6],[4,6,0],[5,6.4,3],[6,0,6.55],
   [7,-4.23,-2.45],[8,-8,-4],[9,-6,-5.95],[10,-.47,-3.02],[11,5,-4.44],[12,3.5,-.5],
@@ -57,7 +69,7 @@ export function create(renderer:T.WebGLRenderer):Stage {
   scene.add(sun,skyLight,rim,lines)
   const panel=document.createElement('section')
   panel.id='cottage'
-  panel.innerHTML=`<div class="cuts"><button title="完整外观">${layers}</button><button>1F</button><button>2F</button><button>3F</button></div>
+  panel.innerHTML=`<div class="cuts"><button title="完整外观">${layers}</button><button>1F</button><button>2F</button><button>3F</button><button title="隐藏屋顶" id="toggle-roof">${houseIcon}</button></div>
     <button title="环境与展示">${sliders}</button>
     <div class="settings" hidden>
     <label>屋顶<select id="roof"><option>自动</option><option>隐藏</option><option>显示</option></select></label>
@@ -65,9 +77,12 @@ export function create(renderer:T.WebGLRenderer):Stage {
     <label>潮位<input id="tide" type="range" min="-0.5" max="0.5" step=".01" value="0"></label>
     <label>雾量<input id="mist" type="range" min="0" max="0.018" step=".0002" value=".0068"></label>
     <label>主持人标记<input id="gm" type="checkbox"></label>
+    <label hidden>穿墙<input id="ghost" type="checkbox"></label>
     </div>`
   const settings=panel.querySelector<HTMLElement>('.settings')!
-  const buttons=panel.querySelectorAll<HTMLButtonElement>('.cuts button')
+  const overlay=referenceOverlay(scene,settings)
+  const buttons=panel.querySelectorAll<HTMLButtonElement>('.cuts button:not(#toggle-roof)')
+  const roofButton=panel.querySelector<HTMLButtonElement>('#toggle-roof')!
   const labels=markers.map(([id,x,z])=>{
     const tag=document.createElement('span')
     tag.textContent=`B${id}`
@@ -79,6 +94,7 @@ export function create(renderer:T.WebGLRenderer):Stage {
   const get=(id:string)=>panel.querySelector<HTMLInputElement>('#'+id)!
   const select=(id:string)=>panel.querySelector<HTMLSelectElement>('#'+id)!
   let cut=0
+  let rigRef:import('../camera').Rig|undefined
   const presets=['overview','first','second','attic'] as const
   const shadow=()=>renderer.shadowMap.needsUpdate=true
   function setFloor(n:number) {
@@ -103,6 +119,9 @@ export function create(renderer:T.WebGLRenderer):Stage {
     floating.position.y=tide
     secret.visible=get('gm').checked
     cover.visible=!secret.visible
+    get('ghost').parentElement!.hidden=!secret.visible
+    if(!secret.visible) get('ghost').checked=false
+    roofButton.ariaPressed=String(select('roof').selectedIndex===1)
     shadow()
   }
   environment()
@@ -111,36 +130,68 @@ export function create(renderer:T.WebGLRenderer):Stage {
     scene,grid:lines,title:'巴弗洛娜的小屋',subtitle:"此境 · Bavlorna’s Cottage",home:views.overview,
     mount(rig){
       document.body.append(panel)
+      rigRef=rig
+      rig.surface={
+        start:()=>walks[cut],
+        allows:(x,z)=>{
+          if(get('ghost').checked) return true
+          return cut ? structure.walkable(cut-1,x/cell,z/cell) : Math.hypot(x,z)<24*cell && Math.hypot(x,z)>1.3*cell
+        },
+      }
       panel.querySelector<HTMLButtonElement>('[title="环境与展示"]')!.onclick=()=> settings.hidden=!settings.hidden
       panel.oninput=environment
       function pose(name:keyof typeof views) {
+        const walking=rig.mode==='walk'
         setFloor(Math.max(0,presets.findIndex(p=>p===name)))
         rig.setHome(views[name])
-        document.querySelectorAll('nav button').forEach((el,i)=>el.ariaPressed=String(i===0))
+        if(walking && cut) rig.view('walk')
+        document.querySelectorAll<HTMLButtonElement>('nav button').forEach(el=>el.ariaPressed=String(el.title===(rig.mode==='walk'?'地面漫游':'轨道观察')))
       }
       buttons.forEach((b,i)=>b.onclick=()=>pose(presets[i]))
+      roofButton.onclick=()=>{
+        if(cut) pose('overview')
+        select('roof').selectedIndex=select('roof').selectedIndex===1?0:1
+        environment()
+      }
       if(new URLSearchParams(location.search).has('check')) Object.assign(window,{pose})
     },
-    update(t,camera){
+    update(t,camera,publicView){
       w.clock.value=t
       const fog=scene.fog as T.FogExp2
       fog.density=Number(get('mist').value)*Math.min(1,54/Math.max(1,camera.position.length()))
       const mode=select('roof').selectedIndex
+      const walking=rigRef?.mode==='walk'
       const visible=!cut && (mode===2 || (mode===0 && (Math.abs(camera.position.x)>15 || Math.abs(camera.position.z)>14 || camera.position.y>31)))
+      walls.forEach((wall,i)=>{
+        const show=cut!==i+1 || walking
+        if(wall.visible!==show || structure.doors[i].visible===walking) shadow()
+        floors[i].visible=!cut || i<cut || (walking && i===cut)
+        wall.visible=show
+        structure.doors[i].visible=!walking
+        structure.ceilings[i].visible=visible || (walking && cut===i+1) || (!cut && camera.position.y<(i===2?15:11)*cell)
+      })
       if(roof.visible!==visible){roof.visible=visible;shadow()}
-      const gm=get('gm').checked
+      const gm=get('gm').checked && !publicView
+      if(secret.visible!==gm) shadow()
+      secret.visible=gm
+      cover.visible=!gm
+      camera.updateMatrixWorld()
       for(const {tag,f,p} of labels){
-        tag.hidden=!gm||cut!==f
+        tag.hidden=!gm||cut!==f||walking
         if(tag.hidden) continue
         const q=p.clone().project(camera)
         if(Math.abs(q.z)>1){tag.hidden=true;continue}
         tag.style.left=`${50+50*q.x}%`
         tag.style.top=`${50-50*q.y}%`
       }
+      overlay.update(0,gm)
       air.reflect(camera,t)
+      overlay.update(walking?0:cut,gm)
     },
     dispose(){
       panel.remove()
+      if(rigRef) rigRef.surface=undefined
+      overlay.dispose()
       air.dispose()
       Reflect.deleteProperty(window,'pose')
     },

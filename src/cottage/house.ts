@@ -8,10 +8,15 @@ export function house(w: Workshop) {
   const foundation = w.layer()
   const floors = [w.layer(),w.layer(),w.layer()]
   const walls = floors.map(f => w.layer(f))
+  const ceilings = floors.map(f => w.layer(f))
+  const doors = walls.map(f => w.layer(f))
+  const decks = floors.map(() => [] as [number, number, number, number][])
+  const barriers = floors.map(() => [] as [number, number, number, number][])
   const secret = w.layer(floors[1])
   const roof = w.layer()
   w.group = foundation
   function deck(x: number,z: number,r: number,b: number,y: number) {
+    decks[(y-7)/2].push([x,z,r,b])
     const n = Math.round((b-z)*4)
     for (let i=0;i<n;i++) {
       const a = x + (r-x) * (0.24 + w.rng()*0.52)
@@ -39,7 +44,9 @@ export function house(w: Workshop) {
     }
     const solid = (a:number,b:number,lo:number,hi:number) => {
       if (b-a<.001 || hi<=lo) return
-      if(hi===height) hi-=.045
+      const full=hi===height
+      if(full) hi-=.045
+      if (lo===0) barriers[f].push(alongZ?[fixed,a,fixed,b]:[a,fixed,b,fixed])
       const n = Math.ceil((hi-lo)/.196)
       for (let j=0;j<n;j++) {
         const h = lo+(j+.5)*(hi-lo)/n
@@ -50,7 +57,7 @@ export function house(w: Workshop) {
         w.group = floors[f]
         if (lo===0) plank(u-.07,u+.07,.25,.5,.205,bark)
         w.group = walls[f]
-        if (hi===height) plank(u-.07,u+.07,(height+Math.max(.5,lo))/2,height-Math.max(.5,lo),.205,bark)
+        if (full) plank(u-.07,u+.07,(hi+Math.max(.5,lo))/2,hi-Math.max(.5,lo),.205,bark)
       }
     }
     let cursor=start
@@ -66,7 +73,7 @@ export function house(w: Workshop) {
       if(door) {
         w.group=floors[f]
         plank(left,right,.026,.052,.23,brass)
-        w.group=walls[f]
+        w.group=doors[f]
         for(let j=0;j<5;j++) plank(left+j*.148,left+j*.148+.145,.71,1.42,.072,0x47736a)
         for(const h of [.24,1.19]) plank(left,right,h,.08,.104,iron)
         for(const d of [-.09,.09]) w.piece('round',pos(u+.22,.67,d),[.052,.052,.052],brass)
@@ -92,13 +99,15 @@ export function house(w: Workshop) {
   const zwall = (f:number,x:number,z:number,b:number,...o:[number,string][])=>wall(f,true,x,z,b,o)
 
   // Four runs around the well, with a landing below the south trapdoor.
-  const landings:Point[]=[[0,-.3,4.95],[-4.1,1.5,0],[0,3.3,-4.1],[4.1,5.1,0],[0,7,4.95]]
+  const landings:Point[]=[[0,-.3,4.8],[-4.1,1.3,0],[.94,2.9,-4.1],[3.43,4.4,4.8],[0,7,4.8]]
   for(let i=0;i<4;i++) {
     const a=v(landings[i]),b=v(landings[i+1])
     const yaw=Math.atan2(b.x-a.x,b.z-a.z)
     const point=(t:number,side:number,down:number):Point=>[
       a.x+(b.x-a.x)*t+Math.cos(yaw)*side,a.y+(b.y-a.y)*t-down,a.z+(b.z-a.z)*t-Math.sin(yaw)*side]
-    for(let j=0;j<16;j++) w.box(point(.08+j*.055,0,.06),[.99,.12,.389],w.pick(planks),yaw)
+    const length=Math.hypot(a.x-b.x,a.z-b.z)
+    const steps=Math.max(Math.ceil(length/.34),Math.ceil((b.y-a.y)/.133))
+    for(let j=0;j<steps;j++) w.box(point((j+.5)/steps,0,.055),[.98,.11,length/steps+.025],w.pick(planks),yaw)
     for(const side of [-.39,.39]) w.beam(point(0,side,.18),point(1,side,.18),.14,oak)
     if(i<3) {
       w.box(point(1,0,.09),[1.15,.18,1.15],oak)
@@ -111,11 +120,11 @@ export function house(w: Workshop) {
   }
   w.piece('disk',[0,7.11,0],[.885,.056,.885],0x132d30)
   for(const x of [-5.1,-2.6,2.6,5.1]) for(const z of [-5.1,0,5.1]) {
-    if(Math.abs(x)<3 && !z) continue
+    if(Math.abs(x)<3 && (!z || (z>0 && x>0))) continue
     const dx=w.rng()*.8-.4, dz=w.rng()*.8-.4
     w.beam([x+dx,-1.7,z+dz],[x,7,z],.31,bark,true)
     for(const h of [1.25,1.41,5.72,5.93,6.06]) w.piece('disk',[x+dx*(7-h)/8.7,h,z+dz*(7-h)/8.7],[.32,.095,.32],h>5?brass:iron)
-    w.beam([x,4.65,z],[x-Math.sign(x)*1.75,6.82,z],.21,oak)
+    if(z<5 || x<0) w.beam([x,4.65,z],[x-Math.sign(x)*1.75,6.82,z],.21,oak)
     if(z) w.beam([x,4.85,z],[x,6.78,z-Math.sign(z)*1.84],.24,oak)
   }
   for(const x of [-9,-6.4,7.7]) for(const z of [-3.1,3.1]) {
@@ -126,7 +135,7 @@ export function house(w: Workshop) {
     w.beam([x,4,z],[x-Math.sign(x)*2,6.84,z],.17,bark)
   }
   for(let i=-5;i<=3;i+=2) w.box([0,6.68,i],[11.4,.26,.29],bark)
-  for(const x of [-3.15,3.9]) w.box([x,6.68,5],[x<0?5.1:3.58,.26,.29],bark)
+  w.box([-3.15,6.68,5],[5.1,.26,.29],bark)
   w.group=floors[0]
   for(const rect of [[-5.5,-5.5,5.5,-3.5],[-5.5,-3.5,-3.5,3.5],[3.5,-3.5,5.5,3.5],
     [-5.5,3.5,-.6,5.5],[2.04,3.5,5.5,5.5],[-.6,3.5,2.04,4.18],[-9.5,-3.5,-5.5,3.5],
@@ -134,15 +143,17 @@ export function house(w: Workshop) {
     deck(rect[0],rect[1],rect[2],rect[3],7)
   }
   rail(-4.5,7.4,4.5,7.4,7)
-  for(const x of [-4,-2,0,2,4]) w.beam([x,5.75,5.08],[x,6.83,7.28],.16,oak)
+  for(const x of [-4,-2,0,2,4]) w.beam([x,5.75,5.46],[x,6.83,7.28],.16,oak)
   w.box([0,6.74,7.28],[9.12,.25,.21],bark)
-  w.box([.69,7.05,4.2],[2.74,.1,.12],brass)
-  w.box([.69,7.05,5.42],[2.74,.1,.12],brass)
-  for(const x of [-.6,2.04]) w.box([x,7.05,4.81],[.13,.1,1.23],brass)
-  w.piece('box',[.68,7.63,4.13],[2.59,.09,1.18],0x714638,[1.71,0,0],'wood')
+  w.box([.69,7.035,4.2],[2.74,.07,.12],brass)
+  w.box([.69,7.035,5.42],[2.74,.07,.12],brass)
+  deck(-.6,4.18,.27,5.5,7)
+  w.group=walls[0]
+  for(let i=0;i<6;i++) w.piece('box',[.423+i*.294,7.61,4.12],[.286,.09,1.18],oak,[1.71,0,0],'wood')
+  w.group=floors[0]
   for(const x of [-4.45,4.45]) rail(x,5.5,x,7.4,7)
   xwall(0,-5.5,-5.5,5.5,[-2.7,'w'],[2,'w'])
-  xwall(0,5.5,-5.5,5.5,[-3,'w'],[2,'d'])
+  xwall(0,5.5,-5.5,5.5,[-3,'w'],[2.4,'d'])
   zwall(0,-5.5,-5.5,5.5,[0,'d'])
   zwall(0,5.5,-5.5,5.5,[-4,'d'],[-1,'d'],[3,'d'])
   zwall(0,-9.5,-3.5,3.5,[-2,'w'],[2,'w'])
@@ -154,10 +165,18 @@ export function house(w: Workshop) {
   w.group=floors[0]
   deck(5.5,-1.5,6.55,-.51,7)
   for(let i=0;i<16;i++){
-    w.box([6,7+i*.125,-.47+i*.129],[1,.105,.153],w.pick(planks))
+    w.box([6,7.07+i*.125,-.45+i*.125],[.95,.105,.149],w.pick(planks))
     if(i%3===0) w.beam([6.48,7+i*.125,-.47+i*.129],[6.5,7.66+i*.125,-.47+i*.129],.07)
   }
+  for(const x of [5.66,6.36]) w.beam([x,6.91,-.5],[x,8.9,1.5],.083,oak)
   w.beam([6.5,7.66,-.47],[6.5,9.68,1.55],.09)
+  w.group=walls[1]
+  for(let i=0;i<12;i++){
+    const radius=.14+.35*Math.sin(Math.PI*(i+.5)/12)
+    w.piece('log',[6.66,9.59+i*.113,1.13],[radius,.145,radius],i%2?0xbd935e:0xdebb85)
+  }
+  w.piece('round',[6.66,9.71,.89],[.079,.09,.086],bark)
+  w.group=floors[0]
   w.beam([-4.5,7,-4.5],[-4.5,9.5,-4.5],.085,oak,true)
   for(let i=0;i<18;i++){
     const a=i*tau/20
@@ -215,6 +234,16 @@ export function house(w: Workshop) {
       w.beam([x,y+1.12,z+.15],[x+(x<0?.76:-.76),y+1.84,z+.15],.125)
     }
   }
+  // Interior soffits beneath the overhanging wings, separate from the cutaway decks.
+  for(const [f,x,z,r,b] of [[1,-9.5,-7.5,-6.5,7.5],[1,-6.5,-6.5,-5.5,7.5],
+    [1,-5.5,3.5,-4.5,7.5],[1,-4.5,3.5,.5,6.5],[1,-3.5,-7.5,1.5,-4.5],[1,-5.5,-6.5,-3.5,-4.5],
+    [1,1.5,-6.5,3.5,-4.5],[1,3.5,-6.5,8.5,-2.5],[1,3.5,-2.5,5.5,1.5],
+    [1,3.5,1.5,8.5,7.5],[1,.5,3.5,3.5,7.5],[2,-5.5,-4.5,3.5,3.5]]){
+    w.group=ceilings[f]
+    const y=f===1?10.94:14.91
+    for(let j=z;j<b;j+=.25) w.box([(x+r)/2,y,j+.125],[r-x,.086,.249],w.pick(siding))
+    for(let j=z+.4;j<b;j+=1.5) w.box([(x+r)/2,y-.084,j],[r-x,.13,.12],bark)
+  }
   w.group=secret
   w.box([-6,9.69,-2.42],[.68,1.38,.11],0x386a6e)
   w.piece('ring',[-6,9.83,-2.33],[.31,1,.57],brass,[Math.PI/2,0,0])
@@ -241,7 +270,17 @@ export function house(w: Workshop) {
     w.piece('stone',[a,h+.37,b],[.2,.15,.19],moss)
     w.piece('round',[a,h+.56,b],[.11,.14,.11],milk,undefined,'light')
   }
-  return {foundation,floors,walls,roof,secret}
+  function walkable(f:number,x:number,z:number) {
+    const radius=.19
+    for(const [a,b,c,d] of barriers[f]){
+      if(x>a-radius && x<c+radius && z>b-radius && z<d+radius) return false
+    }
+    for(const dx of [-radius,radius]) for(const dz of [-radius,radius]){
+      if(!decks[f].some(([a,b,c,d])=>x+dx>=a && x+dx<=c && z+dz>=b && z+dz<=d)) return false
+    }
+    return true
+  }
+  return {foundation,floors,walls,doors,ceilings,roof,secret,walkable}
 }
 
 export function trim(w: Workshop, levels: ReturnType<typeof house>) {
