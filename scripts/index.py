@@ -78,13 +78,14 @@ def scan_maps():
         if "Carnival_inside" in file.name:
             grid = [178, 198]  # 8900 x 9900 at 50 px, not the Roll20 room size
         town_sheet = file.name.startswith(("044-map-2.3-", "045-map-2.3-"))
-        if town_sheet or file.name.startswith(("049-map-2.4-", "050-map-2.4-")):
+        loom_sheet = file.name.startswith(("062-map-3.2-", "063-map-3.2-"))
+        if town_sheet or loom_sheet or file.name.startswith(("049-map-2.4-", "050-map-2.4-")):
             grid = [42, 57]
         maps[path] = dict(pixels=[w, h], grid=grid)
-        if town_sheet:
-            maps[path]["feetPerCell"] = 10  # Map 2.3 includes the illustration above town.
-        elif file.name == "free_Hither_Downfall(84x76).jpg" or "bavlornas" in file.name.lower():
-            maps[path]["feetPerCell"] = 5  # Town VTT doubles the lower 42 x 38 cells.
+        if town_sheet or loom_sheet:
+            maps[path]["feetPerCell"] = 10
+        elif file.name == "free_Hither_Downfall(84x76).jpg" or re.search("bavlornas|loomlurch", file.name, re.I):
+            maps[path]["feetPerCell"] = 5
         if grid:
             maps[path]["pixelsPerCell"] = [round(w / grid[0], 3), round(h / grid[1], 3)]
     assert len(maps) == 179 and len(notes) == 4, (len(maps), len(notes))
@@ -113,6 +114,11 @@ def main():
             if key in rooms:
                 entry["rooms"] = {name.split(".")[0]: dict(zh=name.split(".", 1)[1].strip(), pdfPage=n)
                                   for _, name, n in toc if re.match(rooms[key] + r"\d+\.", name)}
+                if key == "loomlurch":
+                    # The bookmark drops the last character of the garden heading.
+                    garden = entry["rooms"]["L5"]
+                    heading = doc[garden["pdfPage"] - 1].get_text()
+                    garden["zh"] = re.search(r"L5\.\s*(\S+?)Granny", heading).group(1)
             locations.append(entry)
         result = dict(pdf=PDF.name, pageCount=len(doc), locations=locations, maps=maps, sizing=notes)
     OUT.parent.mkdir(exist_ok=True)

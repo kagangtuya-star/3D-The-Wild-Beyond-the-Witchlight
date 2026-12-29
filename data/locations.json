@@ -624,7 +624,7 @@
           "pdfPage": 117
         },
         "L5": {
-          "zh": "夜影奶奶的花",
+          "zh": "夜影奶奶的花园",
           "pdfPage": 118
         },
         "L6": {
@@ -1714,6 +1714,7 @@
         84,
         114
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         50.0,
         50.0
@@ -1742,6 +1743,7 @@
         112,
         114
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         100.0,
         100.0
@@ -1756,6 +1758,7 @@
         84,
         114
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         100.0,
         100.0
@@ -1966,6 +1969,7 @@
         112,
         114
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         50.0,
         50.0
@@ -3408,14 +3412,30 @@
         4200,
         5700
       ],
-      "grid": null
+      "grid": [
+        42,
+        57
+      ],
+      "feetPerCell": 10,
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
     },
     "maps/巫光之外的荒野：模组地图/063-map-3.2-loomlurch-player.jpg": {
       "pixels": [
         4200,
         5700
       ],
-      "grid": null
+      "grid": [
+        42,
+        57
+      ],
+      "feetPerCell": 10,
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
     },
     "maps/巫光之外的荒野：模组地图/072-map-4.1-yon.jpg": {
       "pixels": [
