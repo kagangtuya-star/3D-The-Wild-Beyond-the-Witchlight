@@ -8,6 +8,8 @@ export interface Stage {
   scene: T.Scene
   grid: T.GridHelper
   home: Shot
+  focus?: (id:string) => Shot
+  range?: number
   floor?: () => number
   setFloor?: (level:number) => void
   mount?(rig: import('./camera').Rig): void

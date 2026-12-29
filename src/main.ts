@@ -36,7 +36,8 @@ function route(){
   const id=location.hash.slice(1).split('?')[0]
   return basic?'m0':places.some(p=>p.id===id)?id:params.get('stage')==='m1'?'bavlorna':'prismeer'
 }
-const world=(id:string)=>id!=='bavlorna'&&id!=='m0'
+const fair=(id:string)=>places.some(p=>p.id===id&&p.chapter===1)
+const world=(id:string)=>id!=='bavlorna'&&id!=='m0'&&!fair(id)
 document.querySelector('#crest')!.innerHTML = crest
 
 function button(parent: HTMLElement, label: string, icon: string, action: () => void) {
@@ -104,18 +105,14 @@ function saveView(){
     lastView=hash
   }
 }
-async function load(id=route(),restore=false) {
-  const stage = await stages.load(async () => basic ? (await import('./stage')).create()
-    : world(id)? (await import('./world')).create(id=>void travel(id)) : (await import('./cottage')).create(renderer))
-  if (!stage) return
+function arrive(id:string,restore:boolean){
+  const stage=stages.current!
   current=id
-  renderer.shadowMap.needsUpdate=true
-  document.body.classList.toggle('world',world(id))
-  document.querySelector('h1')!.textContent = stage.title
-  document.querySelector('small')!.textContent = stage.subtitle
+  const site=fair(id)?places.find(p=>p.id===id):undefined
+  document.querySelector('h1')!.textContent = site?.zh??stage.title
+  document.querySelector('small')!.textContent = site?.en??stage.subtitle
   rig.framing=id==='prismeer'?1.37:1.03
-  rig.setHome(world(id)&&id!=='prismeer'?focusShot(id):stage.home)
-  stage.mount?.(rig)
+  rig.setHome(world(id)&&id!=='prismeer'?focusShot(id):stage.focus?.(id)??stage.home,stage.range)
   if(restore){
     const query=new URLSearchParams(location.hash.split('?')[1])
     const floor=Number(query.get('floor'))
@@ -123,6 +120,16 @@ async function load(id=route(),restore=false) {
     rig.restore(query.get('view')??'')
   }
   markView()
+}
+async function load(id=route(),restore=false) {
+  const stage = await stages.load(async () => basic ? (await import('./stage')).create()
+    : world(id)? (await import('./world')).create(id=>void travel(id))
+    : fair(id)? (await import('./carnival')).create(renderer) : (await import('./cottage')).create(renderer))
+  if (!stage) return
+  renderer.shadowMap.needsUpdate=true
+  document.body.classList.toggle('world',world(id))
+  stage.mount?.(rig)
+  arrive(id,restore)
   gridButton.ariaPressed = 'false'
 }
 let cloud=0
@@ -148,7 +155,8 @@ async function travel(id:string,restore=false){
   directory?.close()
   document.body.classList.add('travelling')
   const from=rig.camera.position.clone(),target=rig.controls.target.clone()
-  const focus=new T.Vector3(...(world(current)&&id!=='prismeer'?focusShot(id).target:stages.current.home.target))
+  const focus=new T.Vector3(...(world(current)&&id!=='prismeer'?focusShot(id).target:
+    fair(current)&&fair(id)?stages.current.focus!(id).target:stages.current.home.target))
   const eye=from.clone().sub(target).normalize().multiplyScalar(world(id)?18:5).add(focus)
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
   rig.controls.enabled=false
@@ -158,12 +166,8 @@ async function travel(id:string,restore=false){
       rig.camera.position.lerpVectors(from,eye,t)
       rig.camera.lookAt(rig.controls.target.lerpVectors(target,focus,t))
     })
-    if(world(current)&&world(id)&&!restore){
-      current=id
-      rig.framing=id==='prismeer'?1.37:1.03
-      rig.setHome(id==='prismeer'?stages.current.home:focusShot(id))
-      markView()
-    }else await load(id,restore)
+    if((world(current)&&world(id)&&!restore)||(fair(current)&&fair(id))) arrive(id,restore)
+    else await load(id,restore)
     const landing=rig.camera.position.clone()
     const origin=landing.clone().lerp(rig.controls.target,world(id)?.28:-.25)
     await animate(reduced?1:650,t=>{

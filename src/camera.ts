@@ -6,6 +6,7 @@ export type Mode = 'orbit' | 'iso' | 'fly' | 'walk'
 export interface WalkSurface {
   start(): Shot
   allows(x: number, z: number): boolean
+  elevation?(x:number,z:number):number
 }
 export class Rig {
   private perspective = new T.PerspectiveCamera(44, 1, 0.06, 650)
@@ -53,7 +54,9 @@ export class Rig {
     this.orthographic.updateProjectionMatrix()
   }
 
-  setHome(shot: Shot) {
+  setHome(shot: Shot, range = 160) {
+    this.controls.maxDistance = range
+    this.perspective.far = this.orthographic.far = Math.max(650,range*2)
     this.origin = shot
     this.view('orbit')
   }
@@ -95,12 +98,12 @@ export class Rig {
   restore(value:string){
     const [mode,...parts]=value.split(',')
     const coords=parts.map(Number)
-    if(!['orbit','iso','fly','walk'].includes(mode)||coords.length!==7||coords.some(n=>!Number.isFinite(n)||Math.abs(n)>640)) return
+    if(!['orbit','iso','fly','walk'].includes(mode)||coords.length!==7||coords.some(n=>!Number.isFinite(n)||Math.abs(n)>this.perspective.far-10)) return
     if(mode==='walk'&&!this.surface) return
     this.view(mode as Mode)
     this.camera.position.fromArray(coords)
     this.controls.target.fromArray(coords,3)
-    if(mode==='walk') this.camera.position.y=this.footHeight
+    if(mode==='walk') this.camera.position.y=this.footHeight+(this.surface?.elevation?.(coords[0],coords[2])??0)
     if(mode==='iso') this.camera.zoom=T.MathUtils.clamp(coords[6],.05,100)
     this.camera.lookAt(this.controls.target)
     this.camera.updateProjectionMatrix()
@@ -114,7 +117,7 @@ export class Rig {
     const dx = (key('D') - key('A')) * speed, dz = (key('S') - key('W')) * speed
     if (this.mode === 'walk') {
       const p = this.camera.position
-      p.y = this.footHeight
+      p.y = this.footHeight+(this.surface?.elevation?.(p.x,p.z)??0)
       if (!dx && !dz) return
       const forward = this.camera.getWorldDirection(new T.Vector3()).setY(0).normalize()
       const steps = Math.ceil(Math.hypot(dx,dz) / .1)
@@ -124,6 +127,7 @@ export class Rig {
         const z = p.z + (forward.x * dx - forward.z * dz) / steps
         if (!this.surface || this.surface.allows(p.x,z)) p.z = z
       }
+      p.y = this.footHeight+(this.surface?.elevation?.(p.x,p.z)??0)
       return
     }
     this.camera.translateX(dx)

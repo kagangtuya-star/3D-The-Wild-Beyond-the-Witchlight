@@ -52,3 +52,10 @@ body.world :is([title="五尺网格"],[title="地面漫游"]) { display:none }
   #pins button { font-size:12px; padding:0 6px }
 }
 body:not(.world) .directory { top:auto; bottom:0 }
+#carnival { position:fixed;left:26px;top:94px;padding:5px;background:#10282cee;border:1px solid #fce0a85c;border-radius:7px;display:flex;gap:2px }
+.clean #carnival,.travelling #carnival { display:none }
+@media(max-width:680px) {
+  #carnival { left:12px;top:76px;flex-direction:column }
+  #carnival button { width:36px;height:36px }
+  body:not(.world) small { display:block;max-width:calc(100vw - 133px) }
+}

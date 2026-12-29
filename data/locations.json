@@ -12,7 +12,7 @@
         "maps/free_ch1/free_feywild_Carnival_inside.jpg",
         "maps/巫光之外的荒野：模组地图/015-map-1.1.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "ticket",
@@ -24,7 +24,7 @@
         "maps/free_ch1/free_Ticket_Booth(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-01 Witchlight Carnival Ticket Booth 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "big-top",
@@ -36,7 +36,7 @@
         "maps/free_ch1/free_Big_Top(34x34).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-02 Witchlight Carnival Big Top 20x32.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "teapot",
@@ -48,7 +48,7 @@
         "maps/free_ch1/free_Bubble-Pop_Teapot(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-03 Witchlight Carnival Bubble-Pop 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "calliope",
@@ -59,7 +59,7 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-04 Witchlight Carnival Calliope 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "carousel",
@@ -71,7 +71,7 @@
         "maps/free_ch1/Free_Carousel(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-05 Witchlight Carnival Carousel 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "dragonfly",
@@ -83,7 +83,7 @@
         "maps/free_ch1/free_Dragonfly_Rides(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-06 Witchlight Carnival Dragonfly Rides 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "orchard",
@@ -95,7 +95,7 @@
         "maps/free_ch1/free_Feasting_Orchard(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-07 Witchlight Carnival Feasting Orchard 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "swans",
@@ -107,7 +107,7 @@
         "maps/free_ch1/free_Gondola_Swans(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-08 Witchlight Carnival Gondola Swans 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "illusions",
@@ -119,7 +119,7 @@
         "maps/free_ch1/free_Hall_of_Illusions(11x20).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-09 Witchlight Carnival Hall of Illusions 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "lost-property",
@@ -130,7 +130,7 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-10 Witchlight Carnival Lost Property 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "mystery-mine",
@@ -144,7 +144,7 @@
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-11 Witchlight Carnival Mystery Mine 20x16.jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-12 Witchlight Carnival Mystery Ride 10x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "pixies",
@@ -157,7 +157,7 @@
         "maps/free_ch1/free_Pixie_Kingdom(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-13 Witchlight Carnival Pixie Kingdom 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "silversong",
@@ -168,7 +168,7 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-14 Witchlight Carnival Silversong Lake 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "stalls",
@@ -179,7 +179,7 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-15 Witchlight Carnival Small Stalls 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "snails",
@@ -191,7 +191,7 @@
         "maps/free_ch1/free_Snail_Racing(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-16 Witchlight Carnival Snail Racing 64x40.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "staff",
@@ -203,7 +203,7 @@
         "maps/free_ch1/free_Staff_Area(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-17 Witchlight Carnival Staff Area 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "prismeer",

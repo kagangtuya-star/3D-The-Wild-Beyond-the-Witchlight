@@ -81,7 +81,8 @@ export async function checkWorld(page,sample,snap){
   if(capture){
     await page.setViewportSize({width:1920,height:1080})
     for(const id of ['yon','thither','palace','hither','carnival']){
-      await page.evaluate(id=>window.sandbox.travel(id),id)
+      if(id==='carnival') await page.evaluate(()=>window.sandbox.rig.view('orbit',{eye:[-7.16,8.48,23.66],target:[-8.6,2,15.2]}))
+      else await page.evaluate(id=>window.sandbox.travel(id),id)
       await snap(id)
     }
     await page.setViewportSize({width:390,height:844})
