@@ -77,14 +77,15 @@ def scan_maps():
         grid = list(map(int, match.groups())) if match else None
         if "Carnival_inside" in file.name:
             grid = [178, 198]  # 8900 x 9900 at 50 px, not the Roll20 room size
-        town_sheet = file.name.startswith(("044-map-2.3-", "045-map-2.3-"))
-        loom_sheet = file.name.startswith(("062-map-3.2-", "063-map-3.2-"))
-        # Motherhorn's grid repeats every 100 px; its printed scale is still unconfirmed.
-        theater_sheet = file.name.startswith(("081-map-4.2-", "082-map-4.2-"))
-        if town_sheet or loom_sheet or theater_sheet or file.name.startswith(("049-map-2.4-", "050-map-2.4-")):
+        # Official sheets share a 100 px grid, but the cottage uses a different scale.
+        ten_foot_sheet = file.name.startswith((
+            "044-map-2.3-", "045-map-2.3-", "062-map-3.2-", "063-map-3.2-",
+            "081-map-4.2-", "082-map-4.2-",
+        ))
+        if ten_foot_sheet or file.name.startswith(("049-map-2.4-", "050-map-2.4-")):
             grid = [42, 57]
         maps[path] = dict(pixels=[w, h], grid=grid)
-        if town_sheet or loom_sheet:
+        if ten_foot_sheet:
             maps[path]["feetPerCell"] = 10
         elif file.name == "free_Hither_Downfall(84x76).jpg" or re.search("bavlornas|loomlurch", file.name, re.I):
             maps[path]["feetPerCell"] = 5

@@ -3460,6 +3460,7 @@
         42,
         57
       ],
+      "feetPerCell": 10,
       "pixelsPerCell": [
         100.0,
         100.0
@@ -3474,6 +3475,7 @@
         42,
         57
       ],
+      "feetPerCell": 10,
       "pixelsPerCell": [
         100.0,
         100.0
