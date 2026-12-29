@@ -2,7 +2,7 @@ import * as T from 'three'
 import { random, type Point } from '../scene'
 import { Workshop, bark, cell, moss, oak, tau, v } from './workshop'
 
-export function marsh(w:Workshop) {
+export function marsh(w:Workshop, town=false) {
   const wetland=w.layer()
   const floating=w.layer()
   const rng=random(29845)
@@ -53,6 +53,8 @@ export function marsh(w:Workshop) {
     }
   }
   const base=w.layer()
+  const scale=town?2.2:1
+  base.scale.set(scale,1,scale)
   for(const [y,h,r,c] of [[-1.47,1.8,26,0x314045],[-2.34,.2,26.1,0xc38747],[-2.66,.48,25.6,0x203443]]) {
     const band=new T.Mesh(new T.CylinderGeometry(r,r-.18,h,128),new T.MeshLambertMaterial({color:c}))
     band.position.y=y
@@ -61,7 +63,7 @@ export function marsh(w:Workshop) {
   w.group=wetland
   for(let i=0;i<32;i++) {
     const a=tau*i/32
-    const d=20.5+rng()*2.2, x=Math.cos(a)*d,z=Math.sin(a)*d
+    const d=(20.5+rng()*2.2)*scale, x=Math.cos(a)*d,z=Math.sin(a)*d
     for(let j=0;j<9;j++){
       const u=x+rng()*4-2,b=z+rng()*4-2
       const r=1+rng()*2.3
@@ -96,7 +98,7 @@ export function marsh(w:Workshop) {
   wetland.add(new T.Mesh(canopy,willow))
   w.group=floating
   for(let i=0;i<78;i++){
-    const a=tau*rng(),d=7+rng()*10
+    const a=tau*rng(),d=7+rng()*(town?17:10)
     const x=d*Math.cos(a),z=d*Math.sin(a)
     for(let j=0;j<5;j++){
       const r=.18+rng()*.49
@@ -110,7 +112,7 @@ export function marsh(w:Workshop) {
       w.piece('round',[x,.28,z],[.115,.13,.115],0xffad39,undefined,'light')
     }
   }
-  return {floating,base}
+  return {floating,base,scale}
 }
 
 const noise = `
@@ -125,11 +127,11 @@ float noise(vec2 p) {
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
 }`
 
-export function atmosphere(scene:T.Scene, renderer:T.WebGLRenderer, w:Workshop,base:T.Group) {
+export function atmosphere(scene:T.Scene, renderer:T.WebGLRenderer, w:Workshop,base:T.Group,scale=1) {
   const target=new T.WebGLRenderTarget(640,384)
   const mirror=new T.PerspectiveCamera()
   const matrix=new T.Matrix4()
-  const uniforms={clock:w.clock, reflection:{value:target.texture}, project:{value:matrix}, dusk:{value:1}}
+  const uniforms={clock:w.clock, reflection:{value:target.texture}, project:{value:matrix}, dusk:{value:1},extent:{value:scale}}
   const vertexShader=`varying vec3 wp;
     void main(){
       wp=(modelMatrix*vec4(position,1.)).xyz;
@@ -155,14 +157,14 @@ export function atmosphere(scene:T.Scene, renderer:T.WebGLRenderer, w:Workshop,b
   }))
   const water=new T.Mesh(new T.CircleGeometry(26.04*cell,128).rotateX(-Math.PI/2),new T.ShaderMaterial({
     uniforms,vertexShader,side:T.DoubleSide,
-    fragmentShader:`varying vec3 wp; uniform mat4 project; uniform sampler2D reflection; uniform float clock,dusk;
+    fragmentShader:`varying vec3 wp; uniform mat4 project; uniform sampler2D reflection; uniform float clock,dusk,extent;
     ${noise}
     void main(){
       vec2 p=wp.xz;
       float t=clock*.37;
       float n=noise(p*.32+t*.25);
       float ripple=noise(p*vec2(.58,3.4)+n*2.+vec2(t,-t));
-      float shoal=smoothstep(19.,32.,length(p)+n*6.-wp.y*2.);
+      float shoal=smoothstep(19.,32.,length(p)/extent+n*6.-wp.y*2.);
       vec3 base=mix(vec3(.052,.21,.27),vec3(.18,.55,.48),n+.34*shoal);
       vec4 clip=project*vec4(wp,1.);
       vec2 uv=clip.xy/clip.w*.5+.5+vec2(.006,.02)*(ripple-.5)+.008*(n-.5);
@@ -178,16 +180,20 @@ export function atmosphere(scene:T.Scene, renderer:T.WebGLRenderer, w:Workshop,b
   scene.add(sky,water)
   const mist=new T.Mesh(new T.PlaneGeometry(76,76).rotateX(-Math.PI/2),new T.ShaderMaterial({
     uniforms,vertexShader,transparent:true,depthWrite:false,
-    fragmentShader:`varying vec3 wp; uniform float clock; ${noise}
+    fragmentShader:`varying vec3 wp; uniform float clock,extent; ${noise}
       void main(){
         vec2 p=wp.xz*.124;
         float n=noise(p+clock*.032)*.62+noise(p*2.7-clock*.054)*.38;
-        float edge=1.-smoothstep(31.,38.,length(wp.xz));
+        float edge=1.-smoothstep(31.,38.,length(wp.xz)/extent);
         float wisps=smoothstep(.29,.76,n)*edge*.27;
         gl_FragColor=vec4(.65,.85,.85,wisps);
       }`,
   }))
   scene.add(mist)
+  water.scale.set(scale,1,scale)
+  mist.scale.set(scale,1,scale)
+  // Keep the far hemisphere within the clip plane on portrait displays.
+  sky.scale.setScalar(scale===1?1:scale*.74)
   const stars=new T.BufferGeometry()
   const positions=[]
   for(let i=0;i<480;i++) positions.push((w.rng()-.5)*58,w.rng()**2*13+.64,(w.rng()-.5)*58)
@@ -212,7 +218,7 @@ export function atmosphere(scene:T.Scene, renderer:T.WebGLRenderer, w:Workshop,b
   let last=-1
   function reflect(cam:T.Camera,time:number) {
     mist.position.y=water.position.y+.65
-    if(!(cam instanceof T.PerspectiveCamera) || cam.position.y<water.position.y || time-last<.075) return
+    if(!(cam instanceof T.PerspectiveCamera) || cam.position.y<water.position.y || (time>=last&&time-last<.075)) return
     last=time
     mirror.copy(cam)
     mirror.position.y=2*water.position.y-cam.position.y

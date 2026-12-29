@@ -11,7 +11,7 @@ import crest from 'lucide-static/icons/compass.svg?raw'
 import stats from 'lucide-static/icons/activity.svg?raw'
 import { Rig, type Mode } from './camera'
 import { Scenes } from './scene'
-import { atlas, focusShot, places } from './atlas'
+import { atlas, focusShot, hitherSites, places } from './atlas'
 import { veil } from './world/sky'
 import './style.css'
 
@@ -37,7 +37,7 @@ function route(){
   return basic?'m0':places.some(p=>p.id===id)?id:params.get('stage')==='m1'?'bavlorna':'prismeer'
 }
 const fair=(id:string)=>places.some(p=>p.id===id&&p.chapter===1)
-const world=(id:string)=>id!=='bavlorna'&&id!=='m0'&&!fair(id)
+const world=(id:string)=>id!=='bavlorna'&&id!=='m0'&&!fair(id)&&!hitherSites.has(id)
 document.querySelector('#crest')!.innerHTML = crest
 
 function button(parent: HTMLElement, label: string, icon: string, action: () => void) {
@@ -124,6 +124,7 @@ function arrive(id:string,restore:boolean){
 async function load(id=route(),restore=false) {
   const stage = await stages.load(async () => basic ? (await import('./stage')).create()
     : world(id)? (await import('./world')).create(id=>void travel(id))
+    : hitherSites.has(id)? (await import('./hither')).create(renderer,id,()=>void travel('bavlorna'))
     : fair(id)? (await import('./carnival')).create(renderer) : (await import('./cottage')).create(renderer))
   if (!stage) return
   renderer.shadowMap.needsUpdate=true

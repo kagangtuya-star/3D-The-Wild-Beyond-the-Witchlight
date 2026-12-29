@@ -5,11 +5,13 @@ import { preview } from 'vite'
 import { checkCottage } from './check-cottage.mjs'
 import { checkWorld } from './check-world.mjs'
 import { checkCarnival } from './check-carnival.mjs'
+import { checkHither } from './check-hither.mjs'
 
 const basic = process.argv.includes('m0')
 const world = process.argv.includes('m2')
 const fair = process.argv.includes('m3a')
-const dir = `artifacts/screenshots/${basic ? 'm0' : world ? 'm2-world' : fair ? 'm3a-carnival' : 'm1-bavlorna'}`
+const swamp = process.argv.includes('m3b')
+const dir = `artifacts/screenshots/${basic ? 'm0' : world ? 'm2-world' : fair ? 'm3a-carnival' : swamp ? 'm3b-hither' : 'm1-bavlorna'}`
 await mkdir(dir, {recursive: true})
 const server = await preview({preview: {host: '127.0.0.1', port: 4180}})
 const errors = []
@@ -22,7 +24,7 @@ try {
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
   page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`) })
   page.on('requestfailed', r => errors.push(r.url()))
-  await page.goto(`${server.resolvedUrls.local[0]}?check&step&stage=${basic ? 'm0' : world || fair ? 'm2' : 'm1'}`)
+  await page.goto(`${server.resolvedUrls.local[0]}?check&step&stage=${basic ? 'm0' : world || fair || swamp ? 'm2' : 'm1'}`)
   await page.waitForFunction(() => window.sandbox)
   async function sample() {
     return page.evaluate(() => {
@@ -47,8 +49,8 @@ try {
     await page.screenshot({path: `${dir}/${name}.jpg`, quality: 91})
     console.log(name, info.calls, info.triangles, info.geometries, info.textures, info.range)
   }
-  if(world||fair){
-    const trips=await (fair?checkCarnival:checkWorld)(page,sample,snap)
+  if(world||fair||swamp){
+    const trips=await (swamp?checkHither:fair?checkCarnival:checkWorld)(page,sample,snap)
     assert.deepEqual(errors, [])
     if(!process.argv.includes('smoke')) await writeFile(`${dir}/report.json`,JSON.stringify({readings,errors,trips,retiredCollected:true},null,2))
   }else{

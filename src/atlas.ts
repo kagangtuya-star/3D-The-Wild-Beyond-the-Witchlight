@@ -8,6 +8,7 @@ import type { Point, Shot } from './scene'
 interface Place {id:string;chapter:number;zh:string;en:string;alias?:string}
 declare const __PLACES__: Place[]
 export const places=__PLACES__
+export const hitherSites=new Set(['downfall','queens-way','tower','telemy','tollway','inn','well','battlefield'])
 const chapters=['prismeer','carnival','hither','thither','yon','palace']
 export function anchor(id:string){
   const place=places.find(p=>p.id===id)
@@ -60,7 +61,7 @@ export function atlas(go:(id:string)=>void) {
         if(![p.zh,p.en,p.alias??''].join(' ').toLowerCase().replace(/[’']/g,'').includes(term)) continue
         const row=document.createElement('div')
         const place=document.createElement('button'),fav=document.createElement('button')
-        const type=p.id==='bavlorna'||p.id==='carnival'?'立体沙盘':p.chapter===1?'园内设施':p.id==='prismeer'?'全境':points[p.id]?'缩景定位':'区域定位'
+        const type=p.id==='bavlorna'||p.id==='carnival'||hitherSites.has(p.id)?'立体沙盘':p.chapter===1?'园内设施':p.id==='prismeer'?'全境':points[p.id]?'缩景定位':'区域定位'
         place.innerHTML=`<span>${p.zh}<small>${p.en}</small></span><em>${type}</em>`
         place.onclick=()=>{toggle(false);go(p.id)}
         fav.innerHTML=star

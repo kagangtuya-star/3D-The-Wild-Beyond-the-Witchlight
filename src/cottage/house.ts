@@ -4,7 +4,7 @@ import { Workshop, bark, brass, iron, milk, moss, oak, tau, v } from './workshop
 const planks = [0xa66942,0xb9784a,0x955538,0xbb8050,0xa05e43]
 const siding = [0x844332,0x9f5737,0xb06543,0x753e31,0x864638]
 
-export function house(w: Workshop) {
+export function house(w: Workshop, anchors?: Point[]) {
   const foundation = w.layer()
   const floors = [w.layer(),w.layer(),w.layer()]
   const walls = floors.map(f => w.layer(f))
@@ -248,14 +248,18 @@ export function house(w: Workshop) {
   w.box([-6,9.69,-2.42],[.68,1.38,.11],0x386a6e)
   w.piece('ring',[-6,9.83,-2.33],[.31,1,.57],brass,[Math.PI/2,0,0])
   w.group=foundation
+  let corner=0
   for(const x of [-5.35,5.35]) for(const z of [-5.3,5.35]){
     const points: Point[]=[]
+    const anchor=anchors?.[corner++]
     for(let i=0;i<=20;i++) {
-      const t=i/20, p:Point=[x*(1+t*2.34),8.4-3*t-2.2*Math.sin(t*Math.PI),z*(1+t*1.66)]
+      const t=i/20
+      const p:Point=anchor?[x+(anchor[0]-x)*t,8.4+(anchor[1]-8.4)*t-1.4*Math.sin(t*Math.PI),z+(anchor[2]-z)*t]
+        :[x*(1+t*2.34),8.4-3*t-2.2*Math.sin(t*Math.PI),z*(1+t*1.66)]
       points.push(p)
       if(i>1&&i<19&&w.rng()>.28) {
         const cloth=w.pick([0xd47c54,0x77958b,0xcfad74,0x8d526e])
-        const yaw=x*z>0?-.61:.61
+        const yaw=anchor?Math.atan2(z-anchor[2],anchor[0]-x):x*z>0?-.61:.61
         const length=.49+w.rng()*.48
         w.piece('box',[p[0],p[1]-length*.48,p[2]],[.49,length,.032],cloth,[.1,yaw,w.rng()*.2-.1])
         if(i%3===0) for(const s of [-1,1]){
@@ -265,6 +269,7 @@ export function house(w: Workshop) {
       }
     }
     w.path(points,.028,oak)
+    if(anchor) continue
     const [a,h,b]=points[20]
     w.beam([a,-1,b],[a,h+.35,b],.145,bark,true)
     w.piece('stone',[a,h+.37,b],[.2,.15,.19],moss)

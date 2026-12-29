@@ -241,7 +241,7 @@
         "maps/free_Hither/free_Hither_Queens_way_below(30x40).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-03 Hither Reaching the Bottom 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "well",
@@ -255,7 +255,7 @@
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-02 Hither O-Well Wet 20x16.jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-05 Hither Gushing O-Well 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "inn",
@@ -267,7 +267,7 @@
         "maps/free_Hither/free_Hither_Inn_End_Road(50x40).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-06 Hither Inn at the End of the Road 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "battlefield",
@@ -279,7 +279,7 @@
         "maps/free_Hither/free_Hither_Waterlogged_Battlefield(20x20).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-09 Hither Waterlogged Battlefield 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "tower",
@@ -291,7 +291,7 @@
         "maps/free_Hither/free_Hither_Slanted_tower(15x15).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-10 Hither Slanty Tower 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "telemy",
@@ -304,7 +304,7 @@
         "maps/free_Hither/free_Hither_Telemy_Hill_Inside(30x20).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-11 Hither Telemy Hill 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "tollway",
@@ -316,7 +316,7 @@
         "maps/free_Hither/free_Hither_Brigands_Tollway(50x50).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-13 Hither Brigands Tollway 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "downfall",
@@ -336,7 +336,7 @@
         "maps/巫光之外的荒野：模组地图/044-map-2.3-downfall.jpg",
         "maps/巫光之外的荒野：模组地图/045-map-2.3-downfall-player.jpg"
       ],
-      "status": "indexed",
+      "status": "verified",
       "alias": "倾圮镇",
       "rooms": {
         "D1": {

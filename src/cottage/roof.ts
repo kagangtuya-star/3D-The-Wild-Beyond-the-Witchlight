@@ -2,7 +2,8 @@ import * as T from 'three'
 import type { Point } from '../scene'
 import { Workshop, bark, brass, moss, oak, tau, v } from './workshop'
 
-export function roofs(w:Workshop, roof:T.Group) {
+type Gable=[x:number,z:number,y:number,width:number,length:number,rise:number,lean:number,turn?:boolean]
+export function roofs(w:Workshop, roof:T.Group, custom?:Gable[]) {
   w.group=roof
   const vertices:number[]=[], colors:number[]=[]
   function face(a:Point,b:Point,c:Point,color:number,shade=1) {
@@ -79,14 +80,14 @@ export function roofs(w:Workshop, roof:T.Group) {
     }
     for(let i=0;i<cols;i++) w.beam(pt(0,1,(i/cols-.5)*length),pt(0,1,((i+1)/cols-.5)*length),.107,0x844931,true)
   }
-  gable(-1,-.5,14.82,10.35,9.4,6.22,1.86)
-  gable(-7.52,0,10.87,5.7,16.24,3.98,-.94)
-  gable(-1.45,5.38,10.88,6.4,3.6,2.46,.68)
-  gable(4.65,4.52,10.83,9.3,7.32,3.87,1.24)
-  gable(5.15,-4.51,10.87,5.46,8.4,3.2,-1,true)
-  gable(-1.12,-5.96,10.88,6.22,4.3,2.45,.66)
-  gable(4.63,-.51,10.8,3.95,4.4,1.66,-.42)
-  for(const [x,z,y,dx] of [[-4.2,-1,17.4,-.8],[6.85,2.64,12.3,.83],[-7.83,-4,13.3,-.54]]) {
+  const gables:Gable[]=custom??[
+    [-1,-.5,14.82,10.35,9.4,6.22,1.86],[-7.52,0,10.87,5.7,16.24,3.98,-.94],
+    [-1.45,5.38,10.88,6.4,3.6,2.46,.68],[4.65,4.52,10.83,9.3,7.32,3.87,1.24],
+    [5.15,-4.51,10.87,5.46,8.4,3.2,-1,true],[-1.12,-5.96,10.88,6.22,4.3,2.45,.66],
+    [4.63,-.51,10.8,3.95,4.4,1.66,-.42],
+  ]
+  for(const spec of gables) gable(...spec)
+  if(!custom) for(const [x,z,y,dx] of [[-4.2,-1,17.4,-.8],[6.85,2.64,12.3,.83],[-7.83,-4,13.3,-.54]]) {
     const a:Point=[x,y,z], b:Point=[x+dx,y+2.2,z+.3], c:Point=[x+dx*.64,y+3.56,z+.2]
     w.beam(a,b,.79,0x723d39)
     w.beam(b,c,.76,0x7a3f38)
