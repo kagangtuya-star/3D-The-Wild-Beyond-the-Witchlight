@@ -1,0 +1,3468 @@
+{
+  "pdf": "WBW_巫光之外的荒野2.0.pdf",
+  "pageCount": 248,
+  "locations": [
+    {
+      "id": "carnival",
+      "chapter": 1,
+      "zh": "巫光嘉年华",
+      "en": "Witchlight Carnival",
+      "pdfPage": 24,
+      "maps": [
+        "maps/free_ch1/free_feywild_Carnival_inside.jpg",
+        "maps/巫光之外的荒野：模组地图/015-map-1.1.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "ticket",
+      "chapter": 1,
+      "zh": "售票厅",
+      "en": "Ticket Booth",
+      "pdfPage": 32,
+      "maps": [
+        "maps/free_ch1/free_Ticket_Booth(40x30).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-01 Witchlight Carnival Ticket Booth 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "big-top",
+      "chapter": 1,
+      "zh": "大尖顶舞厅",
+      "en": "Big Top",
+      "pdfPage": 33,
+      "maps": [
+        "maps/free_ch1/free_Big_Top(34x34).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-02 Witchlight Carnival Big Top 20x32.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "teapot",
+      "chapter": 1,
+      "zh": "咕咚泡茶壶",
+      "en": "Bubble-Pop Teapot",
+      "pdfPage": 34,
+      "maps": [
+        "maps/free_ch1/free_Bubble-Pop_Teapot(40x30).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-03 Witchlight Carnival Bubble-Pop 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "calliope",
+      "chapter": 1,
+      "zh": "汽笛风琴",
+      "en": "Calliope",
+      "pdfPage": 35,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-04 Witchlight Carnival Calliope 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "carousel",
+      "chapter": 1,
+      "zh": "旋转木独角兽",
+      "en": "Carousel",
+      "pdfPage": 35,
+      "maps": [
+        "maps/free_ch1/Free_Carousel(40x30).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-05 Witchlight Carnival Carousel 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "dragonfly",
+      "chapter": 1,
+      "zh": "巨蜻蜓骑骑乐",
+      "en": "Dragonfly Rides",
+      "pdfPage": 37,
+      "maps": [
+        "maps/free_ch1/free_Dragonfly_Rides(40x30).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-06 Witchlight Carnival Dragonfly Rides 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "orchard",
+      "chapter": 1,
+      "zh": "宴乐果园",
+      "en": "Feasting Orchard",
+      "pdfPage": 38,
+      "maps": [
+        "maps/free_ch1/free_Feasting_Orchard(40x30).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-07 Witchlight Carnival Feasting Orchard 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "swans",
+      "chapter": 1,
+      "zh": "天鹅凤尾船",
+      "en": "Gondola Swans",
+      "pdfPage": 39,
+      "maps": [
+        "maps/free_ch1/free_Gondola_Swans(40x30).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-08 Witchlight Carnival Gondola Swans 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "illusions",
+      "chapter": 1,
+      "zh": "幻象大厅",
+      "en": "Hall of Illusions",
+      "pdfPage": 39,
+      "maps": [
+        "maps/free_ch1/free_Hall_of_Illusions(11x20).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-09 Witchlight Carnival Hall of Illusions 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "lost-property",
+      "chapter": 1,
+      "zh": "失物招领处",
+      "en": "Lost Property",
+      "pdfPage": 41,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-10 Witchlight Carnival Lost Property 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "mystery-mine",
+      "chapter": 1,
+      "zh": "神秘矿井",
+      "en": "Mystery Mine",
+      "pdfPage": 42,
+      "maps": [
+        "maps/free_ch1/ad_Mystery_Mine(40x30).jpg",
+        "maps/free_ch1/free_Mystery_Mine(40x30).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-11 Witchlight Carnival Mystery Mine 20x16.jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-12 Witchlight Carnival Mystery Ride 10x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "pixies",
+      "chapter": 1,
+      "zh": "皮克精王国",
+      "en": "Pixie Kingdom",
+      "pdfPage": 43,
+      "maps": [
+        "maps/free_ch1/ad_Pixie_Kingdom(40x30).jpg",
+        "maps/free_ch1/free_Pixie_Kingdom(40x30).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-13 Witchlight Carnival Pixie Kingdom 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "silversong",
+      "chapter": 1,
+      "zh": "银歌湖",
+      "en": "Silversong Lake",
+      "pdfPage": 44,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-14 Witchlight Carnival Silversong Lake 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "stalls",
+      "chapter": 1,
+      "zh": "杂货小摊",
+      "en": "Small Stalls",
+      "pdfPage": 44,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-15 Witchlight Carnival Small Stalls 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "snails",
+      "chapter": 1,
+      "zh": "蜗牛竞速",
+      "en": "Snail Racing",
+      "pdfPage": 47,
+      "maps": [
+        "maps/free_ch1/free_Snail_Racing(40x30).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-16 Witchlight Carnival Snail Racing 64x40.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "staff",
+      "chapter": 1,
+      "zh": "员工区",
+      "en": "Staff Area",
+      "pdfPage": 49,
+      "maps": [
+        "maps/free_ch1/free_Staff_Area(40x30).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-17 Witchlight Carnival Staff Area 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "prismeer",
+      "chapter": 2,
+      "zh": "棱境",
+      "en": "Prismeer",
+      "pdfPage": 58,
+      "maps": [
+        "maps/巫光之外的荒野：模组地图/036-map-2.1.jpg"
+      ],
+      "status": "indexed",
+      "alias": "普里斯米尔"
+    },
+    {
+      "id": "hither",
+      "chapter": 2,
+      "zh": "此境",
+      "en": "Hither",
+      "pdfPage": 58,
+      "maps": [
+        "maps/巫光之外的荒野：模组地图/037-map-2.2-hither.jpg",
+        "maps/巫光之外的荒野：模组地图/038-map-2.2-hither-player.jpg"
+      ],
+      "status": "indexed",
+      "alias": "彼岸沼泽"
+    },
+    {
+      "id": "queens-way",
+      "chapter": 2,
+      "zh": "女王之路",
+      "en": "The Queen's Way",
+      "pdfPage": 63,
+      "maps": [
+        "maps/free_Hither/Free_Hither_Queens_way_above(30x40).jpg",
+        "maps/free_Hither/free_Hither_Queens_way_below(30x40).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-03 Hither Reaching the Bottom 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "well",
+      "chapter": 2,
+      "zh": "鬼火井",
+      "en": "O'-well",
+      "pdfPage": 62,
+      "maps": [
+        "maps/free_Hither/free_Hither_gushing_o-well(25x25).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-01 Hither O-Well Dry 20x16.jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-02 Hither O-Well Wet 20x16.jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-05 Hither Gushing O-Well 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "inn",
+      "chapter": 2,
+      "zh": "道路尽头旅店",
+      "en": "Inn at the End of the Road",
+      "pdfPage": 66,
+      "maps": [
+        "maps/free_Hither/free_Hither_Inn_End_Road(50x40).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-06 Hither Inn at the End of the Road 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "battlefield",
+      "chapter": 2,
+      "zh": "被淹没的战场",
+      "en": "Waterlogged Battlefield",
+      "pdfPage": 68,
+      "maps": [
+        "maps/free_Hither/free_Hither_Waterlogged_Battlefield(20x20).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-09 Hither Waterlogged Battlefield 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "tower",
+      "chapter": 2,
+      "zh": "歪塔",
+      "en": "Slanty Tower",
+      "pdfPage": 68,
+      "maps": [
+        "maps/free_Hither/free_Hither_Slanted_tower(15x15).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-10 Hither Slanty Tower 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "telemy",
+      "chapter": 2,
+      "zh": "特乐米山",
+      "en": "Telemy Hill",
+      "pdfPage": 70,
+      "maps": [
+        "maps/free_Hither/free_Hither_Telemy_Hill(30x20).jpg",
+        "maps/free_Hither/free_Hither_Telemy_Hill_Inside(30x20).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-11 Hither Telemy Hill 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "tollway",
+      "chapter": 2,
+      "zh": "强盗收费路",
+      "en": "Brigands' Tollway",
+      "pdfPage": 72,
+      "maps": [
+        "maps/free_Hither/free_Hither_Brigands_Tollway(50x50).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-13 Hither Brigands Tollway 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "downfall",
+      "chapter": 2,
+      "zh": "破落镇",
+      "en": "Downfall",
+      "pdfPage": 75,
+      "maps": [
+        "maps/free_Downfall/free_Hither_Downfall(84x76).jpg",
+        "maps/free_Downfall/free_Hither_Downfall(_cauldron(33x32).jpg",
+        "maps/free_Downfall/free_Hither_Downfall_Blight_Tree(35x32).jpg",
+        "maps/free_Downfall/free_Hither_Downfall_balloon(25x36).jpg",
+        "maps/free_Downfall/free_Hither_Downfall_court(26x17).jpg",
+        "maps/free_Downfall/free_Hither_Downfall_prison(23x27).jpg",
+        "maps/free_Downfall/free_Hither_Downfall_storm(14x12).jpg",
+        "maps/free_Downfall/free_Hither_Downfall_well(23x21).jpg",
+        "maps/巫光之外的荒野：模组地图/044-map-2.3-downfall.jpg",
+        "maps/巫光之外的荒野：模组地图/045-map-2.3-downfall-player.jpg"
+      ],
+      "status": "indexed",
+      "alias": "倾圮镇",
+      "rooms": {
+        "D1": {
+          "zh": "水道",
+          "pdfPage": 76
+        },
+        "D2": {
+          "zh": "受损的气球",
+          "pdfPage": 76
+        },
+        "D3": {
+          "zh": "踏脚石步道",
+          "pdfPage": 77
+        },
+        "D4": {
+          "zh": "烧毁的气球工坊",
+          "pdfPage": 77
+        },
+        "D5": {
+          "zh": "聒噪脑袋",
+          "pdfPage": 78
+        },
+        "D6": {
+          "zh": "尊贵的咕噜普十九世陛下",
+          "pdfPage": 79
+        },
+        "D7": {
+          "zh": "浊湖",
+          "pdfPage": 79
+        },
+        "D8": {
+          "zh": "牢房",
+          "pdfPage": 80
+        },
+        "D9": {
+          "zh": "审判场",
+          "pdfPage": 81
+        },
+        "D10": {
+          "zh": "查姆零碎玩意儿商店",
+          "pdfPage": 81
+        },
+        "D11": {
+          "zh": "下沉宫殿",
+          "pdfPage": 82
+        },
+        "D12": {
+          "zh": "巴弗洛娜的小屋",
+          "pdfPage": 82
+        },
+        "D13": {
+          "zh": "无皮巨树",
+          "pdfPage": 83
+        },
+        "D14": {
+          "zh": "毒蕈田",
+          "pdfPage": 83
+        },
+        "D15": {
+          "zh": "狂蛙人小屋",
+          "pdfPage": 84
+        },
+        "D16": {
+          "zh": "狂蛙人小屋",
+          "pdfPage": 85
+        },
+        "D17": {
+          "zh": "国王的坐骑",
+          "pdfPage": 85
+        },
+        "D18": {
+          "zh": "巴弗洛娜的坩埚",
+          "pdfPage": 85
+        },
+        "D19": {
+          "zh": "瞭望塔",
+          "pdfPage": 86
+        }
+      }
+    },
+    {
+      "id": "bavlorna",
+      "chapter": 2,
+      "zh": "巴弗洛娜的小屋",
+      "en": "Bavlorna's Cottage",
+      "pdfPage": 86,
+      "maps": [
+        "maps/free_Downfall/free_Hither_Bavlornas_Cottage(42x57).jpg",
+        "maps/free_Hither_Bavlornas_Cottage(42x57).jpg",
+        "maps/巫光之外的荒野：模组地图/049-map-2.4-bavlornas-cottage.jpg",
+        "maps/巫光之外的荒野：模组地图/050-map-2.4-bavlornas-cottage-player.jpg"
+      ],
+      "status": "indexed",
+      "alias": "巴甫洛娜女巫小屋",
+      "rooms": {
+        "B1": {
+          "zh": "保湿池",
+          "pdfPage": 88
+        },
+        "B2": {
+          "zh": "标本制作间",
+          "pdfPage": 88
+        },
+        "B3": {
+          "zh": "织物储藏室",
+          "pdfPage": 88
+        },
+        "B4": {
+          "zh": "摇摇欲坠的楼梯",
+          "pdfPage": 89
+        },
+        "B5": {
+          "zh": "小件宝库",
+          "pdfPage": 89
+        },
+        "B6": {
+          "zh": "阳台",
+          "pdfPage": 89
+        },
+        "B7": {
+          "zh": "走廊",
+          "pdfPage": 89
+        },
+        "B8": {
+          "zh": "客房",
+          "pdfPage": 90
+        },
+        "B9": {
+          "zh": "密道",
+          "pdfPage": 90
+        },
+        "B10": {
+          "zh": "书房",
+          "pdfPage": 90
+        },
+        "B11": {
+          "zh": "鸟舍",
+          "pdfPage": 92
+        },
+        "B12": {
+          "zh": "储肉室",
+          "pdfPage": 92
+        },
+        "B13": {
+          "zh": "厨房",
+          "pdfPage": 92
+        },
+        "B14": {
+          "zh": "笼子",
+          "pdfPage": 93
+        },
+        "B15": {
+          "zh": "食品储藏室",
+          "pdfPage": 93
+        },
+        "B16": {
+          "zh": "餐厅",
+          "pdfPage": 93
+        },
+        "B17": {
+          "zh": "私酿蒸馏室",
+          "pdfPage": 93
+        },
+        "B18": {
+          "zh": "巴弗洛娜的卧室",
+          "pdfPage": 94
+        },
+        "B19": {
+          "zh": "巴弗洛娜的宝库",
+          "pdfPage": 94
+        }
+      }
+    },
+    {
+      "id": "thither",
+      "chapter": 3,
+      "zh": "彼境",
+      "en": "Thither",
+      "pdfPage": 98,
+      "maps": [
+        "maps/巫光之外的荒野：模组地图/054-map-3.1-thither.jpg",
+        "maps/巫光之外的荒野：模组地图/055-map-3.1-thither-player.jpg"
+      ],
+      "status": "indexed",
+      "alias": "幽林"
+    },
+    {
+      "id": "ring",
+      "chapter": 3,
+      "zh": "妖精之环",
+      "en": "Fairy Ring",
+      "pdfPage": 98,
+      "maps": [
+        "maps/free_Thither/free_Fairy_ring_good1(25x33).jpg",
+        "maps/free_Thither/free_fairy_ring_corrupted1(25x33).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-01 Thither Fairy Ring Uncorrupted 20x16.jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-02 Thither Fairy Ring Corrupted 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "grandfather",
+      "chapter": 3,
+      "zh": "祖父之树",
+      "en": "Grandfather Tree",
+      "pdfPage": 103,
+      "maps": [
+        "maps/free_Thither/free_Thither_Grandfather_Tree(22x22).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-07 Thither Grandfather Tree 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "nib",
+      "chapter": 3,
+      "zh": "尼布的洞穴",
+      "en": "Nib's Cave",
+      "pdfPage": 105,
+      "maps": [
+        "maps/free_Thither/free_Thither_Nibs_cave(20x30).jpg",
+        "maps/free_Thither/free_Thither_Nibs_cave_inside(20x30).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-10 Thither Nibs Cave 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "oak",
+      "chapter": 3,
+      "zh": "小橡树",
+      "en": "Little Oak",
+      "pdfPage": 106,
+      "maps": [
+        "maps/free_Thither/free_Thither_Little_Oak(25x30).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-11 Thither Little Oak 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "pool",
+      "chapter": 3,
+      "zh": "随心湖",
+      "en": "Wayward Pool",
+      "pdfPage": 109,
+      "maps": [
+        "maps/free_Thither/free_Thither_Wayward_Pool(20x25).jpg",
+        "maps/free_Thither/free_Thither_Wayward_Pool_Island(20x25).jpg",
+        "maps/free_Thither/free_Thither_Wayward_Pool_Island_lit(20x25).jpg",
+        "maps/free_Thither/free_Thither_Wayward_Pool_full(73x20).jpg",
+        "maps/free_Thither/free_Thither_Wayward_Pool_full_lit(73x20).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-12 Thither Wayward Pool 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "loomlurch",
+      "chapter": 3,
+      "zh": "纺车树",
+      "en": "Loomlurch",
+      "pdfPage": 111,
+      "maps": [
+        "maps/free_Thither/Free_Roll20_Loomlurch_size(84x114).jpg",
+        "maps/free_Thither/free_Loomlurch_expanded_size(112x114).jpg",
+        "maps/free_Thither/free_Loomlurch_size(84x114).jpg",
+        "maps/free_Thither/free_roll20_Loomlurch_expanded_size(112x114).jpg",
+        "maps/巫光之外的荒野：模组地图/062-map-3.2-loomlurch.jpg",
+        "maps/巫光之外的荒野：模组地图/063-map-3.2-loomlurch-player.jpg"
+      ],
+      "status": "indexed",
+      "alias": "织暗树屋",
+      "rooms": {
+        "L1": {
+          "zh": "根须之桥",
+          "pdfPage": 114
+        },
+        "L2": {
+          "zh": "地精市场",
+          "pdfPage": 114
+        },
+        "L3": {
+          "zh": "客厅",
+          "pdfPage": 115
+        },
+        "L4": {
+          "zh": "工坊",
+          "pdfPage": 117
+        },
+        "L5": {
+          "zh": "夜影奶奶的花",
+          "pdfPage": 118
+        },
+        "L6": {
+          "zh": "摇摆木马",
+          "pdfPage": 119
+        },
+        "L7": {
+          "zh": "锡兵营房",
+          "pdfPage": 120
+        },
+        "L8": {
+          "zh": "工坊宿舍",
+          "pdfPage": 121
+        },
+        "L9": {
+          "zh": "缝纫室",
+          "pdfPage": 121
+        },
+        "L10": {
+          "zh": "橱柜",
+          "pdfPage": 121
+        },
+        "L11": {
+          "zh": "家谱",
+          "pdfPage": 122
+        },
+        "L12": {
+          "zh": "纺织厂",
+          "pdfPage": 123
+        },
+        "L13": {
+          "zh": "夜影奶奶的厨房",
+          "pdfPage": 123
+        },
+        "L14": {
+          "zh": "书房",
+          "pdfPage": 125
+        },
+        "L15": {
+          "zh": "红帽子生长地",
+          "pdfPage": 126
+        },
+        "L16": {
+          "zh": "夜影奶奶的卧室",
+          "pdfPage": 126
+        },
+        "L17": {
+          "zh": "鸟舍",
+          "pdfPage": 127
+        }
+      }
+    },
+    {
+      "id": "yon",
+      "chapter": 4,
+      "zh": "他境",
+      "en": "Yon",
+      "pdfPage": 131,
+      "maps": [
+        "maps/巫光之外的荒野：模组地图/072-map-4.1-yon.jpg",
+        "maps/巫光之外的荒野：模组地图/073-map-4.1-yon-player.jpg"
+      ],
+      "status": "indexed",
+      "alias": "极巅"
+    },
+    {
+      "id": "henge",
+      "chapter": 4,
+      "zh": "洛克伯里巨石阵",
+      "en": "Lockbury Henge",
+      "pdfPage": 138,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-12 Yon Lockbury Henge 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "beacons",
+      "chapter": 4,
+      "zh": "妖精烽火台",
+      "en": "Fey Beacons",
+      "pdfPage": 140,
+      "maps": [
+        "maps/Free_Yon/free_Yon_Fey_Beacon_(35x30).jpg",
+        "maps/Free_Yon/free_Yon_Fey_Beacons_(90x90).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-13 Yon Fey Beacons 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "mine",
+      "chapter": 4,
+      "zh": "布嘎矿井",
+      "en": "Brigganock Mine",
+      "pdfPage": 142,
+      "maps": [
+        "maps/Free_Yon/free_Yon_Brigganock_Mine_(30x40).jpg",
+        "maps/Free_Yon/free_Yon_Brigganock_Mine_Outside(20x25).jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-14 Yon Brigganock Mine 20x16.jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-15 Yon Rivenwish Chasm 20x16.jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-16 Yon Obuds Grotto 20x16.jpg"
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "motherhorn",
+      "chapter": 4,
+      "zh": "主母峰",
+      "en": "Motherhorn",
+      "pdfPage": 145,
+      "maps": [
+        "maps/Free_Yon/Free_Yon_Motherhorn(84x114).jpg",
+        "maps/Free_Yon/Roll20_free_Yon_Motherhorn(84x114).jpg",
+        "maps/Free_Yon/free_Yon_Motherhorn(42x57).jpg",
+        "maps/巫光之外的荒野：模组地图/081-map-4.2-motherhorn.jpg",
+        "maps/巫光之外的荒野：模组地图/082-map-4.2-motherhorn-player.jpg"
+      ],
+      "status": "indexed",
+      "alias": "母角剧场",
+      "rooms": {
+        "M1": {
+          "zh": "主入口",
+          "pdfPage": 149
+        },
+        "M2": {
+          "zh": "圆形剧场",
+          "pdfPage": 149
+        },
+        "M3": {
+          "zh": "舞台左侧",
+          "pdfPage": 152
+        },
+        "M4": {
+          "zh": "道具储藏室",
+          "pdfPage": 152
+        },
+        "M5": {
+          "zh": "更衣室",
+          "pdfPage": 152
+        },
+        "M6": {
+          "zh": "演员宿舍",
+          "pdfPage": 153
+        },
+        "M7": {
+          "zh": "预言图书馆",
+          "pdfPage": 153
+        },
+        "M8": {
+          "zh": "恩德琳的面具收藏",
+          "pdfPage": 154
+        },
+        "M9": {
+          "zh": "后台走廊",
+          "pdfPage": 155
+        },
+        "M10": {
+          "zh": "幽影剧场",
+          "pdfPage": 155
+        },
+        "M11": {
+          "zh": "舞台工作间",
+          "pdfPage": 156
+        },
+        "M12": {
+          "zh": "零件储藏室",
+          "pdfPage": 157
+        },
+        "M13": {
+          "zh": "工作人员房间",
+          "pdfPage": 158
+        },
+        "M14": {
+          "zh": "悲剧仪",
+          "pdfPage": 158
+        },
+        "M15": {
+          "zh": "剧院包厢",
+          "pdfPage": 159
+        },
+        "M16": {
+          "zh": "暗灵气球码头",
+          "pdfPage": 159
+        },
+        "M17": {
+          "zh": "监狱",
+          "pdfPage": 160
+        },
+        "M18": {
+          "zh": "会客厅",
+          "pdfPage": 161
+        },
+        "M19": {
+          "zh": "观测楼座",
+          "pdfPage": 161
+        },
+        "M20": {
+          "zh": "纸鸟和隐藏的钟楼",
+          "pdfPage": 162
+        },
+        "M21": {
+          "zh": "扑翼机平台",
+          "pdfPage": 163
+        },
+        "M22": {
+          "zh": "恩德琳的房间",
+          "pdfPage": 163
+        }
+      }
+    },
+    {
+      "id": "palace",
+      "chapter": 5,
+      "zh": "心愿宫",
+      "en": "Palace of Heart's Desire",
+      "pdfPage": 167,
+      "maps": [
+        "maps/Palace of Hearts Desire - 1f - 64x64.jpg",
+        "maps/Palace of Hearts Desire - 1f - A1 - 32x32.jpg",
+        "maps/Palace of Hearts Desire - 1f - A2 - 32x32.jpg",
+        "maps/Palace of Hearts Desire - 1f - B1 - 32x32.jpg",
+        "maps/Palace of Hearts Desire - 1f - B2 - 32x32.jpg",
+        "maps/Palace of Hearts Desire - 2f - 64x64.jpg",
+        "maps/Palace of Hearts Desire - 2f - A1 - 32x32.jpg",
+        "maps/Palace of Hearts Desire - 2f - A2 - 32x32.jpg",
+        "maps/Palace of Hearts Desire - 2f - B1 - 32x32.jpg",
+        "maps/Palace of Hearts Desire - 2f - B2 - 32x32.jpg",
+        "maps/Palace of Hearts Desire Beanstalk Tower 20x20.jpg",
+        "maps/Palace of Hearts Desire Little Black Book Tower 20x20.jpg",
+        "maps/Palace of Hearts Desire Towers 60x20 All Three.jpg",
+        "maps/Palace of Hearts Desire Vault Tower 20x20.jpg",
+        "maps/巫光之外的荒野：模组地图/091-map-5.1-palace-lower.jpg",
+        "maps/巫光之外的荒野：模组地图/092-map-5.1-palace-lower-player.jpg",
+        "maps/巫光之外的荒野：模组地图/100-map-5.2-palace-upper.jpg",
+        "maps/巫光之外的荒野：模组地图/101-map-5.2-palace-upper-player.jpg"
+      ],
+      "status": "indexed",
+      "alias": "心愿宫殿",
+      "rooms": {
+        "P1": {
+          "zh": "前门",
+          "pdfPage": 170
+        },
+        "P2": {
+          "zh": "宫殿花园",
+          "pdfPage": 170
+        },
+        "P3": {
+          "zh": "大帐篷",
+          "pdfPage": 172
+        },
+        "P4": {
+          "zh": "立石",
+          "pdfPage": 173
+        },
+        "P5": {
+          "zh": "启蒙之泉",
+          "pdfPage": 173
+        },
+        "P6": {
+          "zh": "伐木工之斧",
+          "pdfPage": 173
+        },
+        "P7": {
+          "zh": "玫瑰园",
+          "pdfPage": 173
+        },
+        "P8": {
+          "zh": "少女池",
+          "pdfPage": 174
+        },
+        "P9": {
+          "zh": "嫉妒之塔",
+          "pdfPage": 174
+        },
+        "P10": {
+          "zh": "愤怒之塔",
+          "pdfPage": 176
+        },
+        "P11": {
+          "zh": "车马厩",
+          "pdfPage": 176
+        },
+        "P12": {
+          "zh": "星光殿堂",
+          "pdfPage": 177
+        },
+        "P13": {
+          "zh": "风暴庭院",
+          "pdfPage": 177
+        },
+        "P14": {
+          "zh": "旋转楼梯",
+          "pdfPage": 177
+        },
+        "P15": {
+          "zh": "仆人住所",
+          "pdfPage": 178
+        },
+        "P16": {
+          "zh": "宫殿厨房",
+          "pdfPage": 179
+        },
+        "P17": {
+          "zh": "豆茎之根",
+          "pdfPage": 179
+        },
+        "P18": {
+          "zh": "宴会厅",
+          "pdfPage": 180
+        },
+        "P19": {
+          "zh": "观景餐厅",
+          "pdfPage": 180
+        },
+        "P20": {
+          "zh": "鸟舍",
+          "pdfPage": 181
+        },
+        "P21": {
+          "zh": "档案室",
+          "pdfPage": 181
+        },
+        "P22": {
+          "zh": "宴会厅",
+          "pdfPage": 182
+        },
+        "P23": {
+          "zh": "圆桌",
+          "pdfPage": 184
+        },
+        "P24": {
+          "zh": "废墟客房",
+          "pdfPage": 184
+        },
+        "P25": {
+          "zh": "浴室",
+          "pdfPage": 184
+        },
+        "P26": {
+          "zh": "更衣室",
+          "pdfPage": 184
+        },
+        "P27": {
+          "zh": "军械库",
+          "pdfPage": 184
+        },
+        "P28": {
+          "zh": "图书馆",
+          "pdfPage": 185
+        },
+        "P29": {
+          "zh": "白玫瑰地毯",
+          "pdfPage": 186
+        },
+        "P30": {
+          "zh": "填满污泥的塔",
+          "pdfPage": 186
+        },
+        "P31": {
+          "zh": "王座间",
+          "pdfPage": 187
+        },
+        "P32": {
+          "zh": "吟游诗人的画廊",
+          "pdfPage": 189
+        },
+        "P33": {
+          "zh": "玻璃雕像",
+          "pdfPage": 189
+        },
+        "P34": {
+          "zh": "舱门大厅",
+          "pdfPage": 191
+        },
+        "P35": {
+          "zh": "淹没的大厅",
+          "pdfPage": 191
+        },
+        "P36": {
+          "zh": "服装室",
+          "pdfPage": 191
+        },
+        "P37": {
+          "zh": "怯魔婴儿房",
+          "pdfPage": 191
+        },
+        "P38": {
+          "zh": "秘密图书馆",
+          "pdfPage": 192
+        },
+        "P39": {
+          "zh": "栖息地",
+          "pdfPage": 192
+        },
+        "P40": {
+          "zh": "客人侧",
+          "pdfPage": 192
+        },
+        "P41": {
+          "zh": "说话的门",
+          "pdfPage": 193
+        },
+        "P42": {
+          "zh": "实验室",
+          "pdfPage": 194
+        },
+        "P43": {
+          "zh": "心愿宫的镜子",
+          "pdfPage": 194
+        },
+        "P44": {
+          "zh": "时间之罐",
+          "pdfPage": 194
+        },
+        "P45": {
+          "zh": "泽碧尔娜的卧室",
+          "pdfPage": 195
+        },
+        "P46": {
+          "zh": "更衣室",
+          "pdfPage": 195
+        },
+        "P47": {
+          "zh": "毁坏的书房",
+          "pdfPage": 196
+        },
+        "P48": {
+          "zh": "角楼群",
+          "pdfPage": 196
+        },
+        "P49": {
+          "zh": "黑书",
+          "pdfPage": 197
+        },
+        "P50": {
+          "zh": "仓库",
+          "pdfPage": 198
+        },
+        "P51": {
+          "zh": "豆茎之塔",
+          "pdfPage": 198
+        }
+      }
+    }
+  ],
+  "maps": {
+    "maps/Free_Yon/Free_Yon_Motherhorn(84x114).jpg": {
+      "pixels": [
+        8400,
+        11400
+      ],
+      "grid": [
+        84,
+        114
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/Free_Yon/Roll20_free_Yon_Motherhorn(84x114).jpg": {
+      "pixels": [
+        6300,
+        8550
+      ],
+      "grid": [
+        84,
+        114
+      ],
+      "pixelsPerCell": [
+        75.0,
+        75.0
+      ]
+    },
+    "maps/Free_Yon/free_Yon_Brigganock_Mine_(30x40).jpg": {
+      "pixels": [
+        3000,
+        4000
+      ],
+      "grid": [
+        30,
+        40
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/Free_Yon/free_Yon_Brigganock_Mine_Outside(20x25).jpg": {
+      "pixels": [
+        2000,
+        2500
+      ],
+      "grid": [
+        20,
+        25
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/Free_Yon/free_Yon_Fey_Beacon_(35x30).jpg": {
+      "pixels": [
+        3500,
+        3000
+      ],
+      "grid": [
+        35,
+        30
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/Free_Yon/free_Yon_Fey_Beacons_(90x90).jpg": {
+      "pixels": [
+        9000,
+        9000
+      ],
+      "grid": [
+        90,
+        90
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/Free_Yon/free_Yon_Motherhorn(42x57).jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": [
+        42,
+        57
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/Free_Yon/free_Yon_R1a(20x25).jpg": {
+      "pixels": [
+        2000,
+        2500
+      ],
+      "grid": [
+        20,
+        25
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/Free_Yon/free_Yon_R1b(20x25).jpg": {
+      "pixels": [
+        2000,
+        2500
+      ],
+      "grid": [
+        20,
+        25
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/Free_Yon/free_Yon_R2a(25x30).jpg": {
+      "pixels": [
+        2500,
+        3000
+      ],
+      "grid": [
+        25,
+        30
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/Free_Yon/free_Yon_R2b(25x30).jpg": {
+      "pixels": [
+        2500,
+        3000
+      ],
+      "grid": [
+        25,
+        30
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/Free_Yon/free_Yon_R3(30x30).jpg": {
+      "pixels": [
+        3000,
+        3000
+      ],
+      "grid": [
+        30,
+        30
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/Palace of Hearts Desire - 1f - 64x64.jpg": {
+      "pixels": [
+        8960,
+        8960
+      ],
+      "grid": [
+        64,
+        64
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire - 1f - A1 - 32x32.jpg": {
+      "pixels": [
+        4480,
+        4480
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire - 1f - A2 - 32x32.jpg": {
+      "pixels": [
+        4480,
+        4480
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire - 1f - B1 - 32x32.jpg": {
+      "pixels": [
+        4480,
+        4480
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire - 1f - B2 - 32x32.jpg": {
+      "pixels": [
+        4480,
+        4480
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire - 2f - 64x64.jpg": {
+      "pixels": [
+        8960,
+        8960
+      ],
+      "grid": [
+        64,
+        64
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire - 2f - A1 - 32x32.jpg": {
+      "pixels": [
+        4480,
+        4480
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire - 2f - A2 - 32x32.jpg": {
+      "pixels": [
+        4480,
+        4480
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire - 2f - B1 - 32x32.jpg": {
+      "pixels": [
+        4480,
+        4480
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire - 2f - B2 - 32x32.jpg": {
+      "pixels": [
+        4480,
+        4480
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire Beanstalk Tower 20x20.jpg": {
+      "pixels": [
+        2800,
+        2800
+      ],
+      "grid": [
+        20,
+        20
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire Little Black Book Tower 20x20.jpg": {
+      "pixels": [
+        2800,
+        2800
+      ],
+      "grid": [
+        20,
+        20
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire Towers 60x20 All Three.jpg": {
+      "pixels": [
+        8400,
+        2800
+      ],
+      "grid": [
+        60,
+        20
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/Palace of Hearts Desire Vault Tower 20x20.jpg": {
+      "pixels": [
+        2800,
+        2800
+      ],
+      "grid": [
+        20,
+        20
+      ],
+      "pixelsPerCell": [
+        140.0,
+        140.0
+      ]
+    },
+    "maps/free_Downfall/free_Hither_Bavlornas_Cottage(42x57).jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": [
+        42,
+        57
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Downfall/free_Hither_Downfall(84x76).jpg": {
+      "pixels": [
+        8400,
+        7600
+      ],
+      "grid": [
+        84,
+        76
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Downfall/free_Hither_Downfall(_cauldron(33x32).jpg": {
+      "pixels": [
+        4950,
+        4800
+      ],
+      "grid": [
+        33,
+        32
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_Downfall/free_Hither_Downfall_Blight_Tree(35x32).jpg": {
+      "pixels": [
+        5250,
+        4800
+      ],
+      "grid": [
+        35,
+        32
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_Downfall/free_Hither_Downfall_balloon(25x36).jpg": {
+      "pixels": [
+        3750,
+        5400
+      ],
+      "grid": [
+        25,
+        36
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_Downfall/free_Hither_Downfall_court(26x17).jpg": {
+      "pixels": [
+        3900,
+        2550
+      ],
+      "grid": [
+        26,
+        17
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_Downfall/free_Hither_Downfall_prison(23x27).jpg": {
+      "pixels": [
+        3450,
+        4050
+      ],
+      "grid": [
+        23,
+        27
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_Downfall/free_Hither_Downfall_storm(14x12).jpg": {
+      "pixels": [
+        2100,
+        1800
+      ],
+      "grid": [
+        14,
+        12
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_Downfall/free_Hither_Downfall_well(23x21).jpg": {
+      "pixels": [
+        3450,
+        3150
+      ],
+      "grid": [
+        23,
+        21
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_Hither/Free_Hither_Queens_way_above(30x40).jpg": {
+      "pixels": [
+        6000,
+        8000
+      ],
+      "grid": [
+        30,
+        40
+      ],
+      "pixelsPerCell": [
+        200.0,
+        200.0
+      ]
+    },
+    "maps/free_Hither/free_Hither_Brigands_Tollway(50x50).jpg": {
+      "pixels": [
+        7500,
+        7500
+      ],
+      "grid": [
+        50,
+        50
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_Hither/free_Hither_Inn_End_Road(50x40).jpg": {
+      "pixels": [
+        7500,
+        6000
+      ],
+      "grid": [
+        50,
+        40
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_Hither/free_Hither_Queens_way_below(30x40).jpg": {
+      "pixels": [
+        6000,
+        8000
+      ],
+      "grid": [
+        30,
+        40
+      ],
+      "pixelsPerCell": [
+        200.0,
+        200.0
+      ]
+    },
+    "maps/free_Hither/free_Hither_Slanted_tower(15x15).jpg": {
+      "pixels": [
+        3000,
+        3000
+      ],
+      "grid": [
+        15,
+        15
+      ],
+      "pixelsPerCell": [
+        200.0,
+        200.0
+      ]
+    },
+    "maps/free_Hither/free_Hither_Telemy_Hill(30x20).jpg": {
+      "pixels": [
+        6000,
+        4000
+      ],
+      "grid": [
+        30,
+        20
+      ],
+      "pixelsPerCell": [
+        200.0,
+        200.0
+      ]
+    },
+    "maps/free_Hither/free_Hither_Telemy_Hill_Inside(30x20).jpg": {
+      "pixels": [
+        6000,
+        4000
+      ],
+      "grid": [
+        30,
+        20
+      ],
+      "pixelsPerCell": [
+        200.0,
+        200.0
+      ]
+    },
+    "maps/free_Hither/free_Hither_Waterlogged_Battlefield(20x20).jpg": {
+      "pixels": [
+        4000,
+        4000
+      ],
+      "grid": [
+        20,
+        20
+      ],
+      "pixelsPerCell": [
+        200.0,
+        200.0
+      ]
+    },
+    "maps/free_Hither/free_Hither_gushing_o-well(25x25).jpg": {
+      "pixels": [
+        5000,
+        5000
+      ],
+      "grid": [
+        25,
+        25
+      ],
+      "pixelsPerCell": [
+        200.0,
+        200.0
+      ]
+    },
+    "maps/free_Hither_Bavlornas_Cottage(42x57).jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": [
+        42,
+        57
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/Free_Roll20_Loomlurch_size(84x114).jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": [
+        84,
+        114
+      ],
+      "pixelsPerCell": [
+        50.0,
+        50.0
+      ]
+    },
+    "maps/free_Thither/free_Fairy_ring_good1(25x33).jpg": {
+      "pixels": [
+        2500,
+        3300
+      ],
+      "grid": [
+        25,
+        33
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Loomlurch_expanded_size(112x114).jpg": {
+      "pixels": [
+        11200,
+        11400
+      ],
+      "grid": [
+        112,
+        114
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Loomlurch_size(84x114).jpg": {
+      "pixels": [
+        8400,
+        11400
+      ],
+      "grid": [
+        84,
+        114
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Grandfather_Tree(22x22).jpg": {
+      "pixels": [
+        2200,
+        2200
+      ],
+      "grid": [
+        22,
+        22
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Little_Oak(25x30).jpg": {
+      "pixels": [
+        2500,
+        3000
+      ],
+      "grid": [
+        25,
+        30
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Nibs_cave(20x30).jpg": {
+      "pixels": [
+        2000,
+        3000
+      ],
+      "grid": [
+        20,
+        30
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Nibs_cave_inside(20x30).jpg": {
+      "pixels": [
+        2000,
+        3000
+      ],
+      "grid": [
+        20,
+        30
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Random(28x20).jpg": {
+      "pixels": [
+        2800,
+        2000
+      ],
+      "grid": [
+        28,
+        20
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Random2(30x20).jpg": {
+      "pixels": [
+        3000,
+        2000
+      ],
+      "grid": [
+        30,
+        20
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Random3(25x20).jpg": {
+      "pixels": [
+        2500,
+        2000
+      ],
+      "grid": [
+        25,
+        20
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Random4(20x20).jpg": {
+      "pixels": [
+        2000,
+        2000
+      ],
+      "grid": [
+        20,
+        20
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Wayward_Pool(20x25).jpg": {
+      "pixels": [
+        2000,
+        2500
+      ],
+      "grid": [
+        20,
+        25
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Wayward_Pool_Island(20x25).jpg": {
+      "pixels": [
+        2000,
+        2500
+      ],
+      "grid": [
+        20,
+        25
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Wayward_Pool_Island_lit(20x25).jpg": {
+      "pixels": [
+        2000,
+        2500
+      ],
+      "grid": [
+        20,
+        25
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Wayward_Pool_full(73x20).jpg": {
+      "pixels": [
+        7300,
+        2000
+      ],
+      "grid": [
+        73,
+        20
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_Thither_Wayward_Pool_full_lit(73x20).jpg": {
+      "pixels": [
+        7300,
+        2000
+      ],
+      "grid": [
+        73,
+        20
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_fairy_ring_corrupted1(25x33).jpg": {
+      "pixels": [
+        2500,
+        3300
+      ],
+      "grid": [
+        25,
+        33
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/free_Thither/free_roll20_Loomlurch_expanded_size(112x114).jpg": {
+      "pixels": [
+        5600,
+        5700
+      ],
+      "grid": [
+        112,
+        114
+      ],
+      "pixelsPerCell": [
+        50.0,
+        50.0
+      ]
+    },
+    "maps/free_ch1/Free_Carousel(40x30).jpg": {
+      "pixels": [
+        6000,
+        4500
+      ],
+      "grid": [
+        40,
+        30
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_ch1/ad_Mystery_Mine(40x30).jpg": {
+      "pixels": [
+        1500,
+        1125
+      ],
+      "grid": [
+        40,
+        30
+      ],
+      "pixelsPerCell": [
+        37.5,
+        37.5
+      ]
+    },
+    "maps/free_ch1/ad_Pixie_Kingdom(40x30).jpg": {
+      "pixels": [
+        1500,
+        1125
+      ],
+      "grid": [
+        40,
+        30
+      ],
+      "pixelsPerCell": [
+        37.5,
+        37.5
+      ]
+    },
+    "maps/free_ch1/free_Big_Top(34x34).jpg": {
+      "pixels": [
+        5100,
+        5100
+      ],
+      "grid": [
+        34,
+        34
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_ch1/free_Bubble-Pop_Teapot(40x30).jpg": {
+      "pixels": [
+        6000,
+        4500
+      ],
+      "grid": [
+        40,
+        30
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_ch1/free_Dragonfly_Rides(40x30).jpg": {
+      "pixels": [
+        6000,
+        4500
+      ],
+      "grid": [
+        40,
+        30
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_ch1/free_Feasting_Orchard(40x30).jpg": {
+      "pixels": [
+        6000,
+        4500
+      ],
+      "grid": [
+        40,
+        30
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_ch1/free_Gondola_Swans(40x30).jpg": {
+      "pixels": [
+        6000,
+        4500
+      ],
+      "grid": [
+        40,
+        30
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_ch1/free_Hall_of_Illusions(11x20).jpg": {
+      "pixels": [
+        1650,
+        3000
+      ],
+      "grid": [
+        11,
+        20
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_ch1/free_Mystery_Mine(40x30).jpg": {
+      "pixels": [
+        6000,
+        4500
+      ],
+      "grid": [
+        40,
+        30
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_ch1/free_Pixie_Kingdom(40x30).jpg": {
+      "pixels": [
+        6000,
+        4500
+      ],
+      "grid": [
+        40,
+        30
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_ch1/free_Snail_Racing(40x30).jpg": {
+      "pixels": [
+        6000,
+        4500
+      ],
+      "grid": [
+        40,
+        30
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_ch1/free_Staff_Area(40x30).jpg": {
+      "pixels": [
+        6000,
+        4500
+      ],
+      "grid": [
+        40,
+        30
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_ch1/free_Ticket_Booth(40x30).jpg": {
+      "pixels": [
+        6000,
+        4500
+      ],
+      "grid": [
+        40,
+        30
+      ],
+      "pixelsPerCell": [
+        150.0,
+        150.0
+      ]
+    },
+    "maps/free_ch1/free_feywild_Carnival_inside.jpg": {
+      "pixels": [
+        8900,
+        9900
+      ],
+      "grid": [
+        178,
+        198
+      ],
+      "pixelsPerCell": [
+        50.0,
+        50.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-01 Witchlight Carnival Ticket Booth 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-02 Witchlight Carnival Big Top 20x32.jpg": {
+      "pixels": [
+        2000,
+        3200
+      ],
+      "grid": [
+        20,
+        32
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-03 Witchlight Carnival Bubble-Pop 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-04 Witchlight Carnival Calliope 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-05 Witchlight Carnival Carousel 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-06 Witchlight Carnival Dragonfly Rides 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-07 Witchlight Carnival Feasting Orchard 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-08 Witchlight Carnival Gondola Swans 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-09 Witchlight Carnival Hall of Illusions 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-10 Witchlight Carnival Lost Property 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-11 Witchlight Carnival Mystery Mine 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-12 Witchlight Carnival Mystery Ride 10x16.jpg": {
+      "pixels": [
+        1000,
+        1600
+      ],
+      "grid": [
+        10,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-13 Witchlight Carnival Pixie Kingdom 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-14 Witchlight Carnival Silversong Lake 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-15 Witchlight Carnival Small Stalls 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-16 Witchlight Carnival Snail Racing 64x40.jpg": {
+      "pixels": [
+        6400,
+        4000
+      ],
+      "grid": [
+        64,
+        40
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/1-17 Witchlight Carnival Staff Area 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-01 Hither O-Well Dry 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-02 Hither O-Well Wet 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-03 Hither Reaching the Bottom 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-04 Hither Abandoned Raft 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-05 Hither Gushing O-Well 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-06 Hither Inn at the End of the Road 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-07 Hither Mud Mephits 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-08 Hither Stilt Walkers 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-09 Hither Waterlogged Battlefield 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-10 Hither Slanty Tower 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-11 Hither Telemy Hill 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-12 Hither Obtaining the Silver Key 10x16.jpg": {
+      "pixels": [
+        1000,
+        1600
+      ],
+      "grid": [
+        10,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-13 Hither Brigands Tollway 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-14 Hither Big Stump 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-15 Hither Long Rest Night 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-16 Hither Long Rest Day 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-17 Hither River 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-18 Hither Redcaps 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-19 Hither Hag Hut Ruin 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/2-20 Hither Trapdoor Spider 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-01 Thither Fairy Ring Uncorrupted 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-02 Thither Fairy Ring Corrupted 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-03 Thither Blink Dogs 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-04 Thither Buttered Campestri 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-05 Thither Centaur 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-06 Thither Doomed Dryad 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-07 Thither Grandfather Tree 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-08 Thither Jabberwock Trail or Owlbear 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-09 Thither Pixies 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-10 Thither Nibs Cave 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-11 Thither Little Oak 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-12 Thither Wayward Pool 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-13 Thither Long Rest Night 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-14 Thither Long Rest Day 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-15 Thither Meenlock Lair 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-16 Thither Meenlock Lair Cavern 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-17 Thither Mushroom Path 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-18 Thither Musical Glade 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-19 Thither River 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-20 Thither Theatre 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-21 Thither Tree Village Ruins 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/3-22 Thither Feast 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-01 Yon Lightning Rods 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-02 Yon Amidor and Gleam 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-03 Yon Astronomers Throne 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-04 Yon Awakened Giant Goats 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-05 Yon Cyclops Beekeeper 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-06 Yon Mudlumps Home 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-07 Yon Evil Kite 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-08 Yon Goblin Procession 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-09 Yon Goblin Shadows 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-10 Yon Pagent Wagon 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-11 Yon Tornado 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-12 Yon Lockbury Henge 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-13 Yon Fey Beacons 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-14 Yon Brigganock Mine 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-15 Yon Rivenwish Chasm 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-16 Yon Obuds Grotto 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-17 Yon Long Rest Night 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-18 Yon Long Rest Day 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-19 Yon Chasm Bridge 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-20 Yon Cliff Nests 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/more-others-Maps/Maps JPG Grid 100ppi/4-21 Yon Rock Collection 20x16.jpg": {
+      "pixels": [
+        2000,
+        1600
+      ],
+      "grid": [
+        20,
+        16
+      ],
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
+    },
+    "maps/巫光之外的荒野：模组地图/015-map-1.1.jpg": {
+      "pixels": [
+        7000,
+        4934
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/036-map-2.1.jpg": {
+      "pixels": [
+        7000,
+        4962
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/037-map-2.2-hither.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/038-map-2.2-hither-player.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/044-map-2.3-downfall.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/045-map-2.3-downfall-player.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/049-map-2.4-bavlornas-cottage.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/050-map-2.4-bavlornas-cottage-player.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/054-map-3.1-thither.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/055-map-3.1-thither-player.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/062-map-3.2-loomlurch.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/063-map-3.2-loomlurch-player.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/072-map-4.1-yon.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/073-map-4.1-yon-player.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/081-map-4.2-motherhorn.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/082-map-4.2-motherhorn-player.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/091-map-5.1-palace-lower.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/092-map-5.1-palace-lower-player.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/100-map-5.2-palace-upper.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    },
+    "maps/巫光之外的荒野：模组地图/101-map-5.2-palace-upper-player.jpg": {
+      "pixels": [
+        4200,
+        5700
+      ],
+      "grid": null
+    }
+  },
+  "sizing": {
+    "maps/Free_Yon/Witchlight_Read_Me_Map_Sizing.txt": [
+      "50x40",
+      "50x40"
+    ],
+    "maps/free_Downfall/Downfall_Read_Me_Map_Sizing.txt": [
+      "2940x2660",
+      "84x76",
+      "150",
+      "100",
+      "100",
+      "84x76"
+    ],
+    "maps/free_Thither/Witchlight_Read_Me_Map_Sizing.txt": [
+      "84x114",
+      "42x54",
+      "35",
+      "100"
+    ],
+    "maps/free_ch1/Carnival Sizing Read Me - Copy.txt": [
+      "34x34",
+      "3400x3400",
+      "89x99",
+      "35"
+    ]
+  }
+}

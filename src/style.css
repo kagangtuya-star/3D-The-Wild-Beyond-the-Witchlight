@@ -1,0 +1,26 @@
+* { box-sizing: border-box; letter-spacing: 0 }
+body { margin: 0; background: #132934; color: #fff5dc; font: 14px "Microsoft YaHei", sans-serif }
+canvas { display: block; touch-action: none }
+header, nav, aside, output { position: fixed; transition: opacity .2s }
+header { top: 24px; left: 28px; display: flex; gap: 14px; align-items: center; pointer-events: none; text-shadow: 0 1px 6px #10232c, 0 1px 14px #10232c }
+#crest svg { width: 42px; height: 42px; stroke-width: 1.15; color: #f9d599; filter: drop-shadow(0 1px 4px #0b252d) }
+h1 { margin: 0 0 3px; font: bold 23px "STKaiti", "KaiTi", serif }
+small { font: italic 16px Georgia, serif }
+nav, aside, output { padding: 5px; border-radius: 7px; background: #10282ce6; border: 1px solid #fce0a85c; box-shadow: 0 3px 14px #071c2133 }
+nav, aside { display: flex; gap: 2px }
+nav { bottom: 24px; left: 50%; transform: translateX(-50%) }
+aside { top: 24px; right: 24px }
+button { background: none; border: none; color: inherit; cursor: pointer; width: 42px; height: 42px; border-radius: 4px; display: grid; place-items: center; transition: background .16s }
+button:hover { background: #fff3cd29 }
+button[aria-pressed=true] { background: #f7d697; color: #193133 }
+button svg { width: 21px; height: 21px; stroke-width: 1.7 }
+output { right: 24px; top: 90px; padding: 9px; max-width: 80vw }
+.clean :is(nav,aside,header,output) { opacity: 0; pointer-events: none; visibility: hidden }
+@media (max-width: 680px) {
+  header { top: 16px; left: 16px; gap: 8px; max-width: calc(100% - 84px) }
+  h1 { font-size: 19px }
+  #crest svg { width: 32px }
+  aside { top: 16px; right: 12px; flex-direction: column }
+  output { right: 12px; top: 212px }
+  nav { bottom: max(16px, env(safe-area-inset-bottom)) }
+}

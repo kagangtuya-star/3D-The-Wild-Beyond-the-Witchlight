@@ -1,0 +1,9 @@
+/Reference/
+/node_modules/
+/dist/
+/artifacts/
+/.playwright-cli/
+__pycache__/
+*.tsbuildinfo
+*.log
+.env*
