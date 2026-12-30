@@ -3,6 +3,24 @@ import sys
 from pathlib import Path
 from PIL import Image
 
+if 'mobile' in sys.argv or 'community' in sys.argv:
+    import json
+    stage=sys.argv[2]
+    root=Path('artifacts/screenshots')/stage
+    names=sys.argv[3:] or list(json.loads((root/'report.json').read_text())['readings'])
+    w,h,cols,rows=(440,550,3,3) if stage=='mobile' else (520,293,3,4)
+    for j in range(0,len(names),cols*rows):
+        batch=names[j:j+cols*rows]
+        sheet=Image.new('RGB',(w*cols,h*((len(batch)+cols-1)//cols)),'#112331')
+        for i,name in enumerate(batch):
+            with Image.open(root/f'{name}.jpg') as im:
+                im.thumbnail((w,h))
+                sheet.paste(im,(w*(i%cols),h*(i//cols)))
+        out=Path('artifacts/review')/f'{stage}-{sys.argv[1]}-{j//(cols*rows)}.jpg'
+        out.parent.mkdir(parents=True,exist_ok=True)
+        sheet.save(out,quality=94)
+        print(out,batch)
+    sys.exit()
 if 'm3d' in sys.argv or 'm3e' in sys.argv or 'm4' in sys.argv:
     import json
     stage = sys.argv[2]

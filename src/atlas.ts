@@ -62,7 +62,7 @@ export function atlas(go:(id:string)=>void) {
       filter.ariaPressed='false'
       populate()
       list.scrollTop=0
-      query.focus()
+      if(!matchMedia('(pointer:coarse)').matches) query.focus()
     }
   }
   open.onclick=()=>toggle(menu.hidden===true)

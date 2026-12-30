@@ -13,6 +13,7 @@ import options from 'lucide-static/icons/settings-2.svg?raw'
 import film from 'lucide-static/icons/clapperboard.svg?raw'
 import download from 'lucide-static/icons/download.svg?raw'
 import measure from 'lucide-static/icons/ruler.svg?raw'
+import more from 'lucide-static/icons/ellipsis.svg?raw'
 import { climate, estimate, quality, ruler } from './presentation'
 import { frame, reel } from './tour'
 import { Rig, type Mode } from './camera'
@@ -84,7 +85,7 @@ button(tools, '导出画面', photo, () => {
   a.click()
 })
 button(tools, '渲染统计', stats, () => output.hidden = !output.hidden)
-button(tools, '隐藏界面', hide, () => document.body.classList.add('clean'))
+button(tools, '隐藏界面', hide, () => {dismiss();document.body.classList.add('clean')})
 const menu=document.createElement('section')
 menu.id='studio'
 menu.hidden=true
@@ -95,6 +96,9 @@ document.body.append(menu)
 const [preset,period,weather]=menu.querySelectorAll('select')
 const presets=menu.querySelector('div')!
 const setup=button(tools,'场景工具',options,()=>toggleStudio(menu.hidden===true))
+const expand=button(tools,'显示工具',more,()=>expand.ariaExpanded=String(expand.ariaExpanded!=='true'))
+expand.ariaExpanded='false'
+if(matchMedia('(pointer:coarse)').matches) preset.selectedIndex=1
 function toggleStudio(show:boolean){
   menu.hidden=!show
   setup.ariaExpanded=String(show)
@@ -121,7 +125,11 @@ const glb=button(presets,'导出 GLB',download,async()=>{
 })
 glb.append('导出 GLB')
 const dbl=()=>{if(touring) stop=true;else document.body.classList.remove('clean')}
-const dismiss=()=>{toggleStudio(false);if(touring) stop=true}
+const dismiss=()=>{toggleStudio(false);expand.ariaExpanded='false';if(touring) stop=true}
+function restoreTouch(e:PointerEvent){
+  if(e.pointerType==='touch'&&!touring) document.body.classList.remove('clean')
+}
+canvas.addEventListener('pointerup',restoreTouch)
 canvas.addEventListener('dblclick',dbl)
 canvas.addEventListener('pointerdown',dismiss)
 function keydown(e: KeyboardEvent) {
@@ -136,7 +144,7 @@ function keydown(e: KeyboardEvent) {
 function resize() {
   renderer.setPixelRatio([.7,Math.min(1,devicePixelRatio),Math.min(devicePixelRatio,1.75),Math.min(devicePixelRatio*1.45,2.5)][preset.selectedIndex])
   renderer.setSize(innerWidth, innerHeight)
-  rig.resize()
+  rig.resize(!busy)
 }
 window.addEventListener('resize', resize)
 window.addEventListener('keydown', keydown)
@@ -313,6 +321,7 @@ if (import.meta.hot) import.meta.hot.dispose(() => {
   distance.dispose()
   canvas.removeEventListener('dblclick',dbl)
   canvas.removeEventListener('pointerdown',dismiss)
+  canvas.removeEventListener('pointerup',restoreTouch)
   mist.dispose()
   renderer.setAnimationLoop(null)
   stages.dispose()

@@ -10,7 +10,9 @@ import { checkThither } from './check-thither.mjs'
 import { checkYon } from './check-yon.mjs'
 import { checkPalace } from './check-palace.mjs'
 import { checkFinal } from './check-final.mjs'
+import { checkTouch } from './check-touch.mjs'
 
+const mobile = process.argv.includes('touch')
 const basic = process.argv.includes('m0')
 const world = process.argv.includes('m2')
 const fair = process.argv.includes('m3a')
@@ -19,7 +21,7 @@ const forest = process.argv.includes('m3c')
 const yon=process.argv.includes('m3d')
 const palace=process.argv.includes('m3e')
 const final=process.argv.includes('m4')
-const dir = `artifacts/screenshots/${final?'m4-encounters':palace?'m3e-palace':yon?'m3d-yon':basic ? 'm0' : world ? 'm2-world' : fair ? 'm3a-carnival' : swamp ? 'm3b-hither' : forest ? 'm3c-thither' : 'm1-bavlorna'}`
+const dir = `artifacts/screenshots/${mobile?'mobile':final?'m4-encounters':palace?'m3e-palace':yon?'m3d-yon':basic ? 'm0' : world ? 'm2-world' : fair ? 'm3a-carnival' : swamp ? 'm3b-hither' : forest ? 'm3c-thither' : 'm1-bavlorna'}`
 await mkdir(dir, {recursive: true})
 const server = await preview({preview: {host: '127.0.0.1', port: 4180}})
 const errors = []
@@ -27,7 +29,7 @@ const readings = {}
 let browser
 try {
   browser = await chromium.launch({args: ['--enable-unsafe-swiftshader']})
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } })
+  const page = await browser.newPage(mobile?{isMobile:true,hasTouch:true,deviceScaleFactor:2,viewport:{width:390,height:844}}:{ viewport: { width: 1920, height: 1080 } })
   page.on('pageerror', e => errors.push(String(e)))
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
   page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`) })
@@ -57,7 +59,11 @@ try {
     if(!process.argv.includes('smoke')) await page.screenshot({path: `${dir}/${name}.jpg`, quality: 91})
     console.log(name, info.calls, info.triangles, info.geometries, info.textures, info.range)
   }
-  if(world||fair||swamp||forest||yon||palace||final){
+  if(mobile){
+    await checkTouch(page,sample,snap)
+    assert.deepEqual(errors,[])
+    if(!process.argv.includes('smoke')) await writeFile(`${dir}/report.json`,JSON.stringify({readings,errors},null,2))
+  }else if(world||fair||swamp||forest||yon||palace||final){
     const trips=await (final?checkFinal:palace?checkPalace:yon?checkYon:forest?checkThither:swamp?checkHither:fair?checkCarnival:checkWorld)(page,sample,snap)
     assert.deepEqual(errors, [])
     if(!process.argv.includes('smoke')) await writeFile(`${dir}/report.json`,JSON.stringify({readings,errors,trips,retiredCollected:true},null,2))

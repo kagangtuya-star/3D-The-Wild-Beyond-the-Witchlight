@@ -91,3 +91,61 @@ body:not(.world) .directory { top:auto; bottom:0 }
   #carnival button { width:36px;height:36px }
   body:not(.world) small { display:block;max-width:calc(100vw - 133px) }
 }
+html,body { overflow:hidden; overscroll-behavior:none }
+button,summary { touch-action:manipulation; user-select:none }
+#touch, [title="显示工具"] { display:none }
+@media(any-pointer:coarse) {
+  :root {
+    --l:max(12px,env(safe-area-inset-left)); --r:max(12px,env(safe-area-inset-right));
+    --t:max(10px,env(safe-area-inset-top)); --b:max(10px,env(safe-area-inset-bottom));
+    --dock:calc(var(--b) + 62px);
+  }
+  #touch:is([data-mode=walk],[data-mode=fly]) { display:block }
+  body:is(.clean,.travelling) #touch, body:has(.directory:not([hidden]),.settings:not([hidden]),#studio:not([hidden])) #touch { display:none }
+  #stick,#lift { position:fixed;bottom:calc(var(--dock) + 68px);touch-action:none;user-select:none }
+  #stick { width:96px;aspect-ratio:1;left:var(--l);border:1px solid #fee2a682;border-radius:50%;display:grid;place-items:center;background:#10282c73 }
+  #stick i { width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#10282ce6;color:#ffdf9b;border:1px solid #fee2a682 }
+  #lift { right:var(--r);background:#10282cd9;border:1px solid #fee2a682;border-radius:7px }
+  #lift button { width:46px;height:46px }
+  #touch:not([data-mode=fly]) #lift { display:none }
+  .search input,#studio select,#cottage select { font-size:16px }
+  header { left:var(--l);top:var(--t);max-width:calc(100% - var(--l) - var(--r) - 64px);gap:7px }
+  h1 { font-size:18px }
+  header small,body:not(.world) header small { display:block;font-size:14px;max-width:none }
+  #crest svg { width:30px;height:36px }
+  aside { z-index:3;right:var(--r);top:var(--t);flex-direction:column-reverse;max-height:calc(100dvh - var(--t) - var(--b));overflow:auto }
+  aside button { width:42px;height:42px;flex-shrink:0 }
+  [title="显示工具"] { display:grid }
+  aside:not(:has([aria-expanded=true][title="显示工具"])) button:not([title="显示工具"]) { display:none }
+  nav { bottom:var(--b) }
+  #atlas, body:not(.world) #atlas { top:auto;left:var(--l);bottom:var(--dock) }
+  #district { top:auto;bottom:62px }
+  #district div { max-height:calc(100dvh - var(--dock) - var(--t) - 176px) }
+  #district button,.places summary { min-height:44px }
+  #atlas .directory,body:not(.world) #atlas .directory {
+    position:fixed;top:var(--t);bottom:auto;left:var(--l);width:min(370px,calc(100vw - var(--l) - var(--r)));
+    max-height:calc(100dvh - var(--t) - var(--b))
+  }
+  #studio { top:var(--t);right:calc(var(--r) + 62px);max-height:calc(100dvh - var(--t) - var(--b)) }
+  output { top:calc(var(--t) + 64px);right:calc(var(--r) + 62px);max-width:calc(100vw - 90px) }
+  #cottage .cuts,#carnival { top:calc(var(--t) + 62px);left:var(--l);flex-direction:row;transform:none;flex-wrap:wrap;max-width:calc(100vw - var(--l) - var(--r) - 62px) }
+  #cottage .cuts button,#carnival button { width:42px;height:42px;font-size:14px }
+  body #cottage>button { right:var(--r);bottom:var(--dock);width:52px;height:52px }
+  body:has(#district[open]:not([hidden])) header { visibility:hidden }
+  #district { background:#10282c }
+  #cottage .settings { right:var(--r);bottom:calc(var(--dock) + 60px);max-height:calc(100dvh - var(--dock) - var(--t) - 64px);z-index:4 }
+}
+@media(any-pointer:coarse) and (min-width:620px) {
+  :root { --dock:var(--b) }
+  nav { left:56% }
+  #stick { width:84px }
+  #cottage .cuts,#carnival { top:var(--t);left:auto;right:calc(var(--r) + 64px);max-width:calc(100vw - var(--l) - var(--r) - 307px);justify-content:end }
+  header { max-width:234px }
+  aside { flex-direction:row-reverse;overflow:visible }
+}
+@media(any-pointer:coarse) and (max-height:410px) {
+  #district div { max-height:calc(100dvh - var(--dock) - var(--t) - 110px) }
+  #stick,#lift { bottom:calc(var(--dock) + 62px) }
+  #stick { width:76px }
+  #lift button { height:38px }
+}

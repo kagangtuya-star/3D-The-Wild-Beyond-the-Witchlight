@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { touchPad } from './touch'
 import type { Shot } from './scene'
 
 export type Mode = 'orbit' | 'iso' | 'fly' | 'walk'
@@ -21,6 +22,7 @@ export class Rig {
   private height = 10
   private origin!: Shot
   private events = new AbortController()
+  private pad = touchPad(this.events.signal)
 
   constructor(canvas: HTMLCanvasElement) {
     this.controls = new OrbitControls(this.camera, canvas)
@@ -35,18 +37,30 @@ export class Rig {
     }, options)
     window.addEventListener('keyup', e => this.keys.delete(e.code), options)
     window.addEventListener('blur', () => this.keys.clear(), options)
-    canvas.addEventListener('pointerdown', e => canvas.setPointerCapture(e.pointerId), options)
+    let looking=-1,x=0,y=0
+    canvas.addEventListener('pointerdown', e => {
+      canvas.setPointerCapture(e.pointerId)
+      if(this.controls.enabled || looking!==-1) return
+      looking=e.pointerId;x=e.clientX;y=e.clientY
+    }, options)
+    canvas.addEventListener('lostpointercapture',e=>{if(looking===e.pointerId) looking=-1},options)
     canvas.addEventListener('pointermove', e => {
-      if (this.controls.enabled || !e.buttons) return
+      if (this.controls.enabled || !e.buttons || looking!==e.pointerId) return
       const r = this.camera.rotation
       r.reorder('YXZ')
-      r.y -= e.movementX * 0.004
-      r.x = T.MathUtils.clamp(r.x - e.movementY * 0.004, -1.54, 1.54)
+      r.y -= (e.clientX-x) * 0.004
+      r.x = T.MathUtils.clamp(r.x - (e.clientY-y) * 0.004, -1.54, 1.54)
+      x=e.clientX;y=e.clientY
     }, options)
   }
 
-  resize() {
+  resize(reframe=false) {
     const aspect = innerWidth / innerHeight
+    if(reframe && this.origin && this.mode==='orbit'){
+      const scale=(a:number)=>Math.max(1,this.framing/a)
+      const target=this.controls.target
+      this.camera.position.sub(target).multiplyScalar(scale(aspect)/scale(this.perspective.aspect)).add(target)
+    }
     this.perspective.aspect = aspect
     this.perspective.updateProjectionMatrix()
     const h = this.height / Math.min(1, aspect)
@@ -64,6 +78,7 @@ export class Rig {
   view(mode: Mode, shot = this.origin) {
     if (mode === 'walk' && this.surface) shot = this.surface.start()
     this.mode = mode
+    this.pad.reset(mode)
     this.camera = mode === 'iso' ? this.orthographic : this.perspective
     this.controls.object = this.camera
     this.controls.enabled = mode === 'orbit' || mode === 'iso'
@@ -114,7 +129,7 @@ export class Rig {
     if (this.controls.enabled) return this.controls.update()
     const key = (k: string) => Number(this.keys.has(`Key${k}`))
     const speed = dt * (this.keys.has('ShiftLeft') ? 14 : 4)
-    const dx = (key('D') - key('A')) * speed, dz = (key('S') - key('W')) * speed
+    const dx = (key('D') - key('A')+this.pad.x) * speed, dz = (key('S') - key('W')+this.pad.z) * speed
     if (this.mode === 'walk') {
       const p = this.camera.position
       p.y = this.footHeight+(this.surface?.elevation?.(p.x,p.z)??0)
@@ -132,7 +147,7 @@ export class Rig {
     }
     this.camera.translateX(dx)
     this.camera.translateZ(dz)
-    this.camera.position.y += (key('E') - key('Q')) * speed
+    this.camera.position.y += (key('E') - key('Q')+this.pad.y) * speed
   }
 
   dispose() {
