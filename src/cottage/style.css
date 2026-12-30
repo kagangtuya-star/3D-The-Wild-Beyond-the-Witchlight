@@ -21,6 +21,7 @@
 @media(max-width:680px) {
   .cuts { top: 86px; left: 12px; flex-direction: row; transform: none }
   .cuts button { width: min(40px, calc((100vw - 112px) / 5)) }
+  .cuts:has(button:nth-child(8)) button { width: min(40px, calc((100vw - 110px) / 8)); font-size: 13px }
   #cottage>button { right: 12px; bottom: 84px; width: 44px; height: 44px }
   .settings { right: 12px; bottom: 136px }
 }

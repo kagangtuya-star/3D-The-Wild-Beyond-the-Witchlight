@@ -37,7 +37,7 @@ function route(){
   return basic?'m0':places.some(p=>p.id===id)?id:params.get('stage')==='m1'?'bavlorna':'prismeer'
 }
 const fair=(id:string)=>places.some(p=>p.id===id&&p.chapter===1)
-const world=(id:string)=>id!=='bavlorna'&&id!=='m0'&&!fair(id)&&!hitherSites.has(id)&&!forestSites.has(id)&&!yonSites.has(id)
+const world=(id:string)=>id!=='bavlorna'&&id!=='m0'&&id!=='palace'&&!fair(id)&&!hitherSites.has(id)&&!forestSites.has(id)&&!yonSites.has(id)
 document.querySelector('#crest')!.innerHTML = crest
 
 function button(parent: HTMLElement, label: string, icon: string, action: () => void) {
@@ -127,6 +127,7 @@ async function load(id=route(),restore=false) {
     : hitherSites.has(id)? (await import('./hither')).create(renderer,id,()=>void travel('bavlorna'))
     : forestSites.has(id)? (await import('./thither')).create(renderer,id)
     : yonSites.has(id)? (await import('./yon')).create(renderer,id)
+    : id==='palace'? (await import('./palace')).create(renderer)
     : fair(id)? (await import('./carnival')).create(renderer) : (await import('./cottage')).create(renderer))
   if (!stage) return
   renderer.shadowMap.needsUpdate=true

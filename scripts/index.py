@@ -81,6 +81,7 @@ def scan_maps():
         ten_foot_sheet = file.name.startswith((
             "044-map-2.3-", "045-map-2.3-", "062-map-3.2-", "063-map-3.2-",
             "081-map-4.2-", "082-map-4.2-",
+            "091-map-5.1-", "092-map-5.1-", "100-map-5.2-", "101-map-5.2-",
         ))
         if ten_foot_sheet or file.name.startswith(("049-map-2.4-", "050-map-2.4-")):
             grid = [42, 57]
@@ -89,7 +90,7 @@ def scan_maps():
             maps[path]["feetPerCell"] = 10
         elif re.search(r"Motherhorn\(84x114\)|Fey_Beacons_\(90x90\)|Brigganock_Mine_\(30x40\)", file.name):
             maps[path]["feetPerCell"] = 5
-        elif file.name == "free_Hither_Downfall(84x76).jpg" or re.search("bavlornas|loomlurch", file.name, re.I):
+        elif file.name.startswith("Palace of Hearts Desire") or file.name == "free_Hither_Downfall(84x76).jpg" or re.search("bavlornas|loomlurch", file.name, re.I):
             maps[path]["feetPerCell"] = 5
         if grid:
             maps[path]["pixelsPerCell"] = [round(w / grid[0], 3), round(h / grid[1], 3)]

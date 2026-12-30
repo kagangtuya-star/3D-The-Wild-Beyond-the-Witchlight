@@ -20,6 +20,7 @@ export class Model extends Site {
   defaultLevel=0
   effectName=''
   fog=.005
+  heights:(n:number,x:number,z:number)=>number=(n,x,z)=>this.levels[n]?.y??this.height(x,z)
   level(name:string,y:number,view:Shot,entry:Shot){
     this.active=this.levels.push({name,y,view,entry,high:this.layer(),base:this.layer(),ground:[],walls:[]})-1
   }
@@ -119,7 +120,7 @@ export function display(renderer:T.WebGLRenderer,id:string,w:Model,scene:T.Scene
           return cut?w.levels[level()].entry:w.entry
         },
         allows:(x,z)=>input('ghost').checked||w.inside(level(),x,z),
-        elevation:(x,z)=>w.levels[level()]?.y??w.height(x,z),
+        elevation:(x,z)=>w.heights(level(),x,z),
       }
     },
     update(t,camera,publicView){

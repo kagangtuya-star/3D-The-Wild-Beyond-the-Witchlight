@@ -861,7 +861,7 @@
         "maps/巫光之外的荒野：模组地图/100-map-5.2-palace-upper.jpg",
         "maps/巫光之外的荒野：模组地图/101-map-5.2-palace-upper-player.jpg"
       ],
-      "status": "indexed",
+      "status": "verified",
       "alias": "心愿宫殿",
       "rooms": {
         "P1": {
@@ -1254,6 +1254,7 @@
         64,
         64
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1268,6 +1269,7 @@
         32,
         32
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1282,6 +1284,7 @@
         32,
         32
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1296,6 +1299,7 @@
         32,
         32
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1310,6 +1314,7 @@
         32,
         32
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1324,6 +1329,7 @@
         64,
         64
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1338,6 +1344,7 @@
         32,
         32
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1352,6 +1359,7 @@
         32,
         32
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1366,6 +1374,7 @@
         32,
         32
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1380,6 +1389,7 @@
         32,
         32
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1394,6 +1404,7 @@
         20,
         20
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1408,6 +1419,7 @@
         20,
         20
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1422,6 +1434,7 @@
         60,
         20
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -1436,6 +1449,7 @@
         20,
         20
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         140.0,
         140.0
@@ -3491,28 +3505,60 @@
         4200,
         5700
       ],
-      "grid": null
+      "grid": [
+        42,
+        57
+      ],
+      "feetPerCell": 10,
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
     },
     "maps/巫光之外的荒野：模组地图/092-map-5.1-palace-lower-player.jpg": {
       "pixels": [
         4200,
         5700
       ],
-      "grid": null
+      "grid": [
+        42,
+        57
+      ],
+      "feetPerCell": 10,
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
     },
     "maps/巫光之外的荒野：模组地图/100-map-5.2-palace-upper.jpg": {
       "pixels": [
         4200,
         5700
       ],
-      "grid": null
+      "grid": [
+        42,
+        57
+      ],
+      "feetPerCell": 10,
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
     },
     "maps/巫光之外的荒野：模组地图/101-map-5.2-palace-upper-player.jpg": {
       "pixels": [
         4200,
         5700
       ],
-      "grid": null
+      "grid": [
+        42,
+        57
+      ],
+      "feetPerCell": 10,
+      "pixelsPerCell": [
+        100.0,
+        100.0
+      ]
     }
   },
   "sizing": {

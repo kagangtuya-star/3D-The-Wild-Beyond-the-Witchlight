@@ -19,6 +19,7 @@ export class Mason extends Model{
   trim=brass
   paving=[0x9b8c97,0x887e92,0x96879a]
   glass=0xff482e
+  lancets=false
   plans:Plan[]=[]
   doors:XY[]=[]
   hall(outline:XY[],h=6.096,open=false){
@@ -74,7 +75,17 @@ export class Mason extends Model{
               this.box(point(m,h-.38),[width+.08,.37,.67],this.edge,a,'paint')
               this.box(point(m,h-.53),[width+.1,.067,.71],this.trim,a,'paint')
               if(width<1.15||h<3.2) continue
-              if((s+i)%3===1){
+              if(this.lancets&&h>5&&(s+i)%3!==0){
+                const crest=h*.7
+                for(const k of [-1,0,1]){
+                  const b=crest-.89*Math.abs(k)
+                  this.box(point(m+k*.36,(b+1.46)/2),[.34,b-1.46,.59],
+                    [0xff847a,0x77bada,0xf7b656][(i+s+k+1)%3],a,'light')
+                  this.piece('leaf',point(m+k*.36,b),[.23,.84,.48],this.trim,[0,a,0])
+                }
+                for(const k of [-1,1]) this.box(point(m+k*.63,crest/2+.39),[.12,crest-1,.73],this.trim,a,'paint')
+                for(const b of [1.42,crest*.64,crest-.87]) this.box(point(m,b),[1.46,.13,.73],this.edge,a,'paint')
+              }else if((s+i)%3===1){
                 this.box(point(m,2.09),[.89,1.96,.54],this.edge,a,'paint')
                 this.box(point(m,2.08),[.62,1.62,.57],this.glass,a,'light')
                 this.piece('leaf',point(m,2.83),[.51,.69,.47],this.glass,[0,a,0],'light')

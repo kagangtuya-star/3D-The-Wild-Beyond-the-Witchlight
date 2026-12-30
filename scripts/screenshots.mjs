@@ -8,6 +8,7 @@ import { checkCarnival } from './check-carnival.mjs'
 import { checkHither } from './check-hither.mjs'
 import { checkThither } from './check-thither.mjs'
 import { checkYon } from './check-yon.mjs'
+import { checkPalace } from './check-palace.mjs'
 
 const basic = process.argv.includes('m0')
 const world = process.argv.includes('m2')
@@ -15,7 +16,8 @@ const fair = process.argv.includes('m3a')
 const swamp = process.argv.includes('m3b')
 const forest = process.argv.includes('m3c')
 const yon=process.argv.includes('m3d')
-const dir = `artifacts/screenshots/${yon?'m3d-yon':basic ? 'm0' : world ? 'm2-world' : fair ? 'm3a-carnival' : swamp ? 'm3b-hither' : forest ? 'm3c-thither' : 'm1-bavlorna'}`
+const palace=process.argv.includes('m3e')
+const dir = `artifacts/screenshots/${palace?'m3e-palace':yon?'m3d-yon':basic ? 'm0' : world ? 'm2-world' : fair ? 'm3a-carnival' : swamp ? 'm3b-hither' : forest ? 'm3c-thither' : 'm1-bavlorna'}`
 await mkdir(dir, {recursive: true})
 const server = await preview({preview: {host: '127.0.0.1', port: 4180}})
 const errors = []
@@ -28,7 +30,7 @@ try {
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
   page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`) })
   page.on('requestfailed', r => errors.push(r.url()))
-  await page.goto(`${server.resolvedUrls.local[0]}?check&step&stage=${basic ? 'm0' : world || fair || swamp || forest || yon ? 'm2' : 'm1'}`)
+  await page.goto(`${server.resolvedUrls.local[0]}?check&step&stage=${basic ? 'm0' : world || fair || swamp || forest || yon || palace ? 'm2' : 'm1'}`)
   await page.waitForFunction(() => window.sandbox)
   async function sample() {
     return page.evaluate(() => {
@@ -53,8 +55,8 @@ try {
     await page.screenshot({path: `${dir}/${name}.jpg`, quality: 91})
     console.log(name, info.calls, info.triangles, info.geometries, info.textures, info.range)
   }
-  if(world||fair||swamp||forest||yon){
-    const trips=await (yon?checkYon:forest?checkThither:swamp?checkHither:fair?checkCarnival:checkWorld)(page,sample,snap)
+  if(world||fair||swamp||forest||yon||palace){
+    const trips=await (palace?checkPalace:yon?checkYon:forest?checkThither:swamp?checkHither:fair?checkCarnival:checkWorld)(page,sample,snap)
     assert.deepEqual(errors, [])
     if(!process.argv.includes('smoke')) await writeFile(`${dir}/report.json`,JSON.stringify({readings,errors,trips,retiredCollected:true},null,2))
   }else{
