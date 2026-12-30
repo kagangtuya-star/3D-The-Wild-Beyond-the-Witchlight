@@ -2,7 +2,7 @@
 
 **M0 至 M4 通过。** 默认加载棱境全图，`#bavlorna` 可直接打开小屋，`#carnival` 进入嘉年华，`#big-top` 直达主帐，`#downfall` 直达破落镇，`#loomlurch` 直达纺车树，`#motherhorn` 直达主母峰，`#palace` 直达心愿宫，`?stage=m0` 为测试星仪。五章 41 处核心地点、4 个遭遇模板、128 个编号区域、179 张图与 4 份尺寸说明均已索引。PDF 页号从 1 起，中文以书签为准，路线图异名保留在 alias。grid 是图格数，未标定的地图为 null，不能按默认五尺套用。
 
-**下一步**：用十段实景导览、星尘与雾转场制作和检视展示视频。不包含参考原图或背景音乐。
+**展示视频已交付**：`artifacts/WitchlightAstra.mp4`。应用内右上“场景工具”→“电影导览”可实时浏览。后续性能验证需 Windows 实机及长时间运行采样。
 
 - WSL 在本目录运行 `npm run dev`。当前使用本机已有包的未跟踪链接，不曾联网安装。新环境需手动 `npm install`、`npx playwright install chromium`；仅重新索引需要 `python3 -m pip install pymupdf Pillow` 和 `npm run index`。
 - M0 的 `npm run build` 通过，571916 字节，主包体积提示，未包含 Reference；开发服务直取资料返回 403。`npm run screenshots -- m0` 针对最新 dist。M0 见 `artifacts/screenshots/m0/{orbit,iso,mobile}.jpg`、`report.json`。
@@ -78,3 +78,8 @@
 - `npm run screenshots -- m4` 各轮实拍均逐格检查。调整河岸入口、栈桥、积水、正交粒子、手机菜单、桥灯和导览镜位，修复测距因浮点高度重置及低档阴影采样错误。最终 27 张，Chromium SwiftShader 河道、营地、小径、吊桥全景分别 12/13/15/18 次绘制、158550/121346/219960/109242 三角面。7 次切换旧场景、舞台、网格弱引用均回收，营地两次均 12 几何/2 纹理。未测 Windows 真机帧率、长期内存和显存占用。
 - `npm run build` 通过，917115 字节，主包有体积提示，未含 Reference。`npm run smoke` 九组均通过，见 `artifacts/screenshots/smoke.json`。最终各组控制台、网络错误为 0。
 - 验收索引（`artifacts/screenshots/` 下各目录含 `report.json`，共 156 张）：`m0/` 3、`m1-bavlorna/` 12、`m2-world/` 9、`m3a-carnival/` 22、`m3b-hither/` 23、`m3c-thither/` 20、`m3d-yon/` 20、`m3e-palace/` 20、`m4-encounters/` 27。生成物仅保存在本机。
+
+## 展示视频
+
+- 37 秒，1280×720，24 fps，888 帧，H.264 / yuv420p，无音轨，50793425 字节。十段实景从棱境云海、主帐夜景、旋转木马、小屋、蘑菇小径、纺车树、篝火、主母峰、烽火湖至心愿宫。逐帧渲染镜头运动、水波、星尘和云雾，未使用地图底图或验收截图。
+- 本机 `npm run build` 后 `npm run showcase` 重制（另需 FFmpeg、ffprobe），`npm run showcase -- --verify` 复验已有文件。渲染无浏览器、网络、WebGL 错误，帧计数与完整解码检查通过。按每秒两帧目视审阅 74 帧，见 `artifacts/review/film-01.jpg` 至 `film-04.jpg`。同一构建再次跑通九组冒烟；最后重新构建仍为 917115 字节，无私有资料。

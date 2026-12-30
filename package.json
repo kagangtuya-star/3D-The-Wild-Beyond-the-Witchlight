@@ -8,7 +8,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "index": "python3 scripts/index.py",
     "screenshots": "node scripts/screenshots.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "showcase": "node scripts/showcase.mjs"
   },
   "dependencies": {
     "three": "0.185.1",
