@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { Workshop, bark, brass, milk, tau } from '../cottage/workshop'
 import { random, type Point } from '../scene'
+import { cloud } from '../world/sky'
 import { Fabric, bulb, gold, lights, paints, polar } from './fabric'
 
 type Pair=[number,number]
@@ -130,16 +131,28 @@ function meadow(w:Workshop,f:Fabric,shore:T.Vector2[]){
   }
   for(const [x,z] of lamps) pool(c,x,z,6.5)
   for(const [x,z,r] of [[47,-79,17],[-48,-31,32],[37,0,12],[-11,38,10],[-41,61,12],[-91,21,20]]) pool(c,x,z,r)
-  for(let i=0;i<84000;i++){
-    c.fillStyle=i%2?'#ffc65424':'#34253321'
-    c.fillRect(rng()*320-160,rng()*320-160,.24+rng()*.37,.34)
+  for(let i=0;i<90000;i++){
+    const gx=rng()*320-160,gz=rng()*320-160
+    c.fillStyle=i%3===0?'#ffc65428':i%3===1?'#2a5a4430':'#7ab05226'
+    c.fillRect(gx,gz,.22+rng()*.42,.26+rng()*.32)
   }
   const map=new T.CanvasTexture(canvas)
   map.colorSpace=T.SRGBColorSpace
+  map.anisotropy=8
   const geo=new T.ShapeGeometry(new T.Shape(shore)).rotateX(-Math.PI/2)
   const {uv,position}=geo.attributes
   for(let i=0;i<position.count;i++) uv.setXY(i,.5+position.getX(i)/320,.5-position.getZ(i)/320)
-  const ground=new T.Mesh(geo,new T.MeshLambertMaterial({map}))
+  const groundMat=new T.MeshStandardMaterial({map,roughness:.9,metalness:.02})
+  groundMat.onBeforeCompile=shader=>{
+    shader.vertexShader=`varying vec3 gPos;\n`+shader.vertexShader.replace('#include <worldpos_vertex>',
+      `#include <worldpos_vertex>\ngPos=(modelMatrix*vec4(transformed,1.)).xyz;`)
+    shader.fragmentShader=`varying vec3 gPos;\n`+shader.fragmentShader.replace('#include <color_fragment>',
+      `#include <color_fragment>
+      float tuft=sin(gPos.x*3.4+sin(gPos.z*2.9))*cos(gPos.z*3.2-gPos.x*2.1);
+      float pebble=sin(gPos.x*11.5+gPos.z*9.3)*cos(gPos.z*12.1-gPos.x*8.7);
+      diffuseColor.rgb*=.94+.055*tuft+.035*pebble;`)
+  }
+  const ground=new T.Mesh(geo,groundMat)
   ground.receiveShadow=true
   w.root.add(ground)
 }
@@ -196,6 +209,25 @@ export function park(w:Workshop,f:Fabric,night:{value:number}){
   const stream=new T.Mesh(water,mat)
   stream.name='water'
   w.root.add(stream)
+  const fogRing=new T.Mesh(new T.PlaneGeometry(540,560).rotateX(-Math.PI/2),new T.ShaderMaterial({
+    uniforms:{clock:w.clock,night},transparent:true,depthWrite:false,side:T.DoubleSide,
+    vertexShader:`varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 p;uniform float clock,night;${cloud}
+    void main(){
+      vec2 q=p*.013;
+      float n=silk(q+vec2(clock*.008,-clock*.006));
+      float f=silk(q*2.3-n-clock*.009);
+      float r=length(p*vec2(1.06,.92));
+      float inner=smoothstep(105.,148.,r+n*22.);
+      float outer=1.-smoothstep(195.,265.,r-f*18.);
+      float alpha=inner*outer*smoothstep(.2,.76,n*.6+f*.4)*.72;
+      vec3 duskCol=mix(vec3(.38,.25,.54),vec3(.88,.58,.66),f);
+      vec3 nightCol=mix(vec3(.16,.13,.35),vec3(.42,.34,.66),f);
+      gl_FragColor=vec4(mix(duskCol,nightCol,night),alpha);
+    }`,
+  }))
+  fogRing.position.set(0,-4.5,0)
+  w.root.add(fogRing)
   for(let j=0;j<=30;j++){
     const x=42.3+j*.56,h=bridge(x,5)
     w.box([x,h-.04,5],[.556,.29,4.6])

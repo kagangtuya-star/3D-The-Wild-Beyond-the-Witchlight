@@ -87,8 +87,8 @@ export function create(renderer:T.WebGLRenderer):Stage{
   scene.add(root)
   const f=new Fabric(),night={value:0}
   const contains=park(w,f,night)
-  const tent=w.layer(),hall=w.layer(),stars:T.Group[]=[]
-  bigTop(w,tent,stars)
+  const tent=w.layer(),hall=w.layer()
+  const spinStars=bigTop(w,tent)
   venues(w,f,hall)
   const move=rides(w,f)
   const fire=finishVenues(w)
@@ -148,7 +148,7 @@ export function create(renderer:T.WebGLRenderer):Stage{
       w.clock.value=t
       move(t)
       fire(t)
-      for(const s of stars) s.rotation.y=t*.61
+      spinStars(t)
       const {x,y,z}=camera.position
       haze.density=.0033*Math.min(1,85/Math.max(1,y))
       const visible=cut.ariaPressed!=='true'

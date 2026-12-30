@@ -27,10 +27,10 @@ export class Fabric {
     geo.setAttribute('color',new T.Float32BufferAttribute(this.rgb,3))
     geo.setIndex(this.indices)
     geo.computeVertexNormals()
-    const mat=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})
+    const mat=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.76,metalness:.03})
     mat.onBeforeCompile=shader=>{
       shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',
-        '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.29;')
+        '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.28;')
     }
     const mesh=new T.Mesh(geo,mat)
     mesh.castShadow=mesh.receiveShadow=true
@@ -102,8 +102,8 @@ export function canopy(w:Workshop,f:Fabric,x:number,z:number,r:number,h:number,r
       const radius=r*(1-.985*v)*(1+.026*Math.sin(u*Math.PI))
       return [x+stretch*Math.sin(a)*radius+v*v*r*.06,h+rise*(.34*v+.66*v**3)-.06*r*Math.sin(u*Math.PI)*(1-v),z+radius*Math.cos(a)]
     }
-    f.patch(5,10,color,edge)
-    f.patch(6,2,i%2?color:grape,(u,v)=>{
+    f.patch(3,6,color,edge)
+    f.patch(4,1,i%2?color:grape,(u,v)=>{
       const p=edge(u,0)
       p[1]-=v*(.18+Math.min(r*.105,.8)*Math.sin(Math.PI*u))
       return p
@@ -111,7 +111,7 @@ export function canopy(w:Workshop,f:Fabric,x:number,z:number,r:number,h:number,r
     const p=edge(0,0)
     bulb(w,p,Math.min(.19,r*.029))
     if(wall && i>0 && i<count-1){
-      f.patch(5,3,i%2?colors[0]:milk,(u,v)=>{
+      f.patch(3,2,i%2?colors[0]:milk,(u,v)=>{
         const a=tau*(i+u)/count,s=r*(.91+v*.084+.026*Math.sin(u*Math.PI))
         return [x+stretch*Math.sin(a)*s,h*(1-v),z+Math.cos(a)*s]
       })
@@ -126,7 +126,7 @@ export function canopy(w:Workshop,f:Fabric,x:number,z:number,r:number,h:number,r
   f.patch(7,1,colors[0],(u,v)=>[px+u*Math.min(3.7,r*.63),h+rise+1.6-.37*u-v*(1-u)*.95,z+.34*Math.sin(6*u)])
 }
 
-export function bigTop(w:Workshop,roof:T.Group,stars:T.Group[]){
+export function bigTop(w:Workshop,roof:T.Group){
   const hall=w.layer()
   hall.position.set(-48,0,-31)
   hall.rotation.y=.51
@@ -148,15 +148,15 @@ export function bigTop(w:Workshop,roof:T.Group,stars:T.Group[]){
       bulb(w,[p[0],.9+k*.98,p[2]],.09)
     }
   }
-  for(const x of [-12,0,12]){
+  const starXs=[-12,0,12]
+  for(const x of starXs){
     const h=x?17:24
     w.group=hall
     if(x) w.beam([x,0,0],[x,h,0],.19,brass,true)
-    const g=w.layer(roof)
-    g.position.set(x+.66,h+2,0)
-    stars.push(g)
-    star(w,0,0,0,1.52)
   }
+  const spinStars=w.fleet(3,()=>star(w,0,0,0,1.52),roof)
+  const starMats=starXs.map(()=>new T.Matrix4())
+  const starDummy=new T.Object3D()
   w.group=hall
   w.piece('ring',[0,6,0],[1.75,.88,1.75],0xcefaff,[1.57,0,0],'light')
   for(const x of [-12,12]) w.beam([0,7.75,0],[x,15.7,0],.046,brass)
@@ -193,8 +193,8 @@ export function bigTop(w:Workshop,roof:T.Group,stars:T.Group[]){
       const d=Math.min(Math.abs(dx),12-Math.abs(dx))
       return [22.3*k*(1-v)+dx*v+.66*v*v,7.4+(peak-7.4)*(.35*v+.65*v**3)-d*.58*v**3-.58*s*(1-v),15.8*Math.cos(a)*(1-v)]
     }
-    f.patch(6,18,[rose,milk,grape,milk][i%4],at)
-    f.patch(7,2,i%2?rose:grape,(u,v)=>{
+    f.patch(4,12,[rose,milk,grape,milk][i%4],at)
+    f.patch(5,1,i%2?rose:grape,(u,v)=>{
       const p=at(u,0)
       p[1]-=v*(.32+.82*Math.sin(u*Math.PI))
       return p
@@ -210,4 +210,13 @@ export function bigTop(w:Workshop,roof:T.Group,stars:T.Group[]){
   roof.position.copy(hall.position)
   roof.rotation.copy(hall.rotation)
   w.group=w.root
+  return (t:number)=>{
+    starXs.forEach((x,i)=>{
+      starDummy.position.set(x+.66,(x?17:24)+2,0)
+      starDummy.rotation.set(0,t*.61,0)
+      starDummy.updateMatrix()
+      starMats[i].copy(starDummy.matrix)
+    })
+    spinStars(starMats)
+  }
 }
