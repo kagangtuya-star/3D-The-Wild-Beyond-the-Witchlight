@@ -17,7 +17,7 @@ import { climate, estimate, quality, ruler } from './presentation'
 import { frame, reel } from './tour'
 import { Rig, type Mode } from './camera'
 import { Scenes } from './scene'
-import { atlas, encounters, focusShot, forestSites, hitherSites, places, yonSites } from './atlas'
+import { atlas, encounters, focusShot, forestSites, hitherSites, isRegion, places, yonSites } from './atlas'
 import { veil } from './world/sky'
 import './style.css'
 
@@ -45,7 +45,7 @@ function route(){
   return basic?'m0':places.some(p=>p.id===id)?id:params.get('stage')==='m1'?'bavlorna':'prismeer'
 }
 const fair=(id:string)=>places.some(p=>p.id===id&&p.chapter===1)
-const world=(id:string)=>id!=='bavlorna'&&id!=='m0'&&id!=='palace'&&!fair(id)&&!encounters.has(id)&&!hitherSites.has(id)&&!forestSites.has(id)&&!yonSites.has(id)
+const world=(id:string)=>id==='prismeer'||isRegion(id)
 document.querySelector('#crest')!.innerHTML = crest
 
 function button(parent: HTMLElement, label: string, icon: string, action: () => void) {
@@ -153,11 +153,12 @@ function saveView(){
 function arrive(id:string,restore:boolean){
   const stage=stages.current!
   current=id
+  directory?.locate(id)
   const site=fair(id)?places.find(p=>p.id===id):undefined
   document.querySelector('h1')!.textContent = site?.zh??stage.title
   document.querySelector('small')!.textContent = site?.en??stage.subtitle
-  rig.framing=id==='prismeer'?1.37:encounters.has(id)?1.22:1.03
-  rig.setHome(world(id)&&id!=='prismeer'?focusShot(id):stage.focus?.(id)??stage.home,stage.range)
+  rig.framing=id==='prismeer'?1.37:isRegion(id)?.94:encounters.has(id)?1.22:1.03
+  rig.setHome(stage.focus?.(id)??stage.home,stage.range)
   if(restore){
     const query=new URLSearchParams(location.hash.split('?')[1])
     const floor=Number(query.get('floor'))
@@ -168,7 +169,7 @@ function arrive(id:string,restore:boolean){
 }
 async function load(id=route(),restore=false) {
   const stage = await stages.load(async () => basic ? (await import('./stage')).create()
-    : world(id)? (await import('./world')).create(id=>void travel(id))
+    : world(id)? (await import('./world')).create(id=>void travel(id),isRegion(id)?id:undefined)
     : encounters.has(id)? (await import('./encounters')).create(renderer,id)
     : hitherSites.has(id)? (await import('./hither')).create(renderer,id,()=>void travel('bavlorna'))
     : forestSites.has(id)? (await import('./thither')).create(renderer,id)
@@ -254,7 +255,7 @@ async function travel(id:string,restore=false){
       rig.camera.position.lerpVectors(from,eye,t)
       rig.camera.lookAt(rig.controls.target.lerpVectors(target,focus,t))
     })
-    if((world(current)&&world(id)&&!restore)||(fair(current)&&fair(id))) arrive(id,restore)
+    if((world(current)&&current===id&&!restore)||(fair(current)&&fair(id))) arrive(id,restore)
     else await load(id,restore)
     const landing=rig.camera.position.clone()
     const origin=landing.clone().lerp(rig.controls.target,world(id)?.28:-.25)

@@ -4,6 +4,10 @@
 
 **展示视频已交付**：`artifacts/WitchlightAstra.mp4`。应用内右上“场景工具”→“电影导览”可实时浏览。后续性能验证需 Windows 实机及长时间运行采样。
 
+**区域导航修复（替代下方历史检查点中的“缩景定位”）**：`#hither`、`#thither`、`#yon` 原先只移动全境相机，仍显示“棱境”和全境入口。现分别加载独立的微缩区域地图、地标与区域清单。此境 11、彼境 7、他境 5 个去处，地点内可用左箭头回本区、地球回全境。目录中 45 条记录包括全境、3 张区域地图、共享嘉年华场景的 17 个入口、三境 23 个地点与心愿宫，并非 45 个独立高精度场景。
+
+- 修复前 `npm run screenshots -- m2 smoke` 新断言复现标题错误。调整岛缘雾、相机、地标和标签避让后 `npm run screenshots -- m2` 通过。已看两轮开发视图和最终 11 张截图，含新增 `mobile-hither`、`mobile-sites`。Chromium SwiftShader 此境/彼境/他境主通道 13/9/13 次绘制、63630/170058/49598 三角面，11 次弱引用回收通过。开发服务实点三境 23 个地点并分别返回，控制台、WebGL、请求错误为 0。嘉年华 `m3a smoke` 通过。`npm run build` 921111 字节，未含 Reference，仍有主包体积提示。
+
 - WSL 在本目录运行 `npm run dev`。当前使用本机已有包的未跟踪链接，不曾联网安装。新环境需手动 `npm install`、`npx playwright install chromium`；仅重新索引需要 `python3 -m pip install pymupdf Pillow` 和 `npm run index`。
 - M0 的 `npm run build` 通过，571916 字节，主包体积提示，未包含 Reference；开发服务直取资料返回 403。`npm run screenshots -- m0` 针对最新 dist。M0 见 `artifacts/screenshots/m0/{orbit,iso,mobile}.jpg`、`report.json`。
 - 两轮三视图均已看图，调整星盘镶纹、背景、雾与构图。Chromium SwiftShader：18–19 次绘制，17380 三角面；像素与交互检查通过，0 控制台错误、0 失败请求，四轮同状态重载保持 19 几何、1 纹理。非硬件帧率或长期堆内存证明。
@@ -77,7 +81,7 @@
 - 右上“场景工具”包含四档画质、天气、同层双点测距、GLB 静态导出与十镜电影导览，点画布或 Escape 退出。导出保留可见实体和实例颜色，不烘焙动画、天空、参考图、特效或实时水面着色器。实测 GLB 回读河道 4042516 字节、小屋首层 3771724 字节，无底图或外部纹理；等距测距 8.32 米与投影一致。
 - `npm run screenshots -- m4` 各轮实拍均逐格检查。调整河岸入口、栈桥、积水、正交粒子、手机菜单、桥灯和导览镜位，修复测距因浮点高度重置及低档阴影采样错误。最终 27 张，Chromium SwiftShader 河道、营地、小径、吊桥全景分别 12/13/15/18 次绘制、158550/121346/219960/109242 三角面。7 次切换旧场景、舞台、网格弱引用均回收，营地两次均 12 几何/2 纹理。未测 Windows 真机帧率、长期内存和显存占用。
 - `npm run build` 通过，917115 字节，主包有体积提示，未含 Reference。`npm run smoke` 九组均通过，见 `artifacts/screenshots/smoke.json`。最终各组控制台、网络错误为 0。
-- 验收索引（`artifacts/screenshots/` 下各目录含 `report.json`，共 156 张）：`m0/` 3、`m1-bavlorna/` 12、`m2-world/` 9、`m3a-carnival/` 22、`m3b-hither/` 23、`m3c-thither/` 20、`m3d-yon/` 20、`m3e-palace/` 20、`m4-encounters/` 27。生成物仅保存在本机。
+- 验收索引（`artifacts/screenshots/` 下各目录含 `report.json`，共 158 张）：`m0/` 3、`m1-bavlorna/` 12、`m2-world/` 11、`m3a-carnival/` 22、`m3b-hither/` 23、`m3c-thither/` 20、`m3d-yon/` 20、`m3e-palace/` 20、`m4-encounters/` 27。生成物仅保存在本机。
 
 ## 展示视频
 

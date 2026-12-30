@@ -1,5 +1,6 @@
 import { Workshop, tau, brass, bark, milk, iron } from '../cottage/workshop'
 import type { Point } from '../scene'
+import type { Region } from '../atlas'
 import { mirror } from './sky'
 
 export const points:Record<string,Point>={
@@ -10,9 +11,8 @@ export const points:Record<string,Point>={
   motherhorn:[-10.9,6.6,-7],henge:[-16,3.5,5],beacons:[-16.2,5,-.1],mine:[-14.4,3.48,9.8],
 }
 
-export function landmarks(w:Workshop){
-  // A miniature spire has an ogee profile, flared cornice and a gilt needle.
-  function spire(x:number,y:number,z:number,r:number,h:number,dark=false) {
+// A miniature spire has an ogee profile, flared cornice and a gilt needle.
+function spire(w:Workshop,x:number,y:number,z:number,r:number,h:number,dark=false) {
     const white=dark?0x444262:0xffedcf,roof=dark?0x552e55:0x555098
     w.piece('disk',[x,y+h*.36,z],[r,h*.72,r],white)
     for(const f of [.15,.54,.68,.73]){
@@ -31,7 +31,9 @@ export function landmarks(w:Workshop){
     }
     w.beam([x,y+h,z],[x,y+h*1.083,z],.028,brass,true)
     w.piece('stone',[x,y+h*1.086,z],[.086,.146,.086],milk,undefined,'light')
-  }
+}
+
+function palace(w:Workshop){
   for(let i=0;i<44;i++){
     const a=i*tau/44
     const x=Math.cos(a)*2.81,z=-3+Math.sin(a)*2.81
@@ -40,13 +42,13 @@ export function landmarks(w:Workshop){
   for(const s of [-1,1]){
     w.box([s*1.1,4.25,-3.01],[1.7,2.3,1.04],0xeadab7)
     for(let j=0;j<5;j++) w.piece('leaf',[s*(.46+.356*j),4.6,-2.48],[.11,.49,.092],0x674378)
-    spire(s*1.72,3.13,-2.98,.493,4.16)
-    spire(s*.979,3.13,-1.91,.386,3.19)
-    spire(s*.953,3.26,-3.96,.446,s===1?4.9:5.8)
+    spire(w,s*1.72,3.13,-2.98,.493,4.16)
+    spire(w,s*.979,3.13,-1.91,.386,3.19)
+    spire(w,s*.953,3.26,-3.96,.446,s===1?4.9:5.8)
     w.path([[s*.4,3.14,-.03],[s*.4,3.14,-1.9],[s*1.94,3.14,-2.22]],.075,brass)
   }
-  spire(0,3.13,-3.1,.837,7.4)
-  spire(0,3.12,-1.78,.628,3.54)
+  spire(w,0,3.13,-3.1,.837,7.4)
+  spire(w,0,3.12,-1.78,.628,3.54)
   w.piece('round',[0,3.71,-1.186],[.27,.65,.085],0x573845)
   for(let i=0;i<2;i++){
     const vine:Point[]=[]
@@ -57,10 +59,13 @@ export function landmarks(w:Workshop){
     }
     w.path(vine,.093,0x619545)
   }
-  spire(2.53,5.72,-3.42,.388,2.84)
+  spire(w,2.53,5.72,-3.42,.388,2.84)
+}
+
+function peaks(w:Workshop){
   const [mx,,mz]=points.motherhorn
   w.piece('stone',[mx,3.39,mz],[2.28,3.19,2.46],0x49446b)
-  for(let i=-2;i<=2;i++) spire(mx+i*.534,5.16,mz+.32*Math.abs(i),.36,4.16-.749*Math.abs(i),true)
+  for(let i=-2;i<=2;i++) spire(w,mx+i*.534,5.16,mz+.32*Math.abs(i),.36,4.16-.749*Math.abs(i),true)
   for(const [x,y,z] of [[-18.3,6,-6.83],[-12.1,5,1],[-14.6,3.7,9.27],[-18,4,4.1]]){
     w.beam([x,y-4,z],[x,y+1,z],.064,brass,true)
     w.piece('ring',[x,y+1.25,z],[.345,.86,.345],0xffbb53,[Math.PI/2,0,0],'light')
@@ -70,6 +75,9 @@ export function landmarks(w:Workshop){
     const a=i*tau/8
     w.piece('stone',[-16+Math.cos(a)*1.43,2.33,5+Math.sin(a)*1.43],[.28,1.58,.32],0xa18daf)
   }
+}
+
+function marsh(w:Workshop){
   for(let i=0;i<9;i++){
     if(i===3||i===6) continue
     const z=14-i*1.41,x=1-.64*z
@@ -115,6 +123,36 @@ export function landmarks(w:Workshop){
     w.path([[-1.1,1.14,6.2],[-1.1+Math.cos(a)*.427,1.294,6.2+Math.sin(a)*.427],
       [-1.1+Math.cos(a)*.574,1.57+w.rng()*.21,6.2+Math.sin(a)*.574]],.08,0x78482e,.67)
   }
+}
+
+function swampRelief(w:Workshop){
+  const [x,,z]=points.tower
+  for(let i=0;i<9;i++){
+    const r=i===8?.54:i%4===0?.48:.39
+    w.piece('disk',[x+i*.066,.14+i*.28,z],[r,.32,r],i%4===0?0xbc9d77:0xe8cfa5,[0,0,-.23])
+    if(i===3||i===6) w.piece('leaf',[x+i*.066,.14+i*.28,z+.39],[.1,.24,.055],iron,[0,0,-.23])
+  }
+  for(let i=0;i<8;i++){
+    const a=i*tau/8
+    w.box([x+.56+.43*Math.cos(a),2.65,z+.43*Math.sin(a)],[.19,.31,.16],0xe8cfa5,-a)
+  }
+  const [u,,v]=points.telemy
+  for(let i=0;i<4;i++){
+    const scale=2.08-i*.36
+    w.piece('stone',[u,.12+i*.39,v],[scale,.8,scale*.89],i%2?0x97b550:0x749744)
+  }
+  w.piece('stone',[u,1.28,v+.98],[.46,.5,.21],bark)
+  for(let i=0;i<10;i++){
+    const a=i*tau/10
+    if(Math.sin(a)>.76) continue
+    const tx=u+Math.cos(a)*1.33,tz=v+Math.sin(a)*1.33
+    w.path([[tx,.6,tz],[tx-.12,1.67,tz],[tx+.1,2.1,tz]],.094,bark,.8)
+    for(let j=0;j<4;j++) w.piece('stone',[tx+.31*Math.cos(j*2),2.08+j*.071,tz+.31*Math.sin(j*2)],
+      [.43,.29,.41],w.pick([0x547847,0xb4b53e,0x718f33]))
+  }
+}
+
+function gateway(w:Workshop){
   const [px,,pz]=points.carnival
   w.piece('stone',[px,-.23,pz],[1.594,1.21,1.422],0x776184)
   const glass=mirror(w.clock)
@@ -131,6 +169,9 @@ export function landmarks(w:Workshop){
     const a=i*tau/19
     w.piece('stone',[px+Math.sin(a)*1.08,2+Math.cos(a)*1.53,pz-.37*Math.cos(a)],[.079,.079,.079],milk,undefined,'light')
   }
+}
+
+function forest(w:Workshop){
   for(const [x,z] of [[16,-5.6],[10.03,-1.6]]){
     for(let i=0;i<7;i++){
       const a=i*tau/7
@@ -140,6 +181,16 @@ export function landmarks(w:Workshop){
     }
   }
   w.piece('stone',[15.8,1.36,3.7],[.61,.47,.486],iron)
+}
+
+export function landmarks(w:Workshop,region?:Region){
+  if(!region) palace(w)
+  if(!region||region==='yon') peaks(w)
+  if(!region||region==='hither') marsh(w)
+  if(region==='hither') swampRelief(w)
+  if(!region) gateway(w)
+  if(!region||region==='thither') forest(w)
+  if(region&&region!=='yon') return
   const arc=w.layer()
   w.path([[-18.3,7.25,-6.83],[-16.7,8.48,-6.84],[-16.25,8.13,-7],[-14.89,8.76,-6.91],[-14.68,8.23,-7],[-10.9,9.42,-7]],.057,0xb2edff)
   w.group=w.root

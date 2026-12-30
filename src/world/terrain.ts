@@ -23,7 +23,7 @@ function relief(id:Region,x:number,z:number){
   }
 }
 const stream=(z:number)=>14.3+sin(z*.84)*1.43+sin(z*.42)*1.6
-export function terrain(w:Workshop) {
+export function terrain(w:Workshop,only?:Region) {
   const rng=random(rngSeed)
   const positions:number[]=[],colors:number[]=[]
   function triangle(a:Point,b:Point,c:Point,color:number,light:number){
@@ -32,6 +32,7 @@ export function terrain(w:Workshop) {
     for(let i=0;i<3;i++) colors.push(rgb.r,rgb.g,rgb.b)
   }
   for(const id of Object.keys(regions) as Region[]){
+    if(only&&id!==only) continue
     const [cx,cz,rx,rz,slant]=regions[id]
     const rim=(a:number)=>1+.06*sin(5*a+cx)+.038*cos(9*a+cz)+.027*sin(16*a)
     const columns=120,rows=id==='palace'?10:36

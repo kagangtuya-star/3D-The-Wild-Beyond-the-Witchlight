@@ -1,18 +1,32 @@
 import * as T from 'three'
-import { grid, type Stage } from '../scene'
+import { grid, type Shot, type Stage } from '../scene'
 import { Workshop } from '../cottage/workshop'
-import { terrain } from './terrain'
+import { regions, terrain } from './terrain'
 import { landmarks, points } from './landmarks'
 import { sky } from './sky'
-import { places } from '../atlas'
+import { places, type Region } from '../atlas'
 
-export function create(go:(id:string)=>void):Stage{
+const views:Record<Region,Shot>={
+  hither:{eye:[3.5,20.5,35],target:[-1,.35,11]},
+  thither:{eye:[20,28,33],target:[15,2,3]},
+  yon:{eye:[-8,28,30],target:[-15,3,1]},
+}
+
+const stops={
+  prismeer:['bavlorna','palace','yon','thither','hither','carnival'],
+  hither:['downfall','tollway','tower','telemy','queens-way','bavlorna'],
+  thither:['loomlurch','oak','pool','nib'],
+  yon:['motherhorn','henge','beacons','mine'],
+}
+
+export function create(go:(id:string)=>void,region?:Region):Stage{
   const scene=new T.Scene(),root=new T.Group(),w=new Workshop(root)
   scene.add(root)
-  terrain(w)
-  const lightning=landmarks(w)
+  const area=places.find(p=>p.id===(region??'prismeer'))!
+  terrain(w,region)
+  const lightning=landmarks(w,region)
   w.flush()
-  sky(scene,w.clock)
+  sky(scene,w.clock,region&&regions[region])
   const sun=new T.DirectionalLight(0xffddb4,2.74)
   sun.position.set(-28,43,19)
   sun.castShadow=true
@@ -28,7 +42,7 @@ export function create(go:(id:string)=>void):Stage{
   scene.fog=haze
   const panel=document.createElement('section')
   panel.id='pins'
-  const pins=['bavlorna','palace','yon','thither','hither','carnival'].map(id=>{
+  const pins=stops[region??'prismeer'].map(id=>{
     const pin=document.createElement('button')
     const {zh,en}=places.find(p=>p.id===id)!
     pin.textContent=zh
@@ -40,16 +54,20 @@ export function create(go:(id:string)=>void):Stage{
     if(id==='palace') p.y=11.7
     if(id==='yon'||id==='thither') p.y=6.5
     if(id==='carnival') p.y=4.2
-    if(id==='bavlorna') p.y=3.68
+    if(id==='bavlorna') p.y=region?4.25:3.68
+    if(id==='tower'||id==='telemy') p.y=3.2
+    if(id==='tollway') p.y=1.55
+    if(id==='motherhorn') p.y=9
     return {id,p,pin}
   })
   return {
-    title:'棱境',subtitle:'Prismeer',scene,grid:grid(1),home:{eye:[0,40,38],target:[0,1,3.2]},
+    title:area.zh,subtitle:area.en,scene,grid:grid(1),
+    home:region?views[region]:{eye:[0,40,38],target:[0,1,3.2]},
     mount(){ document.body.append(panel) },
     update(t,camera){
       w.clock.value=t
       haze.density=.0058*Math.min(1,54/Math.max(1,camera.position.length()))
-      lightning.visible=(t%5.4)<.16 || Math.abs(t%5.4-.27)<.033
+      if(lightning) lightning.visible=(t%5.4)<.16 || Math.abs(t%5.4-.27)<.033
       camera.updateMatrixWorld()
       const occupied:number[][]=[]
       for(const {pin,p,id} of pins){
@@ -57,7 +75,8 @@ export function create(go:(id:string)=>void):Stage{
         const spread=innerWidth<=680?(id==='carnival'?-18:id==='hither'?15:0):0
         const x=(q.x+1)*innerWidth*.5+spread, y=(1-q.y)*innerHeight*.5
         const half=innerWidth<=680?pin.textContent!.length*6+11:pin.textContent!.length*7+16
-        const offset=[0,-13,13,-26,26].find(dy=>y+dy>52 && y+dy<innerHeight-66
+        const offsets=region?[0,-12,12,-24,24,-36,36,-48,48]:[0,-13,13,-26,26]
+        const offset=offsets.find(dy=>y+dy>52 && y+dy<innerHeight-66
           && !(x>innerWidth-200&&y+dy<86) && !(x>innerWidth-104&&y+dy<212&&innerWidth<=680)
           && !occupied.some(([a,b,r])=>Math.abs(x-a)<r+half&&Math.abs(y+dy-b)<42))
         pin.hidden=Math.abs(q.z)>1||x<half||x>innerWidth-half||offset===undefined

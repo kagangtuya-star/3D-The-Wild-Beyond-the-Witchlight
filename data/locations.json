@@ -227,7 +227,7 @@
         "maps/巫光之外的荒野：模组地图/037-map-2.2-hither.jpg",
         "maps/巫光之外的荒野：模组地图/038-map-2.2-hither-player.jpg"
       ],
-      "status": "indexed",
+      "status": "verified",
       "alias": "彼岸沼泽"
     },
     {
@@ -520,7 +520,7 @@
         "maps/巫光之外的荒野：模组地图/054-map-3.1-thither.jpg",
         "maps/巫光之外的荒野：模组地图/055-map-3.1-thither-player.jpg"
       ],
-      "status": "indexed",
+      "status": "verified",
       "alias": "幽林"
     },
     {
@@ -687,7 +687,7 @@
         "maps/巫光之外的荒野：模组地图/072-map-4.1-yon.jpg",
         "maps/巫光之外的荒野：模组地图/073-map-4.1-yon-player.jpg"
       ],
-      "status": "indexed",
+      "status": "verified",
       "alias": "极巅"
     },
     {

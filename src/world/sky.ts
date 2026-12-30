@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { random } from '../scene'
+import type { regions } from './terrain'
 
 export const cloud=`
 float hash(vec2 p){
@@ -20,7 +21,7 @@ float silk(vec2 p){
   }
   return f;
 }`
-export function sky(scene:T.Scene,clock:{value:number}){
+export function sky(scene:T.Scene,clock:{value:number},region?:typeof regions[keyof typeof regions]){
   const vertexShader=`varying vec3 p;void main(){
     p=(modelMatrix*vec4(position,1.)).xyz;
     gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`
@@ -39,6 +40,7 @@ export function sky(scene:T.Scene,clock:{value:number}){
     }`,
   }))
   scene.add(background)
+  const [cx,cz,rx,rz,tilt]=region??[]
   for(const level of [-1.62,.53,1.18]){
     const mist=new T.Mesh(new T.PlaneGeometry(90,84).rotateX(-Math.PI/2),new T.ShaderMaterial({
       uniforms,vertexShader,transparent:true,depthWrite:false,side:T.DoubleSide,
@@ -52,6 +54,11 @@ export function sky(scene:T.Scene,clock:{value:number}){
         float r=min(min(abs(length(vec2((q.x-15.-.24*(q.y+.6))*1.57,q.y+.6))-14.6),
           abs(length(vec2((q.x+15.+.25*(q.y+1.))*1.73,q.y+1.))-14.4)),
           abs(length(vec2((q.x+1.)*1.08,q.y-9.3))-10.1));
+        ${region?`vec2 local=q-vec2(${cx},${cz});
+          local.x-=${tilt}*local.y;
+          float radius=length(local/vec2(${rx},${rz}));
+          edges=1.-smoothstep(1.1,1.75,radius+.32*(f-.51));
+          r=abs(radius-1.)*12.;`:''}
         float bank=1.-smoothstep(.1,3.7,r+3.*(n-.5));
         float foam=smoothstep(.2,.71,n*.58+f*.42);
         vec3 color=mix(vec3(.49,.59,.83),vec3(1.,.94,.949),foam);

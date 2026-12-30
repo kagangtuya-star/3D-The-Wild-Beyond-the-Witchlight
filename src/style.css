@@ -28,6 +28,13 @@ output { right: 24px; top: 90px; padding: 9px; max-width: 80vw }
 .atlas-tools, .directory { background:#10282cee; border:1px solid #fce0a85c; box-shadow:0 4px 15px #07232c33; border-radius:7px; padding:5px }
 .atlas-tools, .search, .places details>div { display:flex; align-items:center; gap:2px }
 .atlas-tools { width:max-content }
+.atlas-tools button[hidden], #district[hidden], #atlas:has(.directory:not([hidden])) #district { display:none }
+.atlas-tools [title="地点目录"] { display:flex; align-items:center; justify-content:center; gap:7px; width:auto; padding:0 10px; font:inherit }
+#district { position:absolute; top:62px; width:190px; padding:5px; border-radius:7px; background:#10282cee; border:1px solid #fce0a85c; box-shadow:0 4px 15px #07232c33 }
+#district summary { padding:10px; cursor:pointer; color:#ecc784 }
+#district div { max-height:calc(100dvh - 275px); overflow-y:auto; scrollbar-width:thin; border-top:1px solid #d6c49c38 }
+#district button { display:flex; width:100%; align-items:center; justify-content:space-between; font:inherit; height:38px; padding:0 10px }
+#district em { color:#a1d7ce; font:12px sans-serif }
 .directory { position:absolute; top:0; left:0; width:min(352px,calc(100vw - 30px)); padding:10px; max-height:calc(100dvh - 176px); display:flex; flex-direction:column }
 .directory[hidden], .clean :is(#atlas,#pins), .travelling :is(#pins,#atlas,#cottage,aside,output,nav,header), #pins button[hidden] { display:none }
 .search input { background:#fff3cd15; color:inherit; padding:9px; font:inherit; border:1px solid #d6c49c55; border-radius:4px; flex:1; min-width:0 }
@@ -48,6 +55,8 @@ body:not(.world) #atlas { top:auto; bottom:24px }
 body.world :is([title="五尺网格"],[title="地面漫游"]) { display:none }
 @media(max-width:680px) {
   #atlas, body:not(.world) #atlas { top:auto; left:12px; bottom:84px }
+  #district { top:auto; bottom:62px }
+  #district div { max-height:calc(100dvh - 280px) }
   .directory,body:not(.world) .directory { top:auto; bottom:0; max-height:calc(100dvh - 160px) }
   #pins button { font-size:12px; padding:0 6px }
 }

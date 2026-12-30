@@ -78,10 +78,43 @@ export async function checkWorld(page,sample,snap){
   await page.reload()
   await page.waitForFunction(()=>window.sandbox)
   assert.equal(await page.getByTitle('收藏 · 巴弗洛娜的小屋').getAttribute('aria-pressed'),'true')
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.setViewportSize({width:1280,height:800})
+  for(const [id,zh,count,dest] of [['hither','此境',11,'downfall'],['thither','彼境',7,'loomlurch'],['yon','他境',5,'motherhorn']]){
+    await sample()
+    await retire()
+    await page.locator(`[data-place="${id}"]`).click()
+    await wait(id)
+    assert.equal(await page.locator('h1').innerText(),zh)
+    await measure(id)
+    assert.equal(await page.locator('#district button').count(),count)
+    assert.equal(await page.locator('#pins button:visible').count(),id==='hither'?6:4)
+    assert.equal(await page.locator('#pins [data-place=hither]').count(),0)
+    assert(await page.locator(`#pins [data-place="${dest}"]`).isVisible())
+    if(id==='hither'){
+      await page.locator('[data-place=downfall]').click()
+      await wait('downfall')
+      await page.goBack()
+      await wait('hither')
+      await page.reload()
+      await page.waitForFunction(()=>window.sandbox)
+      await sample()
+      assert.equal(await page.locator('h1').innerText(),zh)
+      await page.locator('#district [data-site=camp]').click()
+      await wait('camp')
+      await page.getByTitle('返回此境').click()
+      await wait('hither')
+    }
+    await page.getByTitle('返回全境').click()
+    await wait('prismeer')
+  }
   if(capture){
     await page.setViewportSize({width:1920,height:1080})
     for(const id of ['yon','thither','palace','hither','carnival']){
-      if(id==='carnival') await page.evaluate(()=>window.sandbox.rig.view('orbit',{eye:[-7.16,8.48,23.66],target:[-8.6,2,15.2]}))
+      if(id==='carnival'){
+        await page.evaluate(()=>window.sandbox.travel('prismeer'))
+        await page.evaluate(()=>window.sandbox.rig.view('orbit',{eye:[-7.16,8.48,23.66],target:[-8.6,2,15.2]}))
+      }
       else await page.evaluate(id=>window.sandbox.travel(id),id)
       await snap(id)
     }
@@ -89,6 +122,15 @@ export async function checkWorld(page,sample,snap){
     await page.evaluate(()=>window.sandbox.travel('prismeer'))
     await snap('mobile')
     assert.equal(await page.locator('#pins button:visible').count(),6)
+    await page.locator('[data-place=hither]').click()
+    await wait('hither')
+    await snap('mobile-hither')
+    assert.equal(await page.locator('#pins button:visible').count(),6)
+    await page.locator('#district summary').click()
+    await snap('mobile-sites')
+    await page.locator('#district [data-site=river]').click()
+    await wait('river')
+    await sample()
   }
   return trips
 }
