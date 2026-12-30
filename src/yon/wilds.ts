@@ -170,7 +170,7 @@ export function mine(w:Mason){
   for(const z of [-5.7,5.7]) peak(w,28,z,-17,4.16,26,.61,-.34)
   for(let j=0;j<13;j++){
     const x=-21-j*.79
-    w.box([x,3.46,0],[.87,.56,4.48],w.pick(w.colors))
+    w.box([x,3.46,0],[.79,.56,4.48],w.pick(w.colors))
     for(const s of [-1,1]) w.piece('stone',[x,1.21,s*1.78],[1.04,2.53,1.14],w.pick(w.colors))
     if(j%3===1){
       for(const s of [-1,1]) w.beam([x,0,s*.76],[x,2.52,s*.58],.13,oak,true)

@@ -53,7 +53,9 @@ export class Site extends Workshop {
       return a[1]+(b[1]-a[1])*t
     })
     const count=Math.ceil(len/3.35)
-    for(let j=0;j<steps;j++) this.box(p((j+.5)/steps,0,-.072),[width+this.rng()*.14,.14,len/steps-.014],this.pick(wood),angle+(this.rng()-.5)*.028)
+    // Keep the combined displacement of adjacent corners inside the .014 plank gap.
+    const jitter=Math.min(.028,.024/(width+.14))
+    for(let j=0;j<steps;j++) this.box(p((j+.5)/steps,0,-.072),[width+this.rng()*.14,.14,len/steps-.014],this.pick(wood),angle+(this.rng()-.5)*jitter)
     for(const s of [-1,1]){
       const d=s*(width*.5-.13)
       this.beam(p(0,d,-.21),p(1,d,-.21),.19,bark)

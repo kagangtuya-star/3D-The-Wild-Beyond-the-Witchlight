@@ -318,11 +318,11 @@ function race(w:Workshop){
   const teams=[0xff80ae,blue,grape,0x6fb631,gold,0xf07828,rose,0x342235]
   for(let j=0;j<80;j++){
     const a=j*tau/80
-    w.box(polar(x,z,a,r,.052),[2.56,.088,13.2],j%2?0xc4825c:0xb87551,a,'paint')
-    for(const d of [-6.7,6.7]) w.box(polar(x,z,a,r+d,.16),[2.43,.24,.25],j%2?milk:rose,a,'paint')
+    w.sector(polar(x,z,a,r,.052),r,.088,13.2,80,j%2?0xc4825c:0xb87551,a,'paint')
+    for(const d of [-6.7,6.7]) w.sector(polar(x,z,a,r+d,.16),r+d,.24,.25,80,j%2?milk:rose,a,'paint')
     if(j%2===0) for(const l of [-4.5,-1.5,1.5,4.5]) w.box(polar(x,z,a,r+l,.105),[1.4,.022,.09],milk,a,'paint')
     if(j>40&&j<72){
-      for(let k=0;k<4;k++) w.box(polar(x,z,a,31+k,.31+k*.34),[2.57,.64+k*.68,.96],k%2?rose:brass,a,'paint')
+      for(let k=0;k<4;k++) w.sector(polar(x,z,a,31+k,.31+k*.34),31+k,.64+k*.68,.96,80,k%2?rose:brass,a,'paint')
       if(j%4===0){
         const p=polar(x,z,a,34.4,2.85)
         w.beam([p[0],1.6,p[2]],p,.09,brass,true,'paint')
@@ -369,7 +369,7 @@ function mine(w:Workshop){
   for(let i=0;i<60;i++){
     const a=tau*i/60
     w.box(polar(x,z,a,14,.22),[.44,.4,3.45],bark,a)
-    for(const r of [12.9,15.1]) w.box(polar(x,z,a,r,.5),[1.68,.22,.16],brass,a)
+    for(const r of [12.9,15.1]) w.sector(polar(x,z,a,r,.5),r,.22,.16,60,brass,a)
   }
   for(let i=0;i<15;i++){
     const a=i*2.4

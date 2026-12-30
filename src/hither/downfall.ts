@@ -69,7 +69,8 @@ function palace(w:Site){
     for(let i=0;i<40;i++){
       const a=i*tau/40
       const p=(r:number,y:number)=>at(31,-15,a,r,h+y)
-      w.box(p(j?4.28:3,-.08),[1.01,.15,j?3.65:6],w.pick(wood),a)
+      const radius=j?4.28:3
+      w.sector(p(radius,-.08),radius,.15,j?3.65:6,40,w.pick(wood),a)
       if(i%5===0) w.beam(p(5.9,-.23),p(6.17,3.48),.19,bark,true)
       if(Math.abs(i-(j?25:5))<=1) continue
       const glass=i%5===2

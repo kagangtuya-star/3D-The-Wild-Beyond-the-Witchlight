@@ -194,12 +194,13 @@ function exterior(w:Mason){
   }
   w.piece('ring',[0,13.34,22.5],[2.15,2.25,2.15],brass,[1.57,0,0])
   for(let j=0;j<12;j++) w.piece('leaf',[sin(j*.524),13.34+cos(j*.524),22.5],[.22,.96,.27],0xf48a80,[0,0,-j*.524],'light')
+  const sideEdges=[23.5,30,34,40.5],backEdges=[39.5,49,57,66.5]
   for(let j=0;j<3;j++){
     for(const s of [-1,1]){
-      const x=s*(28+j*4)
-      w.box([x,-4,-21],[9,7.8,84],w.pick(w.colors),0,'paint')
+      const x=s*(sideEdges[j]+sideEdges[j+1])/2
+      w.box([x,-4,-21],[sideEdges[j+1]-sideEdges[j],7.8,84],w.pick(w.colors),0,'paint')
     }
-    w.box([0,-4,-45-j*8],[63,7.82,11],w.pick(w.colors),0,'paint')
+    w.box([0,-4,-(backEdges[j]+backEdges[j+1])/2],[63,7.82,backEdges[j+1]-backEdges[j]],w.pick(w.colors),0,'paint')
   }
   for(let j=0;j<6;j++) vine(w,Array.from({length:29},(_,i)=>at(35,0,j*tau/6+i*.19,2.26+2.36*cos(i*.23),i*.91-.62)),1.42)
   for(const s of [-1,1]) for(let i=0;i<7;i++) vine(w,Array.from({length:24},(_,j)=>[s*(39+2*sin(j*.42+i)),j*1.34-14,-53+i*11+3*cos(j*.51)]),.86)

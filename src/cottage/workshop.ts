@@ -9,7 +9,7 @@ export const tau = Math.PI * 2
 export const v = (p: Point) => new T.Vector3(...p)
 export const world = (p: Point): Point => v(p).multiplyScalar(cell).toArray()
 
-type Shape = 'box' | 'log' | 'stone' | 'round' | 'leaf' | 'ring' | 'disk'
+type Shape = 'box' | 'log' | 'stone' | 'round' | 'leaf' | 'ring' | 'disk' | `sector-${string}`
 type Finish = 'paint' | 'wood' | 'light' | 'grass'
 type Part = {matrix: T.Matrix4; color: T.Color}
 
@@ -17,7 +17,7 @@ export class Workshop {
   rng = random(783)
   clock = { value: 0 }
   private groups = new Map<T.Object3D, Map<string, Part[]>>()
-  private shapes = {
+  private shapes: Record<Shape,T.BufferGeometry> = {
     box: new T.BoxGeometry(),
     log: new T.CylinderGeometry(0.84, 1, 1, 8),
     stone: new T.DodecahedronGeometry(1, 0),
@@ -97,6 +97,19 @@ export class Workshop {
   }
   box(pos: Point, size: Point, color = oak, yaw = 0, finish: Finish = 'wood') {
     this.piece('box', pos, size, color, [0,yaw,0], finish)
+  }
+  // Taper both edges to radial seams. Rectangular planks overlap on the inside of a bend.
+  sector(pos: Point, radius: number, height: number, depth: number, count: number, color: number, yaw: number, finish: Finish = 'wood') {
+    const taper = depth / radius
+    const key = `sector-${taper}` as const
+    if (!this.shapes[key]) {
+      const geometry = new T.BoxGeometry()
+      const p = geometry.attributes.position
+      for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * (1 + p.getZ(i) * taper))
+      geometry.computeVertexNormals()
+      this.shapes[key] = geometry
+    }
+    this.piece(key, pos, [2 * radius * Math.tan(Math.PI / count),height,depth], color, [0,yaw,0], finish)
   }
   beam(a: Point, b: Point, width: number, color = bark, round = false, depth: number | Finish = width, finish: Finish = 'wood') {
     const dir = v(b).sub(v(a))

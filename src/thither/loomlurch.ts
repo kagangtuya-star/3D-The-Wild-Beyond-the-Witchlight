@@ -75,7 +75,7 @@ function tower(w:Grove,z:number,k:number){
       w.box([s*(edge+2.62),high+1,z+d],[.19,.16,width/11+.1],brass)
     }
     w.group=w.roof
-    w.box([s*(edge+2.66)/2,high+2.54,z+d],[edge-2.1,.3,width/11+.03],w.pick(rind))
+    w.box([s*(edge+2.66)/2,high+2.54,z+d],[edge-2.1,.3,width/11],w.pick(rind))
     w.piece('stone',[s*edge,high+2.71,z+d],[.71,.48,.68],w.pick(leaf))
     w.group=w.upper[0]
   }
