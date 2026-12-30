@@ -15,14 +15,19 @@
 ### 第一章 · 巫光嘉年华（玩家无剧透 / Spoiler-Free）
 
 <!-- 玩家无剧透分享版视频位置：在 GitHub 网页编辑器中将 WitchlightAstra-Trailer-SpoilerFree-720p.mp4 拖入下方 -->
-> 🎬 **玩家无剧透实机预告（40s）**：https://github.com/user-attachments/assets/f1523e8c-02fd-44a1-879e-62d7152a7528
+> 🎬 **玩家无剧透实机预告（40s）**
+
+https://github.com/user-attachments/assets/20fa706b-f91f-4250-b5d3-2c31f2464a81
 
 ![巫光嘉年华 · Witchlight Carnival](media/dream-carnival.jpg)
 
 <details>
 <summary><strong>⚠️ 剧透警告：点击展开后续章节（第 2–5 章）精选画面与完整版预告（仅建议主持人查看） / Spoiler Warning: Ch. 2–5 Previews &amp; Full Trailer (DM View)</strong></summary>
 
-> 🎬 **全境完整版实机预告（90s · 含剧透）**：*Uploading WitchlightAstra-Trailer-Full-720p.mp4…*
+> 🎬 **全境完整版实机预告（90s · 含剧透）**：
+
+
+https://github.com/user-attachments/assets/f1523e8c-02fd-44a1-879e-62d7152a7528
 
 ![棱境全境 · Prismeer Overworld](media/dream-prismeer.jpg)
 
