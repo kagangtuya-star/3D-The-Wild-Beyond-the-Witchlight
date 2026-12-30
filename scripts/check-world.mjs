@@ -80,7 +80,7 @@ export async function checkWorld(page,sample,snap){
   assert.equal(await page.getByTitle('收藏 · 巴弗洛娜的小屋').getAttribute('aria-pressed'),'true')
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.setViewportSize({width:1280,height:800})
-  for(const [id,zh,count,dest] of [['hither','此境',11,'downfall'],['thither','彼境',7,'loomlurch'],['yon','他境',5,'motherhorn']]){
+  for(const [id,zh,count,dest] of [['hither','此境',23,'downfall'],['thither','彼境',23,'loomlurch'],['yon','他境',22,'motherhorn']]){
     await sample()
     await retire()
     await page.locator(`[data-place="${id}"]`).click()

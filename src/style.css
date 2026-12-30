@@ -30,7 +30,7 @@ output { right: 24px; top: 90px; padding: 9px; max-width: 80vw }
 .atlas-tools { width:max-content }
 .atlas-tools button[hidden], #district[hidden], #atlas:has(.directory:not([hidden])) #district { display:none }
 .atlas-tools [title="地点目录"] { display:flex; align-items:center; justify-content:center; gap:7px; width:auto; padding:0 10px; font:inherit }
-#district { position:absolute; top:62px; width:190px; padding:5px; border-radius:7px; background:#10282cee; border:1px solid #fce0a85c; box-shadow:0 4px 15px #07232c33 }
+#district { position:absolute; top:62px; width:210px; padding:5px; border-radius:7px; background:#10282cee; border:1px solid #fce0a85c; box-shadow:0 4px 15px #07232c33 }
 #district summary { padding:10px; cursor:pointer; color:#ecc784 }
 #district div { max-height:calc(100dvh - 275px); overflow-y:auto; scrollbar-width:thin; border-top:1px solid #d6c49c38 }
 #district button { display:flex; width:100%; align-items:center; justify-content:space-between; font:inherit; height:38px; padding:0 10px }
@@ -40,6 +40,11 @@ output { right: 24px; top: 90px; padding: 9px; max-width: 80vw }
 .search input { background:#fff3cd15; color:inherit; padding:9px; font:inherit; border:1px solid #d6c49c55; border-radius:4px; flex:1; min-width:0 }
 .search input::placeholder { color:#c4d8d0 }
 .places { margin-top:8px; overflow-y:auto; scrollbar-width:thin }
+.catalogues { display:flex;gap:4px;margin-top:8px }
+.catalogues button { flex:1;height:36px;font:inherit;color:#c4d8d0 }
+.directory .catalogues button[aria-pressed=true] { color:#ffe0a3;background:#f4d9991a }
+.places button:first-child { gap:7px;min-width:0 }
+.places button:last-child { flex-shrink:0 }
 .places summary { cursor:pointer; padding:9px; color:#ecc784; border-top:1px solid #d6c49c38 }
 .places button:first-child { display:flex; justify-content:space-between; height:auto; min-height:50px; padding:6px 9px; text-align:left; font:inherit; flex:1 }
 .places small { display:block; color:#c5d4cd; font-size:14px; margin-top:2px }
@@ -131,17 +136,24 @@ button,summary { touch-action:manipulation; user-select:none }
   #cottage .cuts,#carnival { top:calc(var(--t) + 62px);left:var(--l);flex-direction:row;transform:none;flex-wrap:wrap;max-width:calc(100vw - var(--l) - var(--r) - 62px) }
   #cottage .cuts button,#carnival button { width:42px;height:42px;font-size:14px }
   body #cottage>button { right:var(--r);bottom:var(--dock);width:52px;height:52px }
-  body:has(#district[open]:not([hidden])) header { visibility:hidden }
+  body:has(#district[open]:not([hidden])) header,body:has(.directory:not([hidden])) :is(header,nav,aside,#pins,#cottage,#carnival) { visibility:hidden }
+  #atlas .directory { background:#10282c }
   #district { background:#10282c }
   #cottage .settings { right:var(--r);bottom:calc(var(--dock) + 60px);max-height:calc(100dvh - var(--dock) - var(--t) - 64px);z-index:4 }
 }
-@media(any-pointer:coarse) and (min-width:620px) {
+@media(any-pointer:coarse) and (min-width:560px) {
   :root { --dock:var(--b) }
   nav { left:56% }
   #stick { width:84px }
   #cottage .cuts,#carnival { top:var(--t);left:auto;right:calc(var(--r) + 64px);max-width:calc(100vw - var(--l) - var(--r) - 307px);justify-content:end }
   header { max-width:234px }
   aside { flex-direction:row-reverse;overflow:visible }
+  body:has([title="显示工具"][aria-expanded=true]) :is(.cuts,#carnival) { visibility:hidden }
+}
+@media(any-pointer:coarse) and (min-width:560px) and (max-width:619px) {
+  nav { left:59% }
+  header { max-width:190px }
+  #cottage .cuts { max-width:calc(100vw - var(--l) - var(--r) - 260px) }
 }
 @media(any-pointer:coarse) and (max-height:410px) {
   #district div { max-height:calc(100dvh - var(--dock) - var(--t) - 110px) }

@@ -11,7 +11,9 @@ import { checkYon } from './check-yon.mjs'
 import { checkPalace } from './check-palace.mjs'
 import { checkFinal } from './check-final.mjs'
 import { checkTouch } from './check-touch.mjs'
+import { checkCommunity } from './check-community.mjs'
 
+const community=process.argv.includes('community')
 const mobile = process.argv.includes('touch')
 const basic = process.argv.includes('m0')
 const world = process.argv.includes('m2')
@@ -21,7 +23,7 @@ const forest = process.argv.includes('m3c')
 const yon=process.argv.includes('m3d')
 const palace=process.argv.includes('m3e')
 const final=process.argv.includes('m4')
-const dir = `artifacts/screenshots/${mobile?'mobile':final?'m4-encounters':palace?'m3e-palace':yon?'m3d-yon':basic ? 'm0' : world ? 'm2-world' : fair ? 'm3a-carnival' : swamp ? 'm3b-hither' : forest ? 'm3c-thither' : 'm1-bavlorna'}`
+const dir = `artifacts/screenshots/${community?'community':mobile?'mobile':final?'m4-encounters':palace?'m3e-palace':yon?'m3d-yon':basic ? 'm0' : world ? 'm2-world' : fair ? 'm3a-carnival' : swamp ? 'm3b-hither' : forest ? 'm3c-thither' : 'm1-bavlorna'}`
 await mkdir(dir, {recursive: true})
 const server = await preview({preview: {host: '127.0.0.1', port: 4180}})
 const errors = []
@@ -59,7 +61,11 @@ try {
     if(!process.argv.includes('smoke')) await page.screenshot({path: `${dir}/${name}.jpg`, quality: 91})
     console.log(name, info.calls, info.triangles, info.geometries, info.textures, info.range)
   }
-  if(mobile){
+  if(community){
+    const trips=await checkCommunity(page,sample,snap)
+    assert.deepEqual(errors,[])
+    if(!process.argv.includes('smoke')) await writeFile(`${dir}/report${process.argv[3]??''}.json`,JSON.stringify({readings,errors,trips},null,2))
+  }else if(mobile){
     await checkTouch(page,sample,snap)
     assert.deepEqual(errors,[])
     if(!process.argv.includes('smoke')) await writeFile(`${dir}/report.json`,JSON.stringify({readings,errors},null,2))

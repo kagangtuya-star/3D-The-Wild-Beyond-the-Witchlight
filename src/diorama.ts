@@ -18,8 +18,11 @@ export class Model extends Site {
   active=0
   extent=60
   encounter=false
+  columns=20
+  gridY=.41
   defaultLevel=0
   effectName=''
+  effectOn=false
   fog=.005
   heights:(n:number,x:number,z:number)=>number=(n,x,z)=>this.levels[n]?.y??this.height(x,z)
   level(name:string,y:number,view:Shot,entry:Shot){
@@ -39,7 +42,7 @@ export function display(renderer:T.WebGLRenderer,id:string,w:Model,scene:T.Scene
   lighting:(camera:T.Camera,cut:number,fog:number,storm:boolean)=>void,storm=false):Stage{
   const {zh,en}=places.find(p=>p.id===id)!
   w.flush()
-  const lines=w.encounter?grid(20,0,16):grid(Math.ceil(w.extent*2/1.524))
+  const lines=w.encounter?grid(w.columns,0,16):grid(Math.ceil(w.extent*2/1.524))
   scene.add(w.root,lines)
   const range=w.extent*6
   const panel=document.createElement('section')
@@ -69,7 +72,7 @@ export function display(renderer:T.WebGLRenderer,id:string,w:Model,scene:T.Scene
   })
   let cut=0,hidden=false,focus=-1
   let rig:import('./camera').Rig|undefined
-  w.effect.visible=false
+  w.effect.visible=w.effectOn
   function change(){
     const gm=input('gm').checked
     input('ghost').parentElement!.hidden=!gm
@@ -81,7 +84,7 @@ export function display(renderer:T.WebGLRenderer,id:string,w:Model,scene:T.Scene
     buttons.forEach((b,i)=>b.ariaPressed=String(i===cut))
     if(roof) roof.ariaPressed=String(hidden||!!cut)
     if(effect) effect.ariaPressed=String(w.effect.visible)
-    lines.position.y=w.encounter?.41:(w.levels[cut-1]?.y??0)+.065
+    lines.position.y=w.encounter?w.gridY:(w.levels[cut-1]?.y??0)+.065
     renderer.shadowMap.needsUpdate=true
   }
   function floor(n:number,index=-1){

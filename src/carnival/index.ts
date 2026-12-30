@@ -11,7 +11,7 @@ import type { Rig } from '../camera'
 
 const home:Shot={eye:[20,273,271],target:[-5,0,17]}
 const shots:Record<string,Shot>={
-  ticket:{eye:[45,5.5,15],target:[37,5.1,1]},
+  ticket:{eye:[51,10,19],target:[37,5.1,1]},
   'big-top':{eye:[-15,16,13],target:[-48,11,-31]},
   teapot:{eye:[-7,4.7,49],target:[-10,3,38]},
   calliope:{eye:[-2,4.4,5],target:[3,4.35,-5]},
@@ -21,7 +21,7 @@ const shots:Record<string,Shot>={
   swans:{eye:[3,3.4,-115],target:[.6,1,-121.65]},
   illusions:{eye:[-77,12,53],target:[-91,6,24]},
   'lost-property':{eye:[29,3.2,-3],target:[24,2,-12]},
-  'mystery-mine':{eye:[-10,21,145],target:[-10,3,120]},
+  'mystery-mine':{eye:[14,16,145],target:[-6,3,120]},
   pixies:{eye:[-30,9,82],target:[-39,5,62]},
   silversong:{eye:[-12,7,-86],target:[-21,3,-104]},
   stalls:{eye:[28,4,-18],target:[36,2.6,-32]},
@@ -120,6 +120,7 @@ export function create(renderer:T.WebGLRenderer):Stage{
       rig=r
       r.surface={
         start:()=>focus===home?{eye:[23,1.65,5],target:[-46,9,-25]}:
+          focus===shots.ticket?{eye:[45,1.65,15],target:focus.target}:
           focus===shots['mystery-mine']?{eye:[-10,1.65,136],target:[2,3,119]}:{
           eye:[focus.eye[0],1.65,focus.eye[2]],target:focus.target},
         allows:(x,z)=>bridge(x,z)>.5?Math.abs(z-5)<2:contains(x,z),

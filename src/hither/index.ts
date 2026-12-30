@@ -19,7 +19,7 @@ import '../cottage/style.css'
 
 const builders:Record<string,(w:Site)=>void>={downfall,inn,'queens-way':queensWay,tower,telemy,tollway,battlefield,well}
 
-export function create(renderer:T.WebGLRenderer,id:string,openCottage:()=>void):Stage{
+export function create(renderer:T.WebGLRenderer,id:string,openCottage:()=>void,site=id):Stage{
   const town=id==='downfall',hotel=id==='inn',hill=id==='telemy'
   const {zh,en}=places.find(p=>p.id===id)!
   const scene=new T.Scene(),root=new T.Group(),local=new T.Group()
@@ -39,6 +39,11 @@ export function create(renderer:T.WebGLRenderer,id:string,openCottage:()=>void):
   landscape.flush()
   const air=atmosphere(scene,renderer,landscape,base,scale)
   builders[id](w)
+  if(site==='stump'){
+    w.home=shot([2,33,16],[0,9.5,0])
+    w.entry=shot([0,1.65,6],[0,1.6,0])
+  }
+  if(site.endsWith('-well')) w.home=shot([6,6,10],[0,1.3,0])
   w.group=root
   if(!town){
     w.profile(36,96,(i,j)=>{
@@ -72,10 +77,15 @@ export function create(renderer:T.WebGLRenderer,id:string,openCottage:()=>void):
     <button title="环境与展示">${sliders}</button><div class="settings" hidden>
       <label>天光<select id="time"><option>黄昏</option><option>白昼</option></select></label>
       <label ${town?'hidden':''}>潮位<input id="tide" type="range" min="-.76" max=".764" step=".001" value="0"></label>
+      ${id==='well'?'<label>喷涌<input id="gush" type="checkbox"></label>':''}
       <label>雾量<input id="mist" type="range" min="0" max=".031" step=".0002" value=".007"></label>
       <label>主持人标记<input id="gm" type="checkbox"></label>
       <label hidden>穿墙<input id="ghost" type="checkbox"></label></div>`
   const input=(key:string)=>panel.querySelector<HTMLInputElement>('#'+key)!
+  if(id==='well'){
+    input('gush').checked=site==='well'
+    input('tide').value=site==='dry-well'?'-.76':site==='wet-well'?'.764':'0'
+  }
   const buttons=panel.querySelectorAll<HTMLButtonElement>('.cuts button:not(#toggle-roof,#visit)')
   const roof=panel.querySelector<HTMLButtonElement>('#toggle-roof')
   const settings=panel.querySelector<HTMLElement>('.settings')!
@@ -97,6 +107,7 @@ export function create(renderer:T.WebGLRenderer,id:string,openCottage:()=>void):
     floating.position.y=tide/cell
     floating.visible=tide>-.36
     air.water.position.y=tide
+    if(id==='well') w.root.getObjectByName('fountain')!.visible=input('gush').checked
     input('ghost').parentElement!.hidden=!input('gm').checked
     if(!input('gm').checked) input('ghost').checked=false
     lines.position.y=(w.deckHeights[Math.max(0,cut-1)]??Math.max(.01,tide))+.094
@@ -122,7 +133,7 @@ export function create(renderer:T.WebGLRenderer,id:string,openCottage:()=>void):
     mount(rig){
       rigRef=rig
       rig.surface={
-        start:()=>!cut?w.entry:town?shot([31,1.65,-10.7],[29,1.53,-15]):hill?shot([0,1.65,2],[0,1.38,-2]):shot([0,1.65,3.98],[0,1.4,-2]),
+        start:()=>!cut?w.entry:town?shot([31,1.65,-10.7],[29,1.53,-15]):hill?shot([-.62,1.65,3.1],[.28,.66,-1.4]):shot([0,1.65,3.98],[0,1.4,-2]),
         allows:(x,z)=>{
           if(input('ghost').checked) return true
           if(road) return Math.abs(x)<30&&Math.abs(x)>4.18&&Math.abs(z)<2.84

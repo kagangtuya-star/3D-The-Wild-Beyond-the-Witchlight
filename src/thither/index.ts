@@ -14,7 +14,7 @@ import '../cottage/style.css'
 
 const builders:Record<string,(w:Grove)=>void>={loomlurch:loom,nib:cave,oak:littleOak,grandfather,pool,ring}
 
-export function create(renderer:T.WebGLRenderer,id:string):Stage{
+export function create(renderer:T.WebGLRenderer,id:string,site=id):Stage{
   const {zh,en}=places.find(p=>p.id===id)!
   const scene=new T.Scene(),root=new T.Group(),w=new Grove(root)
   scene.add(root)
@@ -50,7 +50,7 @@ export function create(renderer:T.WebGLRenderer,id:string):Stage{
     panel.append(tag)
     return {tag,pos:v(p),floor:w.focus[i][1]>5?2:1}
   })
-  let cut=0,hidden=false,on=false
+  let cut=0,hidden=false,on=site==='blighted'
   let rigRef:import('../camera').Rig|undefined
   const shadow=()=>renderer.shadowMap.needsUpdate=true
   function change(){

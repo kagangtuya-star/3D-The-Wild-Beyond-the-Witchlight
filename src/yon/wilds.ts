@@ -122,7 +122,7 @@ export function mine(w:Mason){
     for(let j=0;j<54;j++){
       const a=j*2.4,d=5+w.rng()*5.8
       const x=s*(26+sin(a)*d),z=cos(a)*d
-      if(Math.abs(z)<2.6) continue
+      if(Math.abs(z)<2.6||s>0&&x<26&&z>0) continue
       w.piece('stone',[x,.09,z],[1.63,.46+w.rng(),1.19],w.pick(w.colors))
       if(j%3===1) w.piece('leaf',[x,1.18,z],[.37,1.58,.38],0xad6bcc,[.31,a,.39],'light')
     }
@@ -171,8 +171,33 @@ export function mine(w:Mason){
   w.piece('round',p(0,1.21,0),[1.25,.58,.54],milk)
   for(const x of [-.76,.76]) for(const z of [-.31,.31]) w.beam(p(x,1.26,z),p(x,.02,z),.124,bark,true)
   w.path([p(-.89,1.24,0),p(-1.38,2.05,0),p(-1.95,1.91,0)],.36,oak,.81)
+  w.piece('round',p(-1.68,2.04,0),[.5,.37,.34],oak)
+  w.piece('round',p(-2.02,1.88,0),[.26,.23,.29],milk)
+  w.piece('disk',p(-1.72,2.11,0),[.39,.22,.39],night,[0,0,.18])
+  for(const s of [-1,1]){
+    w.piece('leaf',p(-1.49,2.43,s*.16),[.12,.24,.098],oak,[s*.26,0,.26])
+    w.piece('round',p(-2.19,1.89,s*.13),[.051,.046,.059],bark)
+    w.piece('ring',p(.52*s,1.24,0),[.68,.85,.61],brass,[0,0,1.57])
+  }
+  w.path([p(1.04,1.47,0),p(1.39,1.32,0),p(1.64,.66,.03),p(1.49,.26,.21)],.156,bark,.87)
   for(let j=0;j<12;j++) w.piece('stone',p(cos(j),1.33+.23*sin(j*4),.47*sin(j)),[.19,.18,.13],bark)
-  w.hut(23,0,1.72,.84,1.21)
+  w.box(p(0,1.81,0),[1.74,.18,1.54],bark)
+  for(let j=0;j<24;j++){
+    const a=j*tau/24
+    if(j<2||j>22) continue
+    w.box(at(23,0,a,.69,2.38),[.18,1,.11],w.pick(wood),a)
+    if(j%6===0){
+      w.box(at(23,0,a,.76,2.39),[.34,.46,.086],gold,a,'light')
+      w.box(at(23,0,a,.82,2.39),[.043,.49,.047],bark,a)
+      w.box(at(23,0,a,.82,2.43),[.37,.048,.047],bark,a)
+    }
+  }
+  for(const h of [1.94,2.84]) w.piece('ring',p(0,h,0),[.76,.58,.76],brass)
+  w.spire(23,0,2.86,1.13,1.47,.37,[0x27828a,0x2d657f,0x44a799])
+  for(const s of [-1,1]) w.beam(p(.22*s,.16,.97),p(.22*s,1.89,.76),.022,bark,true)
+  for(let i=0;i<10;i++) w.box(p(0,.21+.17*i,.96-.021*i),[.49,.054,.056],brass)
+  w.lamp(p(.39,2.19,.68),.51)
+  for(const i of [-1,0,1]) w.piece('leaf',p(i*.16,1.99,.28),[.08,.12,.08],i===0?ice:red,undefined,'light')
   for(let i=0;i<20;i++) w.mushroom(21+w.rng()*5,0,-3-w.rng()*2,.52+w.rng(),w.pick([red,gold,ice]))
   w.allows=(x,z)=>Math.abs(x)<15.24?Math.abs(z)<.62:hypot(Math.abs(x)-26,z)<11.5
 }

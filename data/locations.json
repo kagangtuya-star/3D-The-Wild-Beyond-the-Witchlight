@@ -24,7 +24,8 @@
         "maps/free_ch1/free_Ticket_Booth(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-01 Witchlight Carnival Ticket Booth 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-01"
     },
     {
       "id": "big-top",
@@ -36,7 +37,8 @@
         "maps/free_ch1/free_Big_Top(34x34).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-02 Witchlight Carnival Big Top 20x32.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-02"
     },
     {
       "id": "teapot",
@@ -48,7 +50,8 @@
         "maps/free_ch1/free_Bubble-Pop_Teapot(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-03 Witchlight Carnival Bubble-Pop 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-03"
     },
     {
       "id": "calliope",
@@ -59,7 +62,8 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-04 Witchlight Carnival Calliope 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-04"
     },
     {
       "id": "carousel",
@@ -71,7 +75,8 @@
         "maps/free_ch1/Free_Carousel(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-05 Witchlight Carnival Carousel 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-05"
     },
     {
       "id": "dragonfly",
@@ -83,7 +88,8 @@
         "maps/free_ch1/free_Dragonfly_Rides(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-06 Witchlight Carnival Dragonfly Rides 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-06"
     },
     {
       "id": "orchard",
@@ -95,7 +101,8 @@
         "maps/free_ch1/free_Feasting_Orchard(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-07 Witchlight Carnival Feasting Orchard 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-07"
     },
     {
       "id": "swans",
@@ -107,7 +114,8 @@
         "maps/free_ch1/free_Gondola_Swans(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-08 Witchlight Carnival Gondola Swans 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-08"
     },
     {
       "id": "illusions",
@@ -119,7 +127,8 @@
         "maps/free_ch1/free_Hall_of_Illusions(11x20).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-09 Witchlight Carnival Hall of Illusions 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-09"
     },
     {
       "id": "lost-property",
@@ -130,7 +139,8 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-10 Witchlight Carnival Lost Property 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-10"
     },
     {
       "id": "mystery-mine",
@@ -141,10 +151,10 @@
       "maps": [
         "maps/free_ch1/ad_Mystery_Mine(40x30).jpg",
         "maps/free_ch1/free_Mystery_Mine(40x30).jpg",
-        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-11 Witchlight Carnival Mystery Mine 20x16.jpg",
-        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-12 Witchlight Carnival Mystery Ride 10x16.jpg"
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-11 Witchlight Carnival Mystery Mine 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-11"
     },
     {
       "id": "pixies",
@@ -157,7 +167,8 @@
         "maps/free_ch1/free_Pixie_Kingdom(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-13 Witchlight Carnival Pixie Kingdom 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-13"
     },
     {
       "id": "silversong",
@@ -168,7 +179,8 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-14 Witchlight Carnival Silversong Lake 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-14"
     },
     {
       "id": "stalls",
@@ -179,7 +191,8 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-15 Witchlight Carnival Small Stalls 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-15"
     },
     {
       "id": "snails",
@@ -191,7 +204,8 @@
         "maps/free_ch1/free_Snail_Racing(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-16 Witchlight Carnival Snail Racing 64x40.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-16"
     },
     {
       "id": "staff",
@@ -203,7 +217,8 @@
         "maps/free_ch1/free_Staff_Area(40x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/1-17 Witchlight Carnival Staff Area 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "1-17"
     },
     {
       "id": "prismeer",
@@ -238,8 +253,7 @@
       "pdfPage": 63,
       "maps": [
         "maps/free_Hither/Free_Hither_Queens_way_above(30x40).jpg",
-        "maps/free_Hither/free_Hither_Queens_way_below(30x40).jpg",
-        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-03 Hither Reaching the Bottom 20x16.jpg"
+        "maps/free_Hither/free_Hither_Queens_way_below(30x40).jpg"
       ],
       "status": "verified"
     },
@@ -251,11 +265,11 @@
       "pdfPage": 62,
       "maps": [
         "maps/free_Hither/free_Hither_gushing_o-well(25x25).jpg",
-        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-01 Hither O-Well Dry 20x16.jpg",
-        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-02 Hither O-Well Wet 20x16.jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-05 Hither Gushing O-Well 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "2-05",
+      "alias": "喷涌的鬼火井 Gushing O'-well"
     },
     {
       "id": "inn",
@@ -267,7 +281,8 @@
         "maps/free_Hither/free_Hither_Inn_End_Road(50x40).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-06 Hither Inn at the End of the Road 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "2-06"
     },
     {
       "id": "battlefield",
@@ -279,7 +294,8 @@
         "maps/free_Hither/free_Hither_Waterlogged_Battlefield(20x20).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-09 Hither Waterlogged Battlefield 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "2-09"
     },
     {
       "id": "tower",
@@ -291,7 +307,8 @@
         "maps/free_Hither/free_Hither_Slanted_tower(15x15).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-10 Hither Slanty Tower 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "2-10"
     },
     {
       "id": "telemy",
@@ -304,7 +321,8 @@
         "maps/free_Hither/free_Hither_Telemy_Hill_Inside(30x20).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-11 Hither Telemy Hill 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "2-11"
     },
     {
       "id": "tollway",
@@ -316,7 +334,8 @@
         "maps/free_Hither/free_Hither_Brigands_Tollway(50x50).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-13 Hither Brigands Tollway 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "2-13"
     },
     {
       "id": "downfall",
@@ -532,10 +551,10 @@
       "maps": [
         "maps/free_Thither/free_Fairy_ring_good1(25x33).jpg",
         "maps/free_Thither/free_fairy_ring_corrupted1(25x33).jpg",
-        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-01 Thither Fairy Ring Uncorrupted 20x16.jpg",
-        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-02 Thither Fairy Ring Corrupted 20x16.jpg"
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-01 Thither Fairy Ring Uncorrupted 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "3-01"
     },
     {
       "id": "grandfather",
@@ -547,7 +566,8 @@
         "maps/free_Thither/free_Thither_Grandfather_Tree(22x22).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/3-07 Thither Grandfather Tree 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "3-07"
     },
     {
       "id": "nib",
@@ -560,7 +580,8 @@
         "maps/free_Thither/free_Thither_Nibs_cave_inside(20x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/3-10 Thither Nibs Cave 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "3-10"
     },
     {
       "id": "oak",
@@ -572,7 +593,8 @@
         "maps/free_Thither/free_Thither_Little_Oak(25x30).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/3-11 Thither Little Oak 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "3-11"
     },
     {
       "id": "pool",
@@ -588,7 +610,8 @@
         "maps/free_Thither/free_Thither_Wayward_Pool_full_lit(73x20).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/3-12 Thither Wayward Pool 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "3-12"
     },
     {
       "id": "loomlurch",
@@ -699,7 +722,8 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/4-12 Yon Lockbury Henge 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "4-12"
     },
     {
       "id": "beacons",
@@ -712,7 +736,8 @@
         "maps/Free_Yon/free_Yon_Fey_Beacons_(90x90).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/4-13 Yon Fey Beacons 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "4-13"
     },
     {
       "id": "mine",
@@ -723,11 +748,11 @@
       "maps": [
         "maps/Free_Yon/free_Yon_Brigganock_Mine_(30x40).jpg",
         "maps/Free_Yon/free_Yon_Brigganock_Mine_Outside(20x25).jpg",
-        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-14 Yon Brigganock Mine 20x16.jpg",
-        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-15 Yon Rivenwish Chasm 20x16.jpg",
-        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-16 Yon Obuds Grotto 20x16.jpg"
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-15 Yon Rivenwish Chasm 20x16.jpg"
       ],
-      "status": "verified"
+      "status": "verified",
+      "sheet": "4-15",
+      "alias": "碎愿谷 Rivenwish Chasm"
     },
     {
       "id": "motherhorn",
@@ -1071,6 +1096,150 @@
       }
     },
     {
+      "id": "ride",
+      "chapter": 1,
+      "zh": "神秘矿车之旅",
+      "en": "Mystery Ride",
+      "pdfPage": 42,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/1-12 Witchlight Carnival Mystery Ride 10x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "1-12"
+    },
+    {
+      "id": "dry-well",
+      "chapter": 2,
+      "zh": "鬼火井 · 退潮",
+      "en": "Dry O'-well",
+      "pdfPage": 62,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-01 Hither O-Well Dry 20x16.jpg"
+      ],
+      "status": "verified",
+      "scene": "well",
+      "sheet": "2-01"
+    },
+    {
+      "id": "wet-well",
+      "chapter": 2,
+      "zh": "鬼火井 · 涨潮",
+      "en": "Wet O'-well",
+      "pdfPage": 62,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-02 Hither O-Well Wet 20x16.jpg"
+      ],
+      "status": "verified",
+      "scene": "well",
+      "sheet": "2-02"
+    },
+    {
+      "id": "landing",
+      "chapter": 2,
+      "zh": "抵达地面",
+      "en": "Reaching the Bottom",
+      "pdfPage": 63,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-03 Hither Reaching the Bottom 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "2-03"
+    },
+    {
+      "id": "raft",
+      "chapter": 2,
+      "zh": "被遗弃的木筏",
+      "en": "Abandoned Raft",
+      "pdfPage": 65,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-04 Hither Abandoned Raft 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "2-04"
+    },
+    {
+      "id": "mephits",
+      "chapter": 2,
+      "zh": "泥魔蝠",
+      "en": "Mud Mephits",
+      "pdfPage": 67,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-07 Hither Mud Mephits 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "2-07"
+    },
+    {
+      "id": "stilts",
+      "chapter": 2,
+      "zh": "高跷行者",
+      "en": "Stilt Walkers",
+      "pdfPage": 67,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-08 Hither Stilt Walkers 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "2-08"
+    },
+    {
+      "id": "silver-key",
+      "chapter": 2,
+      "zh": "取得银钥匙",
+      "en": "Obtaining the Silver Key",
+      "pdfPage": 71,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-12 Hither Obtaining the Silver Key 10x16.jpg"
+      ],
+      "status": "verified",
+      "scene": "telemy",
+      "sheet": "2-12"
+    },
+    {
+      "id": "stump",
+      "chapter": 2,
+      "zh": "大树桩",
+      "en": "Big Stump",
+      "pdfPage": 75,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-14 Hither Big Stump 20x16.jpg"
+      ],
+      "status": "verified",
+      "scene": "tollway",
+      "sheet": "2-14"
+    },
+    {
+      "id": "camp-night",
+      "chapter": 2,
+      "zh": "沼泽夜宿",
+      "en": "Hither Long Rest Night",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-15 Hither Long Rest Night 20x16.jpg"
+      ],
+      "status": "verified",
+      "scene": "camp",
+      "templateFeetPerCell": 5,
+      "sheet": "2-15"
+    },
+    {
+      "id": "camp",
+      "chapter": 2,
+      "zh": "长休营地",
+      "en": "Hither Long Rest Day",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-16 Hither Long Rest Day 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "2-16"
+    },
+    {
       "id": "river",
       "chapter": 2,
       "zh": "沼泽河道",
@@ -1079,21 +1248,193 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/2-17 Hither River 20x16.jpg"
       ],
+      "status": "verified",
       "templateFeetPerCell": 5,
-      "status": "verified"
+      "sheet": "2-17"
     },
     {
-      "id": "camp",
+      "id": "redcaps",
       "chapter": 2,
-      "zh": "长休营地",
-      "en": "Long Rest",
+      "zh": "红帽子菌床",
+      "en": "Redcaps",
       "pdfPage": null,
       "maps": [
-        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-15 Hither Long Rest Night 20x16.jpg",
-        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-16 Hither Long Rest Day 20x16.jpg"
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-18 Hither Redcaps 20x16.jpg"
       ],
+      "status": "verified",
       "templateFeetPerCell": 5,
-      "status": "verified"
+      "sheet": "2-18"
+    },
+    {
+      "id": "ruin",
+      "chapter": 2,
+      "zh": "鬼婆小屋遗迹",
+      "en": "Hag Hut Ruin",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-19 Hither Hag Hut Ruin 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "2-19"
+    },
+    {
+      "id": "trapdoor",
+      "chapter": 2,
+      "zh": "活板门蛛巢",
+      "en": "Trapdoor Spider",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-20 Hither Trapdoor Spider 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "2-20"
+    },
+    {
+      "id": "blighted",
+      "chapter": 3,
+      "zh": "妖精之环 · 腐化",
+      "en": "Corrupted Fairy Ring",
+      "pdfPage": 100,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-02 Thither Fairy Ring Corrupted 20x16.jpg"
+      ],
+      "status": "verified",
+      "scene": "ring",
+      "sheet": "3-02"
+    },
+    {
+      "id": "vigil",
+      "chapter": 3,
+      "zh": "闪现犬",
+      "en": "Blink Dogs",
+      "pdfPage": 101,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-03 Thither Blink Dogs 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-03"
+    },
+    {
+      "id": "butter",
+      "chapter": 3,
+      "zh": "蘸着黄油的荟乐菇",
+      "en": "Buttered Campestri",
+      "pdfPage": 101,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-04 Thither Buttered Campestri 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-04"
+    },
+    {
+      "id": "centaur",
+      "chapter": 3,
+      "zh": "人马",
+      "en": "Centaur",
+      "pdfPage": 103,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-05 Thither Centaur 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-05"
+    },
+    {
+      "id": "dryad",
+      "chapter": 3,
+      "zh": "悲惨的树精",
+      "en": "Doomed Dryad",
+      "pdfPage": 103,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-06 Thither Doomed Dryad 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-06"
+    },
+    {
+      "id": "trail",
+      "chapter": 3,
+      "zh": "炸脖龙的踪迹与战车",
+      "en": "Jabberwock Trail or Owlbear",
+      "pdfPage": 104,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-08 Thither Jabberwock Trail or Owlbear 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-08",
+      "alias": "枭熊和战车 Owlbear and Chariot"
+    },
+    {
+      "id": "tea",
+      "chapter": 3,
+      "zh": "皮克精茶会",
+      "en": "Pixies",
+      "pdfPage": 104,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-09 Thither Pixies 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-09"
+    },
+    {
+      "id": "grove-night",
+      "chapter": 3,
+      "zh": "幽林夜宿",
+      "en": "Thither Long Rest Night",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-13 Thither Long Rest Night 20x16.jpg"
+      ],
+      "status": "verified",
+      "scene": "grove-camp",
+      "templateFeetPerCell": 5,
+      "sheet": "3-13"
+    },
+    {
+      "id": "grove-camp",
+      "chapter": 3,
+      "zh": "幽林营地",
+      "en": "Thither Long Rest Day",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-14 Thither Long Rest Day 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-14"
+    },
+    {
+      "id": "meenlock",
+      "chapter": 3,
+      "zh": "恐惧精巢穴",
+      "en": "Meenlock Lair",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-15 Thither Meenlock Lair 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-15"
+    },
+    {
+      "id": "warren",
+      "chapter": 3,
+      "zh": "恐惧精地窟",
+      "en": "Meenlock Lair Cavern",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-16 Thither Meenlock Lair Cavern 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-16"
     },
     {
       "id": "mushrooms",
@@ -1104,8 +1445,270 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/3-17 Thither Mushroom Path 20x16.jpg"
       ],
+      "status": "verified",
       "templateFeetPerCell": 5,
-      "status": "verified"
+      "sheet": "3-17"
+    },
+    {
+      "id": "music",
+      "chapter": 3,
+      "zh": "奏乐林间地",
+      "en": "Musical Glade",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-18 Thither Musical Glade 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-18"
+    },
+    {
+      "id": "brook",
+      "chapter": 3,
+      "zh": "幽林河桥",
+      "en": "Thither River",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-19 Thither River 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-19"
+    },
+    {
+      "id": "theatre",
+      "chapter": 3,
+      "zh": "林间剧场",
+      "en": "Thither Theatre",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-20 Thither Theatre 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-20"
+    },
+    {
+      "id": "village",
+      "chapter": 3,
+      "zh": "树村遗迹",
+      "en": "Tree Village Ruins",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-21 Thither Tree Village Ruins 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-21"
+    },
+    {
+      "id": "feast",
+      "chapter": 3,
+      "zh": "林中盛宴",
+      "en": "Thither Feast",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-22 Thither Feast 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "3-22"
+    },
+    {
+      "id": "rods",
+      "chapter": 4,
+      "zh": "避雷针",
+      "en": "Lightning Rods",
+      "pdfPage": 132,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-01 Yon Lightning Rods 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-01"
+    },
+    {
+      "id": "guides",
+      "chapter": 4,
+      "zh": "艾美多和月辉",
+      "en": "Amidor and Gleam",
+      "pdfPage": 132,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-02 Yon Amidor and Gleam 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-02"
+    },
+    {
+      "id": "throne",
+      "chapter": 4,
+      "zh": "占星师的王座",
+      "en": "Astronomer's Throne",
+      "pdfPage": 135,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-03 Yon Astronomers Throne 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-03"
+    },
+    {
+      "id": "goats",
+      "chapter": 4,
+      "zh": "启蒙巨山羊",
+      "en": "Awakened Giant Goats",
+      "pdfPage": 135,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-04 Yon Awakened Giant Goats 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-04"
+    },
+    {
+      "id": "keeper",
+      "chapter": 4,
+      "zh": "独眼巨人养蜂人",
+      "en": "Cyclops Beekeeper",
+      "pdfPage": 135,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-05 Yon Cyclops Beekeeper 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-05"
+    },
+    {
+      "id": "apiary",
+      "chapter": 4,
+      "zh": "泥疙瘩的家",
+      "en": "Mudlump's Home",
+      "pdfPage": 136,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-06 Yon Mudlumps Home 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-06"
+    },
+    {
+      "id": "kite",
+      "chapter": 4,
+      "zh": "邪恶风筝",
+      "en": "Evil Kite",
+      "pdfPage": 136,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-07 Yon Evil Kite 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-07"
+    },
+    {
+      "id": "procession",
+      "chapter": 4,
+      "zh": "地精队伍",
+      "en": "Goblin Procession",
+      "pdfPage": 137,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-08 Yon Goblin Procession 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-08"
+    },
+    {
+      "id": "shadows",
+      "chapter": 4,
+      "zh": "地精影子",
+      "en": "Goblin Shadows",
+      "pdfPage": 137,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-09 Yon Goblin Shadows 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-09"
+    },
+    {
+      "id": "wagon",
+      "chapter": 4,
+      "zh": "游行马车",
+      "en": "Pageant Wagon",
+      "pdfPage": 138,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-10 Yon Pagent Wagon 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-10"
+    },
+    {
+      "id": "tornado",
+      "chapter": 4,
+      "zh": "龙卷风",
+      "en": "Tornado",
+      "pdfPage": 138,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-11 Yon Tornado 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-11"
+    },
+    {
+      "id": "tunnels",
+      "chapter": 4,
+      "zh": "布嘎矿道",
+      "en": "Brigganock Mine Tunnels",
+      "pdfPage": 143,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-14 Yon Brigganock Mine 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-14"
+    },
+    {
+      "id": "obud",
+      "chapter": 4,
+      "zh": "奥布德洞穴",
+      "en": "Obud's Grotto",
+      "pdfPage": 144,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-16 Yon Obuds Grotto 20x16.jpg"
+      ],
+      "status": "verified",
+      "scene": "mine",
+      "sheet": "4-16"
+    },
+    {
+      "id": "ridge-night",
+      "chapter": 4,
+      "zh": "极巅夜宿",
+      "en": "Yon Long Rest Night",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-17 Yon Long Rest Night 20x16.jpg"
+      ],
+      "status": "verified",
+      "scene": "ridge-camp",
+      "templateFeetPerCell": 5,
+      "sheet": "4-17"
+    },
+    {
+      "id": "ridge-camp",
+      "chapter": 4,
+      "zh": "极巅营地",
+      "en": "Yon Long Rest Day",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-18 Yon Long Rest Day 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-18"
     },
     {
       "id": "chasm",
@@ -1116,8 +1719,35 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/4-19 Yon Chasm Bridge 20x16.jpg"
       ],
+      "status": "verified",
       "templateFeetPerCell": 5,
-      "status": "verified"
+      "sheet": "4-19"
+    },
+    {
+      "id": "nests",
+      "chapter": 4,
+      "zh": "悬崖巢穴",
+      "en": "Cliff Nests",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-20 Yon Cliff Nests 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-20"
+    },
+    {
+      "id": "hoard",
+      "chapter": 4,
+      "zh": "奇石收藏",
+      "en": "Rock Collection",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-21 Yon Rock Collection 20x16.jpg"
+      ],
+      "status": "verified",
+      "templateFeetPerCell": 5,
+      "sheet": "4-21"
     }
   ],
   "maps": {
@@ -2265,7 +2895,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "ticket"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-02 Witchlight Carnival Big Top 20x32.jpg": {
       "pixels": [
@@ -2279,7 +2910,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "big-top"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-03 Witchlight Carnival Bubble-Pop 20x16.jpg": {
       "pixels": [
@@ -2293,7 +2925,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "teapot"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-04 Witchlight Carnival Calliope 20x16.jpg": {
       "pixels": [
@@ -2307,7 +2940,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "calliope"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-05 Witchlight Carnival Carousel 20x16.jpg": {
       "pixels": [
@@ -2321,7 +2955,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "carousel"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-06 Witchlight Carnival Dragonfly Rides 20x16.jpg": {
       "pixels": [
@@ -2335,7 +2970,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "dragonfly"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-07 Witchlight Carnival Feasting Orchard 20x16.jpg": {
       "pixels": [
@@ -2349,7 +2985,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "orchard"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-08 Witchlight Carnival Gondola Swans 20x16.jpg": {
       "pixels": [
@@ -2363,7 +3000,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "swans"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-09 Witchlight Carnival Hall of Illusions 20x16.jpg": {
       "pixels": [
@@ -2377,7 +3015,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "illusions"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-10 Witchlight Carnival Lost Property 20x16.jpg": {
       "pixels": [
@@ -2391,7 +3030,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "lost-property"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-11 Witchlight Carnival Mystery Mine 20x16.jpg": {
       "pixels": [
@@ -2405,7 +3045,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "mystery-mine"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-12 Witchlight Carnival Mystery Ride 10x16.jpg": {
       "pixels": [
@@ -2419,7 +3060,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "ride"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-13 Witchlight Carnival Pixie Kingdom 20x16.jpg": {
       "pixels": [
@@ -2433,7 +3075,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "pixies"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-14 Witchlight Carnival Silversong Lake 20x16.jpg": {
       "pixels": [
@@ -2447,7 +3090,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "silversong"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-15 Witchlight Carnival Small Stalls 20x16.jpg": {
       "pixels": [
@@ -2461,7 +3105,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "stalls"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-16 Witchlight Carnival Snail Racing 64x40.jpg": {
       "pixels": [
@@ -2475,7 +3120,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "snails"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/1-17 Witchlight Carnival Staff Area 20x16.jpg": {
       "pixels": [
@@ -2489,7 +3135,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "staff"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-01 Hither O-Well Dry 20x16.jpg": {
       "pixels": [
@@ -2503,7 +3150,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "dry-well"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-02 Hither O-Well Wet 20x16.jpg": {
       "pixels": [
@@ -2517,7 +3165,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "wet-well"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-03 Hither Reaching the Bottom 20x16.jpg": {
       "pixels": [
@@ -2531,7 +3180,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "landing"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-04 Hither Abandoned Raft 20x16.jpg": {
       "pixels": [
@@ -2545,7 +3195,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "raft"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-05 Hither Gushing O-Well 20x16.jpg": {
       "pixels": [
@@ -2559,7 +3210,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "well"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-06 Hither Inn at the End of the Road 20x16.jpg": {
       "pixels": [
@@ -2573,7 +3225,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "inn"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-07 Hither Mud Mephits 20x16.jpg": {
       "pixels": [
@@ -2587,7 +3240,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "mephits"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-08 Hither Stilt Walkers 20x16.jpg": {
       "pixels": [
@@ -2601,7 +3255,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "stilts"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-09 Hither Waterlogged Battlefield 20x16.jpg": {
       "pixels": [
@@ -2615,7 +3270,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "battlefield"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-10 Hither Slanty Tower 20x16.jpg": {
       "pixels": [
@@ -2629,7 +3285,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "tower"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-11 Hither Telemy Hill 20x16.jpg": {
       "pixels": [
@@ -2643,7 +3300,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "telemy"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-12 Hither Obtaining the Silver Key 10x16.jpg": {
       "pixels": [
@@ -2657,7 +3315,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "silver-key"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-13 Hither Brigands Tollway 20x16.jpg": {
       "pixels": [
@@ -2671,7 +3330,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "tollway"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-14 Hither Big Stump 20x16.jpg": {
       "pixels": [
@@ -2685,7 +3345,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "stump"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-15 Hither Long Rest Night 20x16.jpg": {
       "pixels": [
@@ -2699,7 +3360,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "camp-night"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-16 Hither Long Rest Day 20x16.jpg": {
       "pixels": [
@@ -2713,7 +3375,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "camp"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-17 Hither River 20x16.jpg": {
       "pixels": [
@@ -2727,7 +3390,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "river"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-18 Hither Redcaps 20x16.jpg": {
       "pixels": [
@@ -2741,7 +3405,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "redcaps"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-19 Hither Hag Hut Ruin 20x16.jpg": {
       "pixels": [
@@ -2755,7 +3420,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "ruin"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/2-20 Hither Trapdoor Spider 20x16.jpg": {
       "pixels": [
@@ -2769,7 +3435,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "trapdoor"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-01 Thither Fairy Ring Uncorrupted 20x16.jpg": {
       "pixels": [
@@ -2783,7 +3450,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "ring"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-02 Thither Fairy Ring Corrupted 20x16.jpg": {
       "pixels": [
@@ -2797,7 +3465,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "blighted"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-03 Thither Blink Dogs 20x16.jpg": {
       "pixels": [
@@ -2811,7 +3480,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "vigil"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-04 Thither Buttered Campestri 20x16.jpg": {
       "pixels": [
@@ -2825,7 +3495,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "butter"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-05 Thither Centaur 20x16.jpg": {
       "pixels": [
@@ -2839,7 +3510,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "centaur"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-06 Thither Doomed Dryad 20x16.jpg": {
       "pixels": [
@@ -2853,7 +3525,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "dryad"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-07 Thither Grandfather Tree 20x16.jpg": {
       "pixels": [
@@ -2867,7 +3540,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "grandfather"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-08 Thither Jabberwock Trail or Owlbear 20x16.jpg": {
       "pixels": [
@@ -2881,7 +3555,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "trail"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-09 Thither Pixies 20x16.jpg": {
       "pixels": [
@@ -2895,7 +3570,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "tea"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-10 Thither Nibs Cave 20x16.jpg": {
       "pixels": [
@@ -2909,7 +3585,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "nib"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-11 Thither Little Oak 20x16.jpg": {
       "pixels": [
@@ -2923,7 +3600,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "oak"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-12 Thither Wayward Pool 20x16.jpg": {
       "pixels": [
@@ -2937,7 +3615,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "pool"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-13 Thither Long Rest Night 20x16.jpg": {
       "pixels": [
@@ -2951,7 +3630,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "grove-night"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-14 Thither Long Rest Day 20x16.jpg": {
       "pixels": [
@@ -2965,7 +3645,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "grove-camp"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-15 Thither Meenlock Lair 20x16.jpg": {
       "pixels": [
@@ -2979,7 +3660,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "meenlock"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-16 Thither Meenlock Lair Cavern 20x16.jpg": {
       "pixels": [
@@ -2993,7 +3675,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "warren"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-17 Thither Mushroom Path 20x16.jpg": {
       "pixels": [
@@ -3007,7 +3690,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "mushrooms"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-18 Thither Musical Glade 20x16.jpg": {
       "pixels": [
@@ -3021,7 +3705,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "music"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-19 Thither River 20x16.jpg": {
       "pixels": [
@@ -3035,7 +3720,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "brook"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-20 Thither Theatre 20x16.jpg": {
       "pixels": [
@@ -3049,7 +3735,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "theatre"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-21 Thither Tree Village Ruins 20x16.jpg": {
       "pixels": [
@@ -3063,7 +3750,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "village"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/3-22 Thither Feast 20x16.jpg": {
       "pixels": [
@@ -3077,7 +3765,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "feast"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-01 Yon Lightning Rods 20x16.jpg": {
       "pixels": [
@@ -3091,7 +3780,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "rods"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-02 Yon Amidor and Gleam 20x16.jpg": {
       "pixels": [
@@ -3105,7 +3795,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "guides"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-03 Yon Astronomers Throne 20x16.jpg": {
       "pixels": [
@@ -3119,7 +3810,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "throne"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-04 Yon Awakened Giant Goats 20x16.jpg": {
       "pixels": [
@@ -3133,7 +3825,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "goats"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-05 Yon Cyclops Beekeeper 20x16.jpg": {
       "pixels": [
@@ -3147,7 +3840,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "keeper"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-06 Yon Mudlumps Home 20x16.jpg": {
       "pixels": [
@@ -3161,7 +3855,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "apiary"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-07 Yon Evil Kite 20x16.jpg": {
       "pixels": [
@@ -3175,7 +3870,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "kite"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-08 Yon Goblin Procession 20x16.jpg": {
       "pixels": [
@@ -3189,7 +3885,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "procession"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-09 Yon Goblin Shadows 20x16.jpg": {
       "pixels": [
@@ -3203,7 +3900,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "shadows"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-10 Yon Pagent Wagon 20x16.jpg": {
       "pixels": [
@@ -3217,7 +3915,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "wagon"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-11 Yon Tornado 20x16.jpg": {
       "pixels": [
@@ -3231,7 +3930,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "tornado"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-12 Yon Lockbury Henge 20x16.jpg": {
       "pixels": [
@@ -3245,7 +3945,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "henge"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-13 Yon Fey Beacons 20x16.jpg": {
       "pixels": [
@@ -3259,7 +3960,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "beacons"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-14 Yon Brigganock Mine 20x16.jpg": {
       "pixels": [
@@ -3273,7 +3975,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "tunnels"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-15 Yon Rivenwish Chasm 20x16.jpg": {
       "pixels": [
@@ -3287,7 +3990,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "mine"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-16 Yon Obuds Grotto 20x16.jpg": {
       "pixels": [
@@ -3301,7 +4005,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "obud"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-17 Yon Long Rest Night 20x16.jpg": {
       "pixels": [
@@ -3315,7 +4020,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "ridge-night"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-18 Yon Long Rest Day 20x16.jpg": {
       "pixels": [
@@ -3329,7 +4035,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "ridge-camp"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-19 Yon Chasm Bridge 20x16.jpg": {
       "pixels": [
@@ -3343,7 +4050,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "chasm"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-20 Yon Cliff Nests 20x16.jpg": {
       "pixels": [
@@ -3357,7 +4065,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "nests"
     },
     "maps/more-others-Maps/Maps JPG Grid 100ppi/4-21 Yon Rock Collection 20x16.jpg": {
       "pixels": [
@@ -3371,7 +4080,8 @@
       "pixelsPerCell": [
         100.0,
         100.0
-      ]
+      ],
+      "locationId": "hoard"
     },
     "maps/巫光之外的荒野：模组地图/015-map-1.1.jpg": {
       "pixels": [

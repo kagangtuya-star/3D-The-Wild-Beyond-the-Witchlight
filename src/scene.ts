@@ -22,10 +22,14 @@ export function random(seed: number) {
 }
 
 export function grid(size: number, y = 0, rows = size) {
-  const lines = new T.GridHelper(size * 1.524, size, 0xffda93, 0xffefbe)
+  const n=Math.max(size,rows)
+  const lines = new T.GridHelper(n * 1.524, n, 0xffda93, 0xffefbe)
   if(rows!==size){
-    const position=lines.geometry.getAttribute('position'),half=rows*1.524/2
-    for(let i=0;i<position.count;i++) position.setZ(i,T.MathUtils.clamp(position.getZ(i),-half,half))
+    const position=lines.geometry.getAttribute('position')
+    for(let i=0;i<position.count;i++){
+      position.setX(i,T.MathUtils.clamp(position.getX(i),-size*.762,size*.762))
+      position.setZ(i,T.MathUtils.clamp(position.getZ(i),-rows*.762,rows*.762))
+    }
   }
   lines.material.transparent = true
   lines.material.opacity = 0.42

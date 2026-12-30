@@ -45,14 +45,18 @@ export function well(w:Site){
     const a=(i+(j%2)*.5)*tau/12
     w.box(at(0,0,a,.72,.187+j*.303),[.396,.298,j===9?.51:.32],w.pick([0x675d67,0x796a5e,0x688774]),a)
   }
+  const fountain=w.layer()
+  fountain.name='fountain'
   for(let j=0;j<12;j++){
     const a=j*tau/12
+    w.group=w.root
     w.piece('leaf',at(0,0,a,.85,2.33),[.15,.74,.17],jade,[0,a,0],'grass')
+    w.group=fountain
     w.path([at(0,0,a,.47,2.91),at(0,0,a+.47,.26,8),at(0,0,a,.53,10.64+w.rng()*1.5),at(0,0,a,1.63,10.23)],.15,
       w.pick([0x7ed8ce,0x69c7d3,0x52a5bd]),.77)
   }
   for(let j=0;j<4;j++){
-    const stream=w.layer()
+    const stream=w.layer(fountain)
     w.moving.push(t=>{
       stream.position.y=-((t*3.8+j*.51)%2)
       stream.rotation.y=.08*Math.sin(t+j)

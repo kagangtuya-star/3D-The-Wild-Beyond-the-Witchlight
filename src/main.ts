@@ -43,9 +43,9 @@ let lastView=''
 let queued: string|undefined
 function route(){
   const id=location.hash.slice(1).split('?')[0]
-  return basic?'m0':places.some(p=>p.id===id)?id:params.get('stage')==='m1'?'bavlorna':'prismeer'
+  return basic?'m0':places.find(p=>p.id===id||p.sheet===id)?.id??(params.get('stage')==='m1'?'bavlorna':'prismeer')
 }
-const fair=(id:string)=>places.some(p=>p.id===id&&p.chapter===1)
+const fair=(id:string)=>places.some(p=>p.id===id&&p.chapter===1&&!p.encounter)
 const world=(id:string)=>id==='prismeer'||isRegion(id)
 document.querySelector('#crest')!.innerHTML = crest
 
@@ -162,28 +162,31 @@ function arrive(id:string,restore:boolean){
   const stage=stages.current!
   current=id
   directory?.locate(id)
-  const site=fair(id)?places.find(p=>p.id===id):undefined
+  const site=places.find(p=>p.id===id)
   document.querySelector('h1')!.textContent = site?.zh??stage.title
-  document.querySelector('small')!.textContent = site?.en??stage.subtitle
+  document.querySelector('header small')!.textContent = site?.en??stage.subtitle
   rig.framing=id==='prismeer'?1.37:isRegion(id)?.94:encounters.has(id)?1.22:1.03
   rig.setHome(stage.focus?.(id)??stage.home,stage.range)
+  if(id==='silver-key') stage.setFloor?.(1)
   if(restore){
     const query=new URLSearchParams(location.hash.split('?')[1])
     const floor=Number(query.get('floor'))
-    if(floor) stage.setFloor?.(floor)
+    if(query.has('floor')) stage.setFloor?.(floor)
     rig.restore(query.get('view')??'')
   }
   markView()
 }
 async function load(id=route(),restore=false) {
+  const model=places.find(p=>p.id===id)?.scene??id
   const stage = await stages.load(async () => basic ? (await import('./stage')).create()
     : world(id)? (await import('./world')).create(id=>void travel(id),isRegion(id)?id:undefined)
-    : encounters.has(id)? (await import('./encounters')).create(renderer,id)
-    : hitherSites.has(id)? (await import('./hither')).create(renderer,id,()=>void travel('bavlorna'))
-    : forestSites.has(id)? (await import('./thither')).create(renderer,id)
-    : yonSites.has(id)? (await import('./yon')).create(renderer,id)
+    : encounters.has(id)? (await import('./encounters')).create(renderer,model,id)
+    : hitherSites.has(model)? (await import('./hither')).create(renderer,model,()=>void travel('bavlorna'),id)
+    : forestSites.has(model)? (await import('./thither')).create(renderer,model,id)
+    : yonSites.has(model)? (await import('./yon')).create(renderer,model,id)
     : id==='palace'? (await import('./palace')).create(renderer)
-    : fair(id)? (await import('./carnival')).create(renderer) : (await import('./cottage')).create(renderer))
+    : fair(id)? (await import('./carnival')).create(renderer)
+    : id==='bavlorna'? (await import('./cottage')).create(renderer) : Promise.reject(Error(`Unknown location: ${id}`)))
   if (!stage) return
   distance.clear()
   lighting=climate(stage.scene)

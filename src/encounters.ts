@@ -4,6 +4,13 @@ import { Mason } from './masonry'
 import { at,bark,brass,cos,hypot,milk,oak,shot,sin,tau,wood,type Point } from './hither/craft'
 import { cloud } from './world/sky'
 import { peak,storm } from './yon/ridge'
+import { places } from './atlas'
+import { random } from './scene'
+import { fen,ride } from './encounters/fen'
+import { grove } from './encounters/wood'
+import { caverns } from './encounters/caves'
+import { ridge } from './encounters/highlands'
+import { sunbeams } from './thither/forest'
 
 const X=15.24,Z=12.192
 const greens=[0x538c54,0x89ad3d,0x37846a,0x6fb452,0x3dae95]
@@ -83,9 +90,11 @@ function terrain(w:Mason,id:string){
     forest&&Math.abs(x-walkX(z))<.93?deck(z):Math.max(0,ground(x,z))
 }
 
-function campfire(w:Mason){
-  w.entry=shot([1.04,1.65,5.72],[1.4,.93,0])
-  w.effectName='夜宿与篝火'
+function campfire(w:Mason,permanent=false){
+  if(!permanent){
+    w.entry=shot([1.04,1.65,5.72],[1.4,.93,0])
+    w.effectName='夜宿与篝火'
+  }
   for(let j=0;j<3;j++){
     const a=j*tau/3+Math.PI
     w.beam(at(1.4,0,a-.62,2.58,.47),at(1.4,0,a+.62,2.58,.47),.3,bark,true)
@@ -103,8 +112,9 @@ function campfire(w:Mason){
   }
   const light=new T.PointLight(0xff7725,26,12,1.5)
   light.position.set(1.4,1.48,0)
-  w.effect.add(light)
-  const flame=w.layer(w.effect)
+  const fire=permanent?w.root:w.effect
+  fire.add(light)
+  const flame=w.layer(fire)
   flame.position.set(1.4,.42,0)
   for(let i=0;i<32;i++){
     const a=i*2.4,r=w.rng()*.43
@@ -202,7 +212,7 @@ function glimmer(scene:T.Scene,w:Mason){
   scene.add(dome,sun,sky,rim)
   fireflies(w,scene)
   return (camera:T.Camera,_cut:number,density:number)=>{
-    const on=w.effect.visible
+    const on=w.effect.visible||w.columns===10
     night.value=Number(on)
     dome.position.copy(camera.position)
     sun.intensity=on?.39:2.45;sky.intensity=on?.68:1.65;rim.intensity=on?.96:1.39
@@ -211,12 +221,45 @@ function glimmer(scene:T.Scene,w:Mason){
     fog.density=density*Math.min(1,27/Math.max(camera.position.length(),1))
   }
 }
-export function create(renderer:T.WebGLRenderer,id:string){
+export function create(renderer:T.WebGLRenderer,id:string,site=id){
   const w=new Mason(new T.Group()),scene=new T.Scene()
   w.group=w.root;w.extent=24;w.encounter=true;w.fog=.012
+  w.effectOn=site.endsWith('-night')
   const ravine=id==='chasm',forest=id==='mushrooms'
   w.home=ravine?shot([14,35,41],[0,-3,0]):shot([13,30,36],[0,1,0])
   w.entry=shot([-2,1.65,5],[1,1,-3])
+  if(!['river','chasm','mushrooms','camp'].includes(id)){
+    const {chapter,sheet}=places.find(p=>p.id===id)!
+    w.rng=random(27431+Number(sheet!.replace('-',''))*8191)
+    w.home=shot([8,19,24],[0,1,0])
+    w.entry=shot([0,1.65,6],[0,1,0])
+    if(chapter===1) ride(w)
+    else if(chapter===2) fen(w,id)
+    else if(id==='warren'||id==='tunnels'){
+      const ceiling=caverns(w,id==='tunnels')
+      const light=glimmer(scene,w)
+      return display(renderer,id,w,scene,(camera,cut,fog)=>{
+        const inside=camera.position.y<(id==='tunnels'?2.65:3.32)
+        if(inside!==ceiling.visible) renderer.shadowMap.needsUpdate=true
+        ceiling.visible=inside
+        light(camera,cut,fog)
+      })
+    }
+    else if(chapter===3){
+      grove(w,id)
+      if(id==='grove-camp'||id==='butter'||id==='music') campfire(w,id!=='grove-camp')
+      if(id!=='meenlock'){
+        const beams=sunbeams(scene,w,22)
+        w.moving.push(()=>beams.visible=!w.effect.visible)
+      }
+    }
+    else if(chapter===4){
+      ridge(w,id)
+      if(id==='ridge-camp') campfire(w)
+      else return display(renderer,id,w,scene,storm(scene,w),true)
+    }else throw Error(`Missing encounter ${id}`)
+    return display(renderer,id,w,scene,glimmer(scene,w))
+  }
   terrain(w,id)
   if(ravine||forest) crossing(w,ravine)
   if(id==='camp') campfire(w)

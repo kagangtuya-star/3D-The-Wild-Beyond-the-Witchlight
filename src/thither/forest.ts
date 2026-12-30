@@ -143,6 +143,22 @@ export function light(scene:T.Scene,w:Grove){
       gl_FragColor=vec4(1.,.86,.29,glow*(exp(-d*9.)+1.-smoothstep(.04,.11,d))); }`,
   })
   scene.add(new T.Points(dust,particles))
+  const rays=sunbeams(scene,w,size,large)
+  return (camera:T.Camera,corrupt:boolean,cut:number,density:number)=>{
+    const d=camera.position.length()
+    fog.density=density*Math.min(1,(large?97:24)/Math.max(1,d))
+    fog.color.set(corrupt?0x99618b:0x8cc0ad)
+    const skyColor=scene.background as T.Color
+    skyColor.copy(fog.color)
+    sun.color.set(corrupt?0xea887e:0xffdf9c)
+    sky.color.set(corrupt?0xe7c2ff:0xfff7d8)
+    rim.color.set(corrupt?0xae76ff:0x65e6e5)
+    rays.visible=!cut&&!corrupt
+    w.spells.visible=corrupt
+  }
+}
+
+export function sunbeams(scene:T.Scene,w:Pick<Grove,'rng'|'clock'>,size:number,large=false){
   const shafts=new T.ShaderMaterial({
     transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,
     uniforms:{clock:w.clock},
@@ -165,16 +181,5 @@ export function light(scene:T.Scene,w:Grove){
     rays.add(ray)
   }
   scene.add(rays)
-  return (camera:T.Camera,corrupt:boolean,cut:number,density:number)=>{
-    const d=camera.position.length()
-    fog.density=density*Math.min(1,(large?97:24)/Math.max(1,d))
-    fog.color.set(corrupt?0x99618b:0x8cc0ad)
-    const skyColor=scene.background as T.Color
-    skyColor.copy(fog.color)
-    sun.color.set(corrupt?0xea887e:0xffdf9c)
-    sky.color.set(corrupt?0xe7c2ff:0xfff7d8)
-    rim.color.set(corrupt?0xae76ff:0x65e6e5)
-    rays.visible=!cut&&!corrupt
-    w.spells.visible=corrupt
-  }
+  return rays
 }

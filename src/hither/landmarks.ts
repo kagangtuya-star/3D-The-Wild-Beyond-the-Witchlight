@@ -1,4 +1,5 @@
-import { Site, at, bark, brass, cos, iron, jade, milk, moss, oak, PI, plum, shot, sin, tau, type Point } from './craft'
+import { PointLight } from 'three'
+import { Site, at, bark, brass, cos, iron, jade, milk, moss, oak, PI, plum, shot, sin, tau, wood, type Point } from './craft'
 import { boat } from './downfall'
 
 const marble=[0xf7e6c6,0xdad2bc,0xefdfca,0xffefd9]
@@ -131,7 +132,22 @@ export function tollway(w:Site){
     }
   }
   w.box([0,9.76,0],[2.25,1.26,1.69],bark)
-  for(let j=-3;j<=3;j++) w.box([j*.31,10.39,-.83],[.29,3.51-.41*Math.abs(j),.21],oak)
+  for(let j=-3;j<=3;j++){
+    const h=3.51-.41*Math.abs(j)
+    w.box([j*.31,10.39,-.83],[.29,h,.21],oak)
+    w.piece('leaf',[j*.31,10.43+h*.5,-.83],[.17,.39,.16],brass)
+    w.box([j*.31,9.78,.86],[.29,1.17,.11],w.pick(wood))
+    w.piece('leaf',[j*.31,9.76,.94],[.13,.36,.068],j%2?brass:jade)
+  }
+  for(const s of [-1,1]){
+    w.beam([s*.93,9.19,.73],[s*.99,10.96,.69],.14,bark,true)
+    w.beam([s*.98,10.88,-.86],[s*.99,10.89,.81],.17,oak,true)
+    w.piece('round',[s*.99,10.91,.83],[.19,.21,.19],brass)
+    w.piece('leaf',[s*.21,11.53,-.66],[.14,.47,.09],milk,[0,0,-s*.31])
+  }
+  w.piece('round',[0,10.46,.05],[.95,.21,.76],plum)
+  w.piece('ring',[0,11.28,-.66],[.42,1,.42],brass,[1.57,0,0])
+  w.path([[.39,11.84,-.68],[.78,11.57,-.57],[.89,10.66,-.32],[1.12,10.39,.37],[1.35,9.23,.61]],.114,0x2385ef)
   for(let i=0;i<61;i++) w.piece('stone',at(0,0,i*2.4,1.4+2*w.rng(),9.28),[.29,.17,.19],w.pick([brass,jade,milk,plum]))
   boat(w,16,3)
   boat(w,-14,-9)
@@ -185,6 +201,7 @@ export function telemy(w:Site){
     w.beam([-2.94,y+1.53,j],[2.94,y+1.53,j],.019,bark,true)
     for(let k=0;k<18;k++){
       const x=-2.53+k*.29,c=w.pick([brass,iron,milk]),l=.22+w.rng()*.29
+      if(Math.abs(x+.25*j)<.58) continue
       w.piece('ring',[x,y+1.45,j],[.103,1,.1],c,[PI/2,0,0])
       w.box([x,y+1.41-l*.5,j],[.036,l,.046],c)
       w.box([x+.059,y+1.45-l,j],[.12,.066,.041],c)
@@ -199,6 +216,10 @@ export function telemy(w:Site){
   w.box([0,y+.22,-8],[2.2,.42,1.22],plum)
   w.piece('round',[-.63,y+.54,-8],[.42,.2,.52],milk)
   w.lamp([-1.49,y+.08,-4.02])
+  const glow=new PointLight(0xffa144,13,6)
+  glow.position.set(-1.49,y+.56,-4.02)
+  w.root.add(glow)
+  w.moving.push(t=>glow.intensity=13+1.6*sin(t*9)+.85*cos(t*21))
   w.cuts=[shot([1,22,2],[0,4.6,-2.55])]
   w.deckHeights=[y+.11]
 }

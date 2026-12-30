@@ -2,7 +2,8 @@ import { defineConfig } from 'vite'
 import { readFileSync } from 'node:fs'
 
 const catalogue = JSON.parse(readFileSync('data/locations.json','utf8')).locations
-  .map(({id,chapter,zh,en,alias})=>({id,chapter,zh,en,alias}))
+  .map(({id,chapter,zh,en,alias,sheet,scene,templateFeetPerCell})=>
+    ({id,chapter,zh,en,alias,sheet,scene,encounter:templateFeetPerCell?true:undefined}))
 
 export default defineConfig({
   base: './',

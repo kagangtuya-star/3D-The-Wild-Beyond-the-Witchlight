@@ -80,14 +80,18 @@ export function storm(scene:T.Scene,w:Mason){
   for(let i=0;i<1800;i++) sparks.push((w.rng()-.5)*r*3,w.rng()**2*r*.86,(w.rng()-.5)*r*3)
   const dust=new T.BufferGeometry()
   dust.setAttribute('position',new T.Float32BufferAttribute(sparks,3))
-  w.scenery.add(new T.Points(dust,new T.ShaderMaterial({
-    transparent:true,depthWrite:false,uniforms:{clock:w.clock},blending:T.AdditiveBlending,
-    vertexShader:`uniform float clock;varying float k;void main(){
+  const stars=new T.Points(dust,new T.ShaderMaterial({
+    transparent:true,depthWrite:false,uniforms:{clock:w.clock,scale:{value:1}},blending:T.AdditiveBlending,
+    vertexShader:`uniform float clock,scale;varying float k;void main(){
       vec4 p=modelViewMatrix*vec4(position+vec3(sin(clock+position.z),cos(clock*.8+position.x),0.),1.);
-      gl_Position=projectionMatrix*p;gl_PointSize=clamp(510./-p.z,2.,23.);k=.48+.47*sin(clock*2.+position.y*41.);}`,
+      gl_Position=projectionMatrix*p;gl_PointSize=scale*clamp(510./-p.z,2.,23.);k=.48+.47*sin(clock*2.+position.y*41.);}`,
     fragmentShader:`varying float k;void main(){vec2 p=abs(gl_PointCoord-.5);
       gl_FragColor=vec4(.98,.71,.49,k*(1.-smoothstep(0.,.47,length(p)+min(p.x,p.y)*2.)));}`,
-  })))
+  }))
+  stars.onBeforeRender=renderer=>{
+    stars.material.uniforms.scale.value=Math.min(1,renderer.domElement.height/1080)
+  }
+  w.scenery.add(stars)
   return (camera:T.Camera,cut:number,density:number,on:boolean)=>{
     dome.position.copy(camera.position)
     const t=w.clock.value%6.4

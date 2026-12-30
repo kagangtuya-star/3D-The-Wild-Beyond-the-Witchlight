@@ -6,13 +6,13 @@ import back from 'lucide-static/icons/arrow-left.svg?raw'
 import { points } from './world/landmarks'
 import type { Point, Shot } from './scene'
 
-interface Place {id:string;chapter:number;zh:string;en:string;alias?:string}
+interface Place {id:string;chapter:number;zh:string;en:string;alias?:string;sheet?:string;scene?:string;encounter?:boolean}
 declare const __PLACES__: Place[]
 export const places=__PLACES__
 export const hitherSites=new Set(['downfall','queens-way','tower','telemy','tollway','inn','well','battlefield'])
 export const forestSites=new Set(['loomlurch','ring','oak','pool','nib','grandfather'])
 export const yonSites=new Set(['motherhorn','henge','mine','beacons'])
-export const encounters=new Set(['river','camp','mushrooms','chasm'])
+export const encounters=new Set(places.filter(p=>p.encounter).map(p=>p.id))
 const chapters=['prismeer','carnival','hither','thither','yon','palace']
 export type Region='hither'|'thither'|'yon'
 export function isRegion(id:string):id is Region{
@@ -23,7 +23,8 @@ function parentOf(p:Place){
 }
 export function anchor(id:string){
   const place=places.find(p=>p.id===id)
-  return place && points[id] ? id : chapters[place?.chapter??0]
+  const key=place?.scene??id
+  return place && points[key] ? key : chapters[place?.chapter??0]
 }
 export function focusShot(id:string):Shot{
   const key=anchor(id), target=points[key]
@@ -38,9 +39,9 @@ export function atlas(go:(id:string)=>void) {
     <button title="返回全境">${globe}</button><button hidden>${back}</button></div>
     <details id="district" hidden><summary></summary><div></div></details>
     <div class="directory" hidden>
-      <div class="search"><input type="search" placeholder="搜索地点" aria-label="搜索地点">
+      <div class="search"><input type="search" placeholder="地点或图号" aria-label="搜索地点">
         <button title="只看收藏" aria-pressed="false">${star}</button><button title="关闭目录">${close}</button>
-      </div><div class="places"></div>
+      </div><div class="catalogues"><button aria-pressed="true">全部地点</button><button aria-pressed="false">社区地图 · ${places.filter(p=>p.sheet).length}</button></div><div class="places"></div>
     </div>`
   document.body.append(panel)
   const [open,home,up,filter,dismiss]=panel.querySelectorAll('button')
@@ -50,6 +51,15 @@ export function atlas(go:(id:string)=>void) {
   const menu=panel.querySelector<HTMLElement>('.directory')!
   const list=panel.querySelector<HTMLElement>('.places')!
   const query=panel.querySelector('input')!
+  const [all,maps]=panel.querySelectorAll<HTMLButtonElement>('.catalogues button')
+  function catalogue(sheets:boolean){
+    all.ariaPressed=String(!sheets)
+    maps.ariaPressed=String(sheets)
+    populate()
+    list.scrollTop=0
+  }
+  all.onclick=()=>catalogue(false)
+  maps.onclick=()=>catalogue(true)
   const saved=new Set<string>()
   try{
     for(const id of JSON.parse(localStorage.getItem('witchlight-stars')??'[]')) saved.add(id)
@@ -60,8 +70,7 @@ export function atlas(go:(id:string)=>void) {
     if(show){
       query.value=''
       filter.ariaPressed='false'
-      populate()
-      list.scrollTop=0
+      catalogue(false)
       if(!matchMedia('(pointer:coarse)').matches) query.focus()
     }
   }
@@ -71,19 +80,24 @@ export function atlas(go:(id:string)=>void) {
   function populate(){
     list.replaceChildren()
     const term=query.value.toLowerCase().replace(/[’']/g,'').trim()
+    const sheets=maps.ariaPressed==='true'
     for(let i=1;i<=5;i++){
       const group=document.createElement('details')
-      group.open=!!term||filter.ariaPressed==='true'||chapter===i
+      group.open=sheets||!!term||filter.ariaPressed==='true'||chapter===i
       const heading=document.createElement('summary')
       heading.textContent=`${i} · ${places.find(p=>p.id===chapters[i])!.zh}`
       group.append(heading)
-      for(const p of places.filter(p=>p.chapter===i)){
+      const rows=places.filter(p=>p.chapter===i&&(!sheets||p.sheet))
+      if(sheets) rows.sort((a,b)=>a.sheet!.localeCompare(b.sheet!))
+      for(const p of rows){
         if(filter.ariaPressed==='true'&&!saved.has(p.id)) continue
-        if(![p.zh,p.en,p.alias??''].join(' ').toLowerCase().replace(/[’']/g,'').includes(term)) continue
+        if(![p.zh,p.en,p.alias,p.sheet].join(' ').toLowerCase().replace(/[’']/g,'').includes(term)) continue
         const row=document.createElement('div')
         const place=document.createElement('button'),fav=document.createElement('button')
         const type=encounters.has(p.id)?'遭遇沙盘':isRegion(p.id)?'区域地图':p.id==='prismeer'?'全境':p.chapter===1&&p.id!=='carnival'?'园内设施':'立体沙盘'
-        place.innerHTML=`<span>${p.zh}<small>${p.en}</small></span><em>${type}</em>`
+        place.innerHTML=`<span>${p.zh}<small>${p.en}</small></span><em>${p.sheet??type}</em>`
+        place.dataset.site=p.id
+        if(p.sheet) place.dataset.sheet=p.sheet
         place.onclick=()=>{toggle(false);go(p.id)}
         fav.innerHTML=star
         fav.title=`收藏 · ${p.zh}`
@@ -126,7 +140,7 @@ export function atlas(go:(id:string)=>void) {
       button.dataset.site=p.id
       button.title=p.en
       button.textContent=p.zh
-      if(encounters.has(p.id)) button.append(Object.assign(document.createElement('em'),{textContent:'遭遇'}))
+      if(p.sheet) button.append(Object.assign(document.createElement('em'),{textContent:p.sheet}))
       button.onclick=()=>go(p.id)
       sites.append(button)
     }
