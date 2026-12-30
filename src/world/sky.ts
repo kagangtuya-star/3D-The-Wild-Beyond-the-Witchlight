@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { random } from '../scene'
 
-const cloud=`
+export const cloud=`
 float hash(vec2 p){
   vec3 q=fract(p.xyx*vec3(.1031,.103,.0973));
   q+=dot(q,q.yzx+33.33);

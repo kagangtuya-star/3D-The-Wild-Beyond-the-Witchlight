@@ -85,8 +85,10 @@ def scan_maps():
         if ten_foot_sheet or file.name.startswith(("049-map-2.4-", "050-map-2.4-")):
             grid = [42, 57]
         maps[path] = dict(pixels=[w, h], grid=grid)
-        if ten_foot_sheet:
+        if ten_foot_sheet or file.name == "free_Yon_Motherhorn(42x57).jpg":
             maps[path]["feetPerCell"] = 10
+        elif re.search(r"Motherhorn\(84x114\)|Fey_Beacons_\(90x90\)|Brigganock_Mine_\(30x40\)", file.name):
+            maps[path]["feetPerCell"] = 5
         elif file.name == "free_Hither_Downfall(84x76).jpg" or re.search("bavlornas|loomlurch", file.name, re.I):
             maps[path]["feetPerCell"] = 5
         if grid:

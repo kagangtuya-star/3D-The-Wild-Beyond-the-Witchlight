@@ -3,6 +3,23 @@ import sys
 from pathlib import Path
 from PIL import Image
 
+if 'm3d' in sys.argv or 'm3e' in sys.argv or 'm4' in sys.argv:
+    import json
+    stage = sys.argv[2]
+    root = next(Path("artifacts/screenshots").glob(stage+"-*"))
+    names = sys.argv[3:] or list(json.loads((root / "report.json").read_text())["readings"])
+    for j in range(0, len(names), 6):
+        sheet = Image.new("RGB", (1680, 1419), "#112331")
+        for i, name in enumerate(names[j:j+6]):
+            with Image.open(root / f"{name}.jpg") as im:
+                im.thumbnail((840, 473))
+                sheet.paste(im, (840 * (i % 2), 473 * (i // 2)))
+        out = Path("artifacts/review") / f"{stage}-{int(sys.argv[1])}-{j//6}.jpg"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        sheet.save(out, quality=92)
+        print(out, names[j:j+6])
+    sys.exit()
+
 world = "m2" in sys.argv
 if any(key in sys.argv for key in ("m3a","m3b","m3c")):
     import json

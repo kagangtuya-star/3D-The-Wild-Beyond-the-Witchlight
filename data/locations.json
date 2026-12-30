@@ -699,7 +699,7 @@
       "maps": [
         "maps/more-others-Maps/Maps JPG Grid 100ppi/4-12 Yon Lockbury Henge 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "beacons",
@@ -712,7 +712,7 @@
         "maps/Free_Yon/free_Yon_Fey_Beacons_(90x90).jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/4-13 Yon Fey Beacons 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "mine",
@@ -727,7 +727,7 @@
         "maps/more-others-Maps/Maps JPG Grid 100ppi/4-15 Yon Rivenwish Chasm 20x16.jpg",
         "maps/more-others-Maps/Maps JPG Grid 100ppi/4-16 Yon Obuds Grotto 20x16.jpg"
       ],
-      "status": "indexed"
+      "status": "verified"
     },
     {
       "id": "motherhorn",
@@ -742,7 +742,7 @@
         "maps/巫光之外的荒野：模组地图/081-map-4.2-motherhorn.jpg",
         "maps/巫光之外的荒野：模组地图/082-map-4.2-motherhorn-player.jpg"
       ],
-      "status": "indexed",
+      "status": "verified",
       "alias": "母角剧场",
       "rooms": {
         "M1": {
@@ -1081,6 +1081,7 @@
         84,
         114
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         100.0,
         100.0
@@ -1095,6 +1096,7 @@
         84,
         114
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         75.0,
         75.0
@@ -1109,6 +1111,7 @@
         30,
         40
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         100.0,
         100.0
@@ -1151,6 +1154,7 @@
         90,
         90
       ],
+      "feetPerCell": 5,
       "pixelsPerCell": [
         100.0,
         100.0
@@ -1165,6 +1169,7 @@
         42,
         57
       ],
+      "feetPerCell": 10,
       "pixelsPerCell": [
         100.0,
         100.0
