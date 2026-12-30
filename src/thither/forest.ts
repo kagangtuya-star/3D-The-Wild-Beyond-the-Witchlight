@@ -29,13 +29,13 @@ export class Grove extends Site{
       this.path([pt(a,.19,0),pt(a+.21,.064,r*1.59*crown),pt(a-.13,.021,r*2.53*crown),pt(a,-.021,r*4.31*crown)],r*.61*crown,c,.61)
       this.path([pt(a,t-.14,0),pt(a+.36,t,r*1.32*crown),p,pt(a-.16,t+.21,r*3.61*crown)],r*.42*crown,c,.68)
       this.group=this.canopy
-      for(let j=0;j<6;j++){
-        const q=at(p[0],p[2],j*2.4,r*1.43*crown,p[1]+r*(this.rng()+.25))
+      for(let j=0;j<5;j++){
+        const q=at(p[0],p[2],j*2.4,r*(1.25+.45*this.rng())*crown,p[1]+r*(this.rng()*1.1+.2))
         const tint=this.pick(gold?[0xbf6a2f,0xffb432,0xe69323,0x956042]:leaf)
-        this.piece('stone',q,[r*2.24*crown,r*1.14*crown,r*2.01*crown],tint,[.17,a,.12])
-        for(let k=0;k<7;k++){
-          const b=k*2.4
-          this.piece('leaf',at(q[0],q[2],b,r*1.76*crown,q[1]-.47*r),[r*.35*crown,r*.74*crown,r*.21*crown],tint,[.71,b,.43],'grass')
+        this.piece('stone',q,[r*2.42*crown,r*1.22*crown,r*2.18*crown],tint,[.17,a+j*.4,.12])
+        for(let k=0;k<5;k++){
+          const b=k*2.4+j*.7
+          this.piece('leaf',at(q[0],q[2],b,r*1.82*crown,q[1]-.45*r),[r*.38*crown,r*.78*crown,r*.23*crown],tint,[.71,b,.43],'grass')
         }
       }
       this.group=parent
@@ -64,34 +64,48 @@ export function forest(w:Grove,id:string){
     return -.14+Math.min(1,Math.max(0,(d-5)/8))*(1.4+.63*cos(x*.37)+.51*sin(z*.51)+.44*sin((x+z)*.4))
   }
   w.ground=ground
-  const floor=[0x67823f,0x76943b,0x568344,0x74994b,0x638347]
-  w.profile(64,136,(i,j)=>{
-    const a=i*tau/136,d=r*(1-j/64),x=d*sin(a),z=d*cos(a)
+  const meadow=new T.Color(big?0x4b7444:0x668e42), mossTint=new T.Color(big?0x355c47:0x4b7f48)
+  const goldPatch=new T.Color(big?0x808c3e:0x8fa844), dirt=new T.Color(0x9d7a4a), creekBed=new T.Color(0x706256)
+  const ringGlow=new T.Color(0x5d894b)
+  w.surface(48,96,(i,j)=>{
+    const a=i*tau/96,d=r*(1-j/48),x=d*sin(a),z=d*cos(a)
     return [x,ground(x,z),z]
-  },(i,j)=>{
-    const a=i*tau/136,d=r*(1-j/64),x=d*sin(a),z=d*cos(a)
-    if(big&&Math.abs(z-62+x*.34)<8) return w.pick([0x716354,0x938377,0x645450])
-    if(big&&x>6&&x<25&&z>4&&z<43) return w.pick([0x9b7847,0xb28d50,0x996536])
-    if(big) return w.pick([0x365748,0x576638,0x677037,0x476c46,0x517753])
-    if(id==='ring'&&d<4.05) return w.pick([0x506338,0x6a7232,0x4c7346])
-    if(!lake&&d<6.3) return w.pick([0x9b9148,0x7c9543,0x87a04c])
-    return w.pick(floor)
+  },(x,_y,z)=>{
+    const d=Math.hypot(x,z)
+    const n=.5+.26*sin(x*.19+cos(z*.23))+.16*cos(z*.31-x*.17)+.08*sin((x+z)*.55)
+    const c=mossTint.clone().lerp(meadow,T.MathUtils.clamp(n,0,1))
+    c.lerp(goldPatch,T.MathUtils.clamp(sin(x*.11-z*.13)*.5+.25,0,.55))
+    if(big){
+      const streamBlend=Math.exp(-(((z-62+x*.34+sin(x*.26)*2.7)/6.2)**2))
+      c.lerp(creekBed,T.MathUtils.clamp(streamBlend*.92,0,1))
+      const marketBlend=T.MathUtils.smoothstep(x,4,10)*(1-T.MathUtils.smoothstep(x,22,28))*
+        T.MathUtils.smoothstep(z,1,7)*(1-T.MathUtils.smoothstep(z,38,46))
+      c.lerp(dirt,marketBlend*.85)
+    }else if(id==='ring'){
+      const inside=1-T.MathUtils.smoothstep(d,2.4,4.2)
+      c.lerp(ringGlow,inside*.65)
+    }else if(!lake){
+      const clearing=1-T.MathUtils.smoothstep(d,2.8,7.2)
+      c.lerp(goldPatch,clearing*.48)
+    }
+    return c
   })
-  w.profile(4,136,(i,j)=>{
-    const a=i*tau/136,d=r*(1-j*.012)
+  w.profile(4,96,(i,j)=>{
+    const a=i*tau/96,d=r*(1-j*.012)
     return at(0,0,a,d,j===0?ground(d*sin(a),d*cos(a)):[0,-7.1,-7.4,-8.6,-8.9][j])
   },(_,j)=>[0x463039,brass,0x253036,0x172732][j])
   w.piece('disk',[0,-9,0],[.954*r,.24,.954*r],bark)
   w.group=w.trunks
-  for(let i=0;i<(big||lake?52:24);i++){
-    const a=i*2.399,d=lake?85+w.rng()*19:big?74+w.rng()*23:15+w.rng()*13
+  for(let i=0;i<(big?38:lake?40:20);i++){
+    const a=i*2.399,d=lake?92+w.rng()*14:big?74+w.rng()*23:15+w.rng()*13
     const x=d*sin(a),z=d*cos(a)
     if(big?(x>20&&Math.abs(z)<69||Math.abs(x)<18):(z>0&&Math.abs(x)<d*.66)) continue
-    w.tree(x,z,ground(x,z)-.11,(big||lake?22:12)+w.rng()*14,(big||lake?2:1)+w.rng()*.94)
+    const baseY=lake?Math.max(2.6,ground(x,z)):ground(x,z)
+    w.tree(x,z,baseY-.35,(big||lake?22:12)+w.rng()*14,(big||lake?2:1)+w.rng()*.94)
   }
   w.group=w.root
   if(lake) return
-  for(let i=0;i<1400;i++){
+  for(let i=0;i<(big?900:1100);i++){
     const a=i*2.399,d=(big?7:2.6)+w.rng()*r*.81
     const x=d*sin(a),z=d*cos(a),y=ground(x,z)
     if(big&&(Math.abs(x)<9||x>9&&x<22&&z>4&&z<35)) continue
@@ -167,17 +181,20 @@ export function sunbeams(scene:T.Scene,w:Pick<Grove,'rng'|'clock'>,size:number,l
     fragmentShader:`varying vec2 coord;uniform float clock;
       void main(){
         float u=coord.x*2.-1.,v=coord.y;
-        float s=pow(max(1.-abs(u),0.),2.)*(.72+.22*sin(u*18.+clock*.21)+.11*sin(u*49.));
-        gl_FragColor=vec4(1.,.86,.46,s*.31*smoothstep(.0,.22,v)*(1.-smoothstep(.56,1.,v)));
+        float core=pow(max(1.-u*u,0.),2.6);
+        float wisp=.78+.14*sin(u*8.+clock*.19)+.08*sin(u*17.-clock*.13);
+        float fade=smoothstep(0.,.28,v)*(1.-smoothstep(.48,1.,v));
+        vec3 col=mix(vec3(1.,.91,.58),vec3(.88,.98,.76),v*.42);
+        gl_FragColor=vec4(col,core*wisp*fade*.17);
       }`,
   })
   const plane=new T.PlaneGeometry(1,1)
   const rays=new T.Group()
-  for(let j=0;j<16;j++){
+  for(let j=0;j<12;j++){
     const ray=new T.Mesh(plane,shafts)
-    ray.scale.set(3+w.rng()*6,large?44:27,1)
-    ray.rotation.z=.51
-    ray.position.set((w.rng()-.5)*size*.95-6,large?15:9,(w.rng()-.59)*size*1.11)
+    ray.scale.set(6.5+w.rng()*8.5,large?48:30,1)
+    ray.rotation.set(0,(w.rng()-.5)*.45,.42+(w.rng()-.5)*.14)
+    ray.position.set((w.rng()-.5)*size*.88-6,large?16:10,(w.rng()-.56)*size*.95)
     rays.add(ray)
   }
   scene.add(rays)

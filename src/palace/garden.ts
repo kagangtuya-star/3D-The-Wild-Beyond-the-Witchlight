@@ -7,11 +7,12 @@ const greens=[0x366643,0x368358,0x86b742,0x69a44b,0x387952]
 const flowers=[0xfd4a74,0xe6285c,0xffbc47,0xfff4bb,0xbf8aea,0xff8ca5]
 
 export function vine(w:Mason,path:Point[],size:number){
-  w.path(path,size,0x447a2e,.982)
+  w.path(path,size*.82,0x3f7834,.982)
   path.forEach(([x,y,z],i)=>{
     const a=i*2.38
-    w.piece('leaf',at(x,z,a,size*1.93,y+.24),[size,size*2.86,size*.37],w.pick(greens),[1.21,a,.29])
-    if(i%3===0) w.piece('stone',[x,y+size,z],[size*.64,size*.81,size*.63],w.pick(flowers))
+    w.piece('leaf',at(x,z,a,size*1.18,y+.18),[size*.68,size*1.65,size*.34],w.pick(greens),[1.05,a,.28])
+    if(i%2===0) w.piece('stone',at(x,z,a+1.4,size*.92,y+.12),[size*.58,size*.52,size*.58],w.pick(greens))
+    if(i%3===0) w.piece('round',at(x,z,a+.7,size*.95,y+size*.55),[size*.52,size*.48,size*.52],w.pick(flowers))
   })
 }
 function bed(w:Mason,x:number,z:number,r:number,c:number){
@@ -57,10 +58,11 @@ export function garden(w:Mason){
   w.deck.ground.push(onLawn,(x,z)=>Math.abs(x)<4.1&&z>79&&z<103,(x,z)=>hypot(x+36,z-70)<9||hypot(x-41,z-46)<9)
   const east=(x:number,z:number)=>z>20&&z<42&&Math.abs(x-34-(z-20)*.311)<1.46
   w.deck.ground.push(east,(x,z)=>Math.abs(x)<32&&z>21.5&&z<30.5)
-  w.profile(28,112,(i,j)=>{
-    const a=i*tau/112,r=j<2?.82+j*.18:(28-j)/26
-    return [40*sin(a)*r,j===0?-24:j===1?lawn-.7:lawn+.031*sin(i+j),46+37*cos(a)*r]
-  },(_,j)=>j<2?ink:w.pick([0x659449,0x619d55,0x669950]))
+  w.profile(24,84,(i,j)=>{
+    const a=i*tau/84,r=j<3?[.68,.88,1.02][j]:(24-j)/21
+    const y=j===0?-22:j===1?-12:j===2?lawn-.7:lawn+.031*sin(i+j)
+    return [40*sin(a)*r*(1+(j<2?.05*sin(7*a):0)),y,46+37*cos(a)*r*(1+(j<2?.05*cos(6*a):0))]
+  },(_,j)=>j===0?0x7b698a:j===1?0x9f8ba8:j===2?0xd9c2cc:w.pick([0x659449,0x619d55,0x669950]))
   for(let j=0;j<104;j++){
     const a=j*tau/104,x=40*sin(a),z=46+37*cos(a)
     if(z<22||Math.abs(x)<4.35||hypot(x+36,z-70)<9||hypot(x-41,z-46)<9) continue
@@ -73,6 +75,18 @@ export function garden(w:Mason){
     w.group=w.deck.base
   }
   w.box([0,lawn-.54,92],[8.81,1.07,22],ivory,0,'paint')
+  for(const z of [87,94,101]){
+    for(const s of [-1,1]){
+      w.box([s*3.7,lawn-7.5,z],[1.2,13.5,1.4],0xd8c3ce,0,'paint')
+      w.box([s*3.7,lawn-1.2,z],[1.5,.45,1.7],brass,0,'paint')
+    }
+    w.box([0,lawn-1.4,z],[8.2,.7,1.2],0xcbb6c8,0,'paint')
+  }
+  for(let i=0;i<18;i++){
+    const a=i*tau/18,x=39*sin(a),z=46+36*cos(a)
+    if(z<26) continue
+    w.piece('stone',[x,-13-w.rng()*5,z],[7+w.rng()*4,8+w.rng()*4,7+w.rng()*4],w.pick([0x9985a4,0xb49db8,0x857396]))
+  }
   for(const s of [-1,1]){
     const x=s<0?-36:41,z=s<0?70:46
     w.piece('log',[x,-14,z],[9.23,16.3,9.23],0x947492,[Math.PI,0,0])

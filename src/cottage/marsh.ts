@@ -55,8 +55,8 @@ export function marsh(w:Workshop, town=false) {
   const base=w.layer()
   const scale=town?2.2:1
   base.scale.set(scale,1,scale)
-  for(const [y,h,r,c] of [[-1.47,1.8,26,0x314045],[-2.34,.2,26.1,0xc38747],[-2.66,.48,25.6,0x203443]]) {
-    const band=new T.Mesh(new T.CylinderGeometry(r,r-.18,h,128),new T.MeshLambertMaterial({color:c}))
+  if(!town) for(const [y,h,r,c] of [[-1.47,1.8,25.9,0x2a3b42],[-2.34,.2,25.95,0x6b7c74],[-2.66,.48,25.5,0x1d313d]]) {
+    const band=new T.Mesh(new T.CylinderGeometry(r,r-.18,h,96),new T.MeshStandardMaterial({color:c,roughness:.85,metalness:.06}))
     band.position.y=y
     base.add(band)
   }
@@ -155,8 +155,8 @@ export function atmosphere(scene:T.Scene, renderer:T.WebGLRenderer, w:Workshop,b
       gl_FragColor=vec4(c,1.);
     }`,
   }))
-  const water=new T.Mesh(new T.CircleGeometry(26.04*cell,128).rotateX(-Math.PI/2),new T.ShaderMaterial({
-    uniforms,vertexShader,side:T.DoubleSide,
+  const water=new T.Mesh(new T.CircleGeometry(26.04*cell,112).rotateX(-Math.PI/2),new T.ShaderMaterial({
+    uniforms,vertexShader,side:T.DoubleSide,transparent:true,
     fragmentShader:`varying vec3 wp; uniform mat4 project; uniform sampler2D reflection; uniform float clock,dusk,extent;
     ${noise}
     void main(){
@@ -164,7 +164,8 @@ export function atmosphere(scene:T.Scene, renderer:T.WebGLRenderer, w:Workshop,b
       float t=clock*.37;
       float n=noise(p*.32+t*.25);
       float ripple=noise(p*vec2(.58,3.4)+n*2.+vec2(t,-t));
-      float shoal=smoothstep(19.,32.,length(p)/extent+n*6.-wp.y*2.);
+      float rad=length(p)/extent;
+      float shoal=smoothstep(19.,32.,rad+n*6.-wp.y*2.);
       vec3 base=mix(vec3(.052,.21,.27),vec3(.18,.55,.48),n+.34*shoal);
       vec4 clip=project*vec4(wp,1.);
       vec2 uv=clip.xy/clip.w*.5+.5+vec2(.006,.02)*(ripple-.5)+.008*(n-.5);
@@ -174,19 +175,25 @@ export function atmosphere(scene:T.Scene, renderer:T.WebGLRenderer, w:Workshop,b
       c+=vec3(.12,.047,.015)*smoothstep(.58,.8,r.r)*dusk;
       c+=vec3(.55,.78,.65)*smoothstep(.79,.98,ripple)*(.23+.63*shoal);
       c+=vec3(.15,.14,.048)*smoothstep(.48,.91,n)*shoal;
-      gl_FragColor=vec4(c,1.);
+      vec3 mistEdge=mix(vec3(.56,.75,.76),vec3(.67,.65,.70),dusk*.55);
+      float rimFade=smoothstep(32.5,39.2,rad+n*2.4);
+      c=mix(c,mistEdge,rimFade*.78);
+      float edgeAlpha=1.-smoothstep(36.8,39.6,rad+n*1.2)*(extent>1.5?.88:0.);
+      gl_FragColor=vec4(c,edgeAlpha);
     }`,
   }))
   scene.add(sky,water)
-  const mist=new T.Mesh(new T.PlaneGeometry(76,76).rotateX(-Math.PI/2),new T.ShaderMaterial({
+  const mist=new T.Mesh(new T.PlaneGeometry(98,98).rotateX(-Math.PI/2),new T.ShaderMaterial({
     uniforms,vertexShader,transparent:true,depthWrite:false,
     fragmentShader:`varying vec3 wp; uniform float clock,extent; ${noise}
       void main(){
-        vec2 p=wp.xz*.124;
+        vec2 p=wp.xz*.11;
         float n=noise(p+clock*.032)*.62+noise(p*2.7-clock*.054)*.38;
-        float edge=1.-smoothstep(31.,38.,length(wp.xz)/extent);
-        float wisps=smoothstep(.29,.76,n)*edge*.27;
-        gl_FragColor=vec4(.65,.85,.85,wisps);
+        float rad=length(wp.xz)/extent;
+        float outer=1.-smoothstep(34.,48.,rad);
+        float collar=smoothstep(26.,37.,rad)*outer*.52;
+        float wisps=smoothstep(.27,.76,n)*outer*.26+collar*smoothstep(.22,.72,n);
+        gl_FragColor=vec4(.68,.84,.85,wisps);
       }`,
   }))
   scene.add(mist)

@@ -37,6 +37,9 @@ function tower(w:Grove,z:number,k:number){
         w.piece('ring',face(a,r+.44,y+1.39),[.62,2,.62],brass,[PI/2,a,0])
         w.box(face(a,r+.49,y+1.39),[.09,1.11,.09],bark,a)
         w.box(face(a,r+.49,y+1.39),[1.11,.09,.09],bark,a)
+        // Carved timber sill & flowerbox under tower windows
+        w.box(face(a,r+.54,y+.72),[1.18,.22,.34],oak,a)
+        for(const s of [-.34,0,.34]) w.piece('round',face(a+s*.06,r+.58,y+.88),[.15,.14,.15],s===0?0xffc44d:plum)
       }
       if(f===0){
         w.group=w.upper[0]
@@ -129,7 +132,25 @@ function hall(w:Grove,z:number,r:number,len:number,marketSide=false){
       pts.push([(r+.21)*cos(a)+.18*sin(i+j*.76),2.49+3.45*sin(a)+.17*cos(i*2+j),d])
     }
     w.path(pts,r*.083,w.pick(rind))
-    if(i%2===0) for(let j=0;j<4;j++) w.piece('stone',pts[Math.floor(w.rng()*13)],[.61,.51,1.14],w.pick(leaf))
+    if(i%2===0) for(let j=0;j<5;j++){
+      const p=pts[Math.floor(w.rng()*13)]
+      w.piece('stone',p,[.82,.42,1.35],w.pick(leaf),[.08,i*.3,.12])
+      if(j%2===0) w.piece('leaf',[p[0],p[1]+.24,p[2]],[.18,.52,.14],w.pick(leaf),[.42,j*1.6,.22],'grass')
+    }
+    // Shelf-fungi & hanging moss vines along the lower eaves
+    if(i===3||i===25) for(let j=1;j<12;j+=2){
+      const p=pts[j],side=i<14?1:-1
+      w.piece('disk',[p[0]+side*.32,p[1]-.08,p[2]],[.52,.12,.44],j%4===1?0xe89c46:0xc96c4a,[0,0,-side*.18])
+      for(let m=0;m<3;m++) w.piece('leaf',[p[0]+side*.22,p[1]-.52-m*.36,p[2]+(m-1)*.18],[.12,.58,.1],w.pick(leaf),[.1,j,.15],'grass')
+      if(j%4===3) w.lamp([p[0]+side*.48,p[1]-.86,p[2]],.86)
+    }
+  }
+  // Crooked storybook brick/clay chimney with gentle smoke puffs on the workshop & kitchen roofs
+  if(marketSide||z<-35){
+    const cx=marketSide?-2.2:1.6,cz=z+(marketSide?3:-2),cy=5.65
+    w.beam([cx,cy,cz],[cx-.55,cy+2.6,cz+.2],.86,0x73403c)
+    w.box([cx-.55,cy+2.7,cz+.2],[1.06,.26,1.06],0x52313c,0,'paint')
+    for(let s=0;s<5;s++) w.piece('round',[cx-.6-s*.35,cy+3.3+s*.75,cz+.2+sin(s)*.25],[.45+s*.18,.38+s*.14,.45+s*.18],0xd8e4df)
   }
   w.group=w.root
 }
@@ -199,7 +220,10 @@ export function loom(w:Grove){
   w.path([[0,1,-60],[0,.41,-70],[-3,-.43,-81],[-4,-.92,-86]],5.38,oak,.73)
   for(const z of [-43,-28,-12,5]) for(const s of [-1,1]){
     if(z===5&&s<0) continue
-    w.path([[s*4,1.61,z],[s*10,.19,z+1.61],[s*12.4,1.82,z-3],[s*17,.14,z-6.57]],1.18,bark,.61)
+    w.path([[s*4,1.61,z],[s*10,.19,z+1.61],[s*12.4,1.82,z-3],[s*17,-1.7,z-6.57]],1.18,bark,.61)
+    const rx=s*17,rz=z-6.57,ry=w.ground(rx,rz)
+    w.piece('stone',[rx,ry+.15,rz],[2.2,.9,1.9],w.pick(leaf),[.1,z,.14])
+    for(let k=0;k<5;k++) w.piece('leaf',at(rx,rz,k*1.25,1.2,ry+.45),[.22,.72,.16],w.pick(leaf),[.42,k*1.25,.15],'grass')
   }
   w.group=w.roof
   w.path([[4,8.2,-28.5],[9,8.89,-35],[8,7.26,-43],[6.1,7.76,-54.81]],.82,bark,.73)

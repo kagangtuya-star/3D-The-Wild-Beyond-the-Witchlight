@@ -54,7 +54,7 @@ function mosaic(w:Mason,x:number,y:number,z:number,r:number,c:number){
 }
 function banquet(w:Mason){
   const room=w.layer()
-  w.through.push({group:room,level:2,also:3})
+  w.through.push({group:room,level:2,also:3,interiorOnly:true})
   w.box([30,-.062,-27],[14.91,.12,30.3],ivory,0,'paint')
   rug(w,30,0,-27,8,21,berry)
   w.box([30,.71,-27],[2.83,1.18,17.6],oak)
@@ -66,11 +66,24 @@ function banquet(w:Mason){
     w.piece('stone',[30+s,1.76,z],[.26,.2,.28],w.pick([berry,teal,oak]))
     if(s===1) w.lamp([30,1.55,z])
   }
-  w.group=w.deck.base
+  // Corner standing gilded braziers & north sideboard buffet
+  for(const s of [-1,1]) for(const d of [-1,1]){
+    w.piece('log',[30+s*5.2,1.1,-27+d*11.4],[.28,2.1,.28],brass)
+    w.piece('disk',[30+s*5.2,2.2,-27+d*11.4],[.56,.2,.56],brass)
+    w.piece('leaf',[30+s*5.2,2.55,-27+d*11.4],[.28,.55,.28],0xffb448,undefined,'light')
+  }
+  w.box([30,.64,-41.2],[7.4,1.22,1.4],oak)
+  w.box([30,1.3,-41.2],[7.6,.14,1.55],ivory,0,'paint')
+  for(let k=-2;k<=2;k++){
+    w.piece('log',[30+k*1.3,1.62,-41.2],[.18,.48,.18],brass)
+    if(k%2===0) w.piece('round',[30+k*1.3,1.52,-40.9],[.36,.22,.36],k===0?berry:teal)
+  }
+  w.group=w.deck.interior
   for(let j=0;j<6;j++){
     const z=-34.8+j*3.04
     desk(w,42,0,z,1.08)
     seat(w,43.61,0,z,1.57)
+    w.piece('log',[42,1.24,z],[.11,.36,.11],brass)
   }
 }
 export function lower(w:Mason){
@@ -143,6 +156,20 @@ export function lower(w:Mason){
   w.piece('stone',[31,2.19,-54],[1.68,2.26,1.61],ivory)
   w.piece('round',[31,4.36,-54],[1.31,1.26,1.24],ivory)
   w.piece('round',[-31,1.92,13],[1.51,1.64,2.26],glass)
+  // Enrich 1F reception rooms, side parlors & galleries (P11, P15, P16, P20, P28)
+  rug(w,-30,0,13,9.2,9.8,0x355c9e)
+  for(const s of [-1,1]){
+    w.box([-30+s*3.4,.52,18.2],[2.6,.74,1.1],berry,0,'paint')
+    w.lamp([-30+s*4.2,.1,8.5],1.25)
+  }
+  rug(w,29.5,0,10.5,8.4,7.6,teal)
+  desk(w,29.5,0,10.5,1.42)
+  for(let k=0;k<4;k++) seat(w,29.5+2.3*sin(k*1.57),0,10.5+2.3*cos(k*1.57),k*1.57)
+  rug(w,30.5,0,-54.8,8.5,10.2,0x6e3a6c)
+  for(const s of [-1,1]) w.lamp([30.5+s*3.4,.1,-58.5],1.35)
+  desk(w,-30.5,0,-22.8,1.36)
+  for(const s of [-1,1]) seat(w,-30.5+s*2.1,0,-22.8,s*1.57)
+  w.lamp([-30.5,1.1,-22.8],.95)
 }
 export function upper(w:Mason){
   for(let i=0;i<5;i++){
@@ -204,6 +231,28 @@ export function upper(w:Mason){
   for(let j=0;j<38;j++) w.piece('stone',[(w.rng()-.5)*6,h+w.rng()*6,-w.rng()*18],[.37,.24,.32],w.pick([oak,ivory,berry]),[j,j,.49])
   figure(w,0,12.19,-18.28,0x8a93b7)
   w.spiral(0,0,8.26,h,h*2,.83,3.24)
+  // Enrich 2F galleries, ballroom perimeter & parlors (P33, P36, P37, P38, P43, P44, P46)
+  rug(w,-19,h,-57.9,14.5,6.4,berry)
+  for(let k=-2;k<=2;k++){
+    w.box([-19+k*2.7,h+.52,-55.8],[1.9,.68,.95],ink,0,'paint')
+    w.lamp([-19+k*2.7,h+.1,-60.4],1.08)
+  }
+  rug(w,-17.5,h,-41,11.8,8.4,0x3a6494)
+  for(const s of [-1,1]){
+    w.box([-17.5+s*4.5,h+.55,-41],[1.1,.78,3.2],berry,0,'paint')
+    w.lamp([-17.5+s*4.6,h+.1,-45.2],1.18)
+  }
+  for(const sx of [10,36]) for(const sz of [-62,-46]){
+    w.piece('log',[sx,h+1.05,sz],[.28,2,.28],brass)
+    w.piece('disk',[sx,h+2.1,sz],[.55,.2,.55],brass)
+    w.piece('round',[sx,h+2.45,sz],[.28,.34,.28],0x8cf4ff,undefined,'light')
+  }
+  rug(w,29.5,h,7.7,9.8,5.2,0x763b64)
+  rug(w,30.5,h,16.8,7.8,5.6,teal)
+  desk(w,31,h,17,1.25)
+  rug(w,-31,h,12,8.4,10.2,0x49356e)
+  for(const s of [-1,1]) seat(w,-31+s*2.3,h,8,s*1.57)
+  rug(w,0,h,-33.5,11.2,3.4,berry)
 }
 export function crown(w:Mason){
   for(let i=2;i<=3;i++){
@@ -212,6 +261,7 @@ export function crown(w:Mason){
     w.hall(circle(0,0,h,36),h)
     w.build()
     w.mark(`P${47+i}`,0,0,23)
+    w.group=w.deck.interior
     mosaic(w,0,y,0,7.31,i===2?0x917291:ink)
     if(i===2){
       w.spiral(0,0,8.25,y,y+h,.93,3.38)
@@ -221,24 +271,26 @@ export function crown(w:Mason){
     }else{
       w.box([0,y+.66,0],[2.36,1.32,1.33],oak)
       for(const x of [-.89,0,.89]) w.box([x,y+.66,0],[.12,1.39,1.41],brass)
-      const sword=w.layer(w.deck.base)
+      const sword=w.layer(w.deck.interior)
       w.piece('leaf',[0,y+3.61,0],[.25,1.34,.084],glass,undefined,'light')
       w.box([0,y+4.93,0],[1.27,.14,.18],brass)
       w.piece('log',[0,y+5.33,0],[.098,.8,.098],berry)
       w.moving.push(t=>sword.rotation.y=t*.71)
-      w.group=w.deck.base
+      w.group=w.deck.interior
       for(let j=0;j<24;j++) w.piece('round',at(0,0,j*2.4,3+w.rng()*4,y+1+w.rng()*3),[.18,.18,.18],w.pick(jewels),undefined,'light')
       for(let j=0;j<8;j++){
         const a=j*tau/8
         w.piece('ring',[1.47*sin(a),y+1.93+1.47*cos(a),-8.64],[.54,1,.54],brass,[1.57,0,0])
       }
     }
+    w.group=w.deck.base
   }
   const y=24.384
   w.level('藤',y,shot([39,48,14],[35,y,0]),shot([35,1.65,6],[35,2,0]))
   w.hall(circle(35,0,h),h)
   w.build()
   w.mark('P51',35,0,24)
+  w.group=w.deck.interior
   for(const [x,z,a,b] of [[35,-5.2,.37,7.45],[35,3.21,.37,3.53],[35,8,.37,1.89],[40.36,0,6.77,.37]]){
     w.box([x,y+.61,z],[a,1.22,b],ivory,0,'paint')
     w.box([x,y+1.23,z],[a+.071,.15,b+.071],brass)
@@ -247,4 +299,5 @@ export function crown(w:Mason){
   for(let i=0;i<32;i++) w.piece('box',at(35,0,i*2.4,w.rng()*8,y+.39),[.81,.58,1.32],oak,[.32,i,.34],'wood')
   for(let i=0;i<3;i++) vine(w,Array.from({length:15},(_,k)=>at(35,0,i*2.09+k*.14,k*.55,y+.68)),.42)
   w.box([31,y+.71,4],[2.27,1.42,1.47],oak)
+  w.group=w.deck.base
 }

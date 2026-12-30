@@ -94,8 +94,9 @@ function lowerPlan(w:Mason){
     }
     w.beam([x,-.61,z],[s*10,h-.61,d*10],.89,brass)
   }
-  w.group=w.deck.base
+  w.group=w.deck.interior
   lower(w)
+  w.group=w.deck.base
 }
 function upperPlan(w:Mason){
   w.level('2F',h,shot([0,158,1],[0,h,-20]),shot([0,1.65,-57],[0,2,-34]))
@@ -122,7 +123,9 @@ function upperPlan(w:Mason){
     ['40d',-24,-24,16],['40e',-34,-41,18],['41',-29,-48,12],['42',-34,-58,16],['43',-19,-58,21],
     ['44',-18,-41,20],['45',0,-54,42],['46',0,-33,15],['47',0,0,23],
   ] as const) w.mark('P'+code,x,z,r)
+  w.group=w.deck.interior
   upper(w)
+  w.group=w.deck.base
 }
 function exterior(w:Mason){
   w.group=w.roof
@@ -224,24 +227,27 @@ function atmosphere(scene:T.Scene,w:Mason){
       gl_FragColor=vec4(mix(c,vec3(1.,.9,.9),smoothstep(.21,.89,n)*.8),1.);}`,
   }))
   scene.add(dome,sun,sky,rim)
-  for(const b of [-12,-21]){
-    const bank=new T.Mesh(new T.PlaneGeometry(380,380).rotateX(-Math.PI/2),new T.ShaderMaterial({
+  for(const b of [-9,-16,-24]){
+    const bank=new T.Mesh(new T.PlaneGeometry(390,390).rotateX(-Math.PI/2),new T.ShaderMaterial({
       side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{clock:w.clock},
       vertexShader:`varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
       fragmentShader:`varying vec2 p;uniform float clock;${cloud}
-      void main(){float n=silk(p*.043+clock*.009),r=length(p);
-        gl_FragColor=vec4(mix(vec3(.71,.58,.87),vec3(1.,.91,.87),n),smoothstep(.2,.74,n)*(1.-smoothstep(96.,185.,r)));}`,
+      void main(){float n=silk(p*.038+clock*.009),f=silk(p*.075-n+clock*.006),r=length(p);
+        float alpha=smoothstep(.16,.72,n*.65+f*.35)*(1.-smoothstep(92.,188.,r));
+        gl_FragColor=vec4(mix(vec3(.74,.61,.89),vec3(1.,.92,.88),n),alpha*.88);}`,
     }))
-    bank.position.set(b+12,b,0)
+    bank.position.set(b+12,b,8)
     w.scenery.add(bank)
   }
   const vortex=new T.Mesh(new T.PlaneGeometry(42,52).rotateX(-Math.PI/2),new T.ShaderMaterial({
-    uniforms:{clock:w.clock},side:T.DoubleSide,
+    uniforms:{clock:w.clock},side:T.DoubleSide,transparent:true,depthWrite:false,
     vertexShader:`varying vec2 p;void main(){p=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`uniform float clock;varying vec2 p;${cloud}
-      void main(){float r=length(p),a=clock*.36+r*12.;
+      void main(){float r=length(p*vec2(1.06,1.02)),a=clock*.36+r*12.;
       float n=silk(mat2(cos(a),sin(a),-sin(a),cos(a))*p*8.+2.);
-      gl_FragColor=vec4(mix(vec3(.068,.062,.21),vec3(.54,.68,.98),smoothstep(.18,.84,n)),1.);}`,
+      float edge=1.-smoothstep(.41,.5,max(abs(p.x),abs(p.y)));
+      vec3 col=mix(vec3(.068,.062,.21),vec3(.54,.68,.98),smoothstep(.18,.84,n));
+      gl_FragColor=vec4(col,edge);}`,
   }))
   vortex.position.set(0,-6,-6)
   scene.add(vortex)

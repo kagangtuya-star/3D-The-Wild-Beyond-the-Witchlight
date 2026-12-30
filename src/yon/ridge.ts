@@ -6,15 +6,17 @@ import { cloud } from '../world/sky'
 export const night=0x302441,ice=0xa5c4ee,gold=0xffbd54,red=0xc42c47
 const strata=[0x504972,0x373559,0x635481,0x544778,0x424068,0x72658b]
 export function peak(w:Mason,x:number,z:number,y:number,r:number,h:number,top=.06,lean=.34){
-  const n=17,phi=w.rng()*tau
+  const n=14,phi=w.rng()*tau
   const seams=Array.from({length:n},()=>w.pick(strata))
-  const radii=seams.map(()=>.79+.34*w.rng())
+  const radii=seams.map((_,i)=>(.72+.38*w.rng())*(1+.16*sin(3*i+phi)))
+  const shoulder=.42+.22*w.rng()
   const point=(i:number,j:number):Point=>{
-    const t=j/10,a=i*tau/n+phi+.22*t
-    const d=r*radii[i]*(top+(1-top)*(1-t)**.84)*(1+.11*sin(31*t+phi)+.05*cos(7*i+j*1.3))
-    return at(x+lean*r*t*t,z+.22*r*sin(5*t+phi)*(1-t),a,d,y+h*(t+.027*sin(a*3+j)*sin(t*Math.PI)))
+    const t=j/10,a=i*tau/n+phi+.26*t
+    const ledge=t<shoulder?1-.38*(t/shoulder)**.9:(1-.38)*(1-(t-shoulder)/(1-shoulder))**.92
+    const d=r*radii[i]*(top+(1-top)*ledge)*(1+.09*sin(24*t+phi)+.06*cos(5*i+j*1.4))
+    return at(x+lean*r*t*t,z+.24*r*sin(4.5*t+phi)*(1-t),a,d,y+h*(t+.032*sin(a*3+j)*sin(t*Math.PI)))
   }
-  w.profile(11,n,(i,j)=>j===11?[x+lean*r,y+h,z]:point(i,j),(i,j)=>j===10?0x8f84a1:j===8&&i%3===1?0x918bb0:seams[i])
+  w.profile(11,n,(i,j)=>j===11?[x+lean*r,y+h,z]:point(i,j),(i,j)=>j>=9?0x9c92b6:j>=7&&i%2===0?0x7d74a1:j<2?0x352e54:seams[i])
 }
 export function needle(w:Mason,x:number,z:number,y:number,sun:boolean){
   const p:Point=[x,y+7.62,z]
@@ -77,21 +79,39 @@ export function storm(scene:T.Scene,w:Mason){
     }
   }
   const sparks:number[]=[]
-  for(let i=0;i<1800;i++) sparks.push((w.rng()-.5)*r*3,w.rng()**2*r*.86,(w.rng()-.5)*r*3)
+  for(let i=0;i<900;i++){
+    const a=w.rng()*tau,d=r*(.55+w.rng()*1.75)
+    sparks.push(d*sin(a),r*(.08+w.rng()**1.7*.82),d*cos(a))
+  }
   const dust=new T.BufferGeometry()
   dust.setAttribute('position',new T.Float32BufferAttribute(sparks,3))
   const stars=new T.Points(dust,new T.ShaderMaterial({
     transparent:true,depthWrite:false,uniforms:{clock:w.clock,scale:{value:1}},blending:T.AdditiveBlending,
     vertexShader:`uniform float clock,scale;varying float k;void main(){
-      vec4 p=modelViewMatrix*vec4(position+vec3(sin(clock+position.z),cos(clock*.8+position.x),0.),1.);
-      gl_Position=projectionMatrix*p;gl_PointSize=scale*clamp(510./-p.z,2.,23.);k=.48+.47*sin(clock*2.+position.y*41.);}`,
+      vec4 p=modelViewMatrix*vec4(position+vec3(sin(clock*.6+position.z),cos(clock*.5+position.x),0.),1.);
+      gl_Position=projectionMatrix*p;gl_PointSize=scale*clamp(290./-p.z,1.5,11.);k=.42+.45*sin(clock*1.8+position.y*31.);}`,
     fragmentShader:`varying float k;void main(){vec2 p=abs(gl_PointCoord-.5);
-      gl_FragColor=vec4(.98,.71,.49,k*(1.-smoothstep(0.,.47,length(p)+min(p.x,p.y)*2.)));}`,
+      gl_FragColor=vec4(1.,.82,.56,k*.58*(1.-smoothstep(0.,.45,length(p)+min(p.x,p.y)*2.4)));}`,
   }))
   stars.onBeforeRender=renderer=>{
     stars.material.uniforms.scale.value=Math.min(1,renderer.domElement.height/1080)
   }
   w.scenery.add(stars)
+  const cloudSea=new T.Mesh(new T.PlaneGeometry(r*7.5,r*7.5).rotateX(-Math.PI/2),new T.ShaderMaterial({
+    side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{clock:w.clock,flash},
+    vertexShader:`varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 p;uniform float clock,flash;${cloud}
+    void main(){
+      vec2 q=p/${(r*.42).toFixed(1)};
+      float n=silk(q+vec2(clock*.014,-clock*.009));
+      float f=silk(q*2.1-n+vec2(-clock*.01,clock*.016));
+      float mask=smoothstep(.26,.78,n*.6+f*.4)*(1.-smoothstep(${(r*1.8).toFixed(1)},${(r*3.5).toFixed(1)},length(p)));
+      vec3 col=mix(vec3(.24,.2,.46),vec3(.68,.58,.88),f)+flash*.22;
+      gl_FragColor=vec4(col,mask*.62);
+    }`,
+  }))
+  cloudSea.position.y=-r*.32
+  w.scenery.add(cloudSea)
   return (camera:T.Camera,cut:number,density:number,on:boolean)=>{
     dome.position.copy(camera.position)
     const t=w.clock.value%6.4

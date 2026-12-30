@@ -15,10 +15,17 @@ function flames(w:Mason,x:number,y:number,z:number,s:number){
   w.group=parent
 }
 function plateau(w:Mason,r:number){
-  w.profile(17,80,(i,j)=>{
-    const a=i*tau/80
-    return at(0,0,a+j*.033,(j<3?[.46,.91,1][j]:(17-j)*.064)*r*(1+.058*sin(9*a)),j<3?[-28,-11,-1][j]:.043*sin(i*4+j))
-  },(_,j)=>w.pick(j<2?w.colors:[0x64597c,0x625e81,0x65597a,0x706586]))
+  const slateA=new T.Color(0x5a5075),slateB=new T.Color(0x74698e),cliff=new T.Color(0x3e375c)
+  w.surface(18,72,(i,j)=>{
+    const a=i*tau/72
+    const rad=(j<3?[.46,.91,1][j]:(18-j)/15)*r*(1+.055*sin(9*a))
+    const y=j<3?[-28,-11,-1][j]:.06*sin(a*5+j*.7)
+    return at(0,0,a,rad,y)
+  },(x,y,z,_i,j)=>{
+    if(j<3) return cliff.clone().lerp(slateA,j/3)
+    const n=.5+.28*sin(x*.42+cos(z*.38))+.22*cos(z*.51-x*.31)
+    return slateA.clone().lerp(slateB,T.MathUtils.clamp(n,0,1))
+  })
   for(let i=0;i<460;i++){
     const a=i*2.4,d=r*(.54+.44*w.rng()),x=d*sin(a),z=d*cos(a)
     const h=.18+w.rng()*.74
@@ -68,10 +75,15 @@ export function beacons(w:Mason){
   w.effectName='点燃八座烽火台'
   w.allows=(x,z)=>hypot(x,z)>60&&hypot(x,z)<70&&!Array.from({length:8},(_,i)=>i*tau/8)
     .some(a=>hypot(x-64*sin(a),z-64*cos(a))<5)
-  w.profile(5,128,(i,j)=>{
-    const a=i*tau/128,d=[74,87,82,71,61,57][j]
+  const rimA=new T.Color(0x534c72),rimB=new T.Color(0x756c91),abyss=new T.Color(0x342f54)
+  w.surface(5,112,(i,j)=>{
+    const a=i*tau/112,d=[74,87,82,71,61,57][j]
     return at(0,0,a,d+sin(a*19)*1.07,[-38,-7,2,1,.03,-3][j])
-  },()=>w.pick(w.colors))
+  },(x,_y,z,_i,j)=>{
+    if(j<2) return abyss.clone().lerp(rimA,j*.7)
+    const n=.5+.3*sin(x*.12+cos(z*.11))+.2*cos(z*.17-x*.09)
+    return rimA.clone().lerp(rimB,T.MathUtils.clamp(n,0,1))
+  })
   for(let i=0;i<8;i++){
     const a=i*tau/8,x=64*sin(a),z=64*cos(a)
     peak(w,x,z,-2,5.25,62.96,.64,0)
@@ -102,14 +114,17 @@ export function beacons(w:Mason){
     uniforms:{clock:w.clock,fire},vertexShader:`varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`uniform float clock,fire;varying vec2 p;${cloud}
       void main(){float d=length(p),a=atan(p.y,p.x);
-      float n=silk(p*vec2(.16,.45)+vec2(clock*.13,-clock*.24));
-      float w=sin(p.y*2.6+clock*1.4+n*9.)*.65+(n-.5)*3.;
-      vec3 c=mix(vec3(.075,.11,.28),vec3(.31,.67,.79),.4+w*.094+.48*(n-.5)+.18*sin(d*.24+n*4.-clock*.48));
-      float f=abs(sin(4.*a+w*.04));float r=smoothstep(18.,60.,d);
-      c+=fire*vec3(.91,.36,.14)*exp(-f*9.)*r*(1.5+w*.68);
+      float n=silk(p*vec2(.09,.15)+vec2(clock*.06,-clock*.09));
+      float m=silk(p*vec2(.22,.28)-n*1.2+vec2(-clock*.08,clock*.05));
+      float wave=sin(d*.38-clock*.85+n*5.)*.5+.5;
+      vec3 c=mix(vec3(.048,.085,.22),vec3(.19,.52,.66),.22+.42*n+.18*m+.12*wave);
+      float f=abs(sin(4.*a+(n-.5)*.08));float r=smoothstep(16.,60.,d);
+      c+=fire*vec3(1.,.44,.16)*exp(-f*7.5)*r*(1.35+.55*m);
       float tree=sin(a*79.)+sin(a*123.)+sin(a*217.);
-      c=mix(c,vec3(.07,.38,.34)+w*.029,fire*.77*smoothstep(39.,52.,d+tree*2.+w));
-      gl_FragColor=vec4(c+smoothstep(59.,62.,d+w)*.29+smoothstep(.71,.88,n)*.51,1.);}`,
+      c=mix(c,vec3(.06,.34,.32)+m*.04,fire*.72*smoothstep(39.,52.,d+tree*2.+n*2.));
+      float shore=smoothstep(57.5,62.,d+n*2.2);
+      c+=vec3(.62,.76,.92)*shore*.34+vec3(.32,.52,.66)*smoothstep(.68,.92,n*.5+m*.5)*.28;
+      gl_FragColor=vec4(c,1.);}`,
   })))
 }
 export function mine(w:Mason){

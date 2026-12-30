@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { at, bark, brass, cos, iron, jade, milk, moss, oak, PI, plum, shot, sin, tau, wood, type Point } from '../hither/craft'
 import { roofs } from '../cottage/roof'
+import { cloud } from '../world/sky'
 import { Grove, leaf } from './forest'
 
 export function ring(w:Grove){
@@ -29,7 +30,7 @@ export function ring(w:Grove){
   }
   for(let i=0;i<380;i++){
     const a=i*2.4,d=Math.sqrt(w.rng())*2.81
-    w.piece('leaf',at(0,0,a,d,-.102),[.046,.018,.12],w.pick([0xffce60,0xd69638,0xa9c257]),[.1,a,.13])
+    w.piece('leaf',at(0,0,a,d,-.102),[.046,.018,.12],w.pick([0xffce60,0xd69638,0xa9c257]),[.1,a+w.rng()*tau,.13])
   }
   w.group=w.spells
   for(let i=0;i<22;i++){
@@ -145,12 +146,20 @@ export function cave(w:Grove){
   w.group=w.roof
   for(let i=0;i<61;i++){
     const a=i*2.4,r=Math.sqrt(i)*.94,y=3.5-2.9*(r/8)**2
-    if(cos(a)>.71&&r>4.2) continue
+    if(cos(a)>.65&&r>3.6) continue
     // Keep the passage from the stone arch to the wheel clear at eye level.
-    const passage=r<3.3||(r<4.9&&cos(a)>.25)
-    w.piece('stone',at(0,-1,a,r,passage?3.84:y),[2.1,passage?1.18:1.96,2.13],w.pick(leaf))
+    const passage=r<3.6||(r<5.2&&cos(a)>.15)
+    w.piece('stone',at(0,-1,a,r,passage?4.15:y),[1.9,passage?1.08:1.86,1.95],w.pick(leaf))
   }
-  for(let i=-6;i<=6;i++) w.piece('stone',[2.8*sin(i*.24),.51+2.89*cos(i*.24),3.14],[1,.92,1.36],w.pick([0x715357,0x584854,0xa47b62]))
+  for(let i=-7;i<=7;i++){
+    const a=i*.205,x=2.75*sin(a),y=.55+2.68*cos(a)
+    w.box([x,y,3.26],[.74,.52,1.12],w.pick([0x78605e,0x64545d,0x937664]),-a,'paint')
+    if(Math.abs(i)%2===0) w.piece('stone',[x*1.08,y+.35,3.34],[.54,.31,.46],w.pick(leaf))
+  }
+  for(const s of [-1,1]){
+    w.path([[s*3.2,-.1,3.3],[s*3.1,1.6,3.4],[s*2.3,2.9,3.35],[s*.9,3.55,3.28]],.32,bark,.72)
+    w.lamp([s*2.35,1.55,3.78],.82)
+  }
   w.group=w.root
   for(let i=0;i<19;i++){
     const [x,,z]=at(0,-1,2.4*i,2.1+w.rng()*1.42,0)
@@ -175,18 +184,26 @@ export function cave(w:Grove){
 export function pool(w:Grove){
   w.home=shot([11,13,32],[0,5.12,0])
   w.entry=shot([0,1.65,80.8],[0,7.9,0])
-  const water=new T.Mesh(new T.CircleGeometry(82,120).rotateX(-PI/2),new T.ShaderMaterial({
+  const water=new T.Mesh(new T.CircleGeometry(83,120).rotateX(-PI/2),new T.ShaderMaterial({
     uniforms:{clock:w.clock},
     vertexShader:`varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying vec3 p;uniform float clock;
+    fragmentShader:`varying vec3 p;uniform float clock;${cloud}
       void main(){
         float r=length(p.xz);
-        float a=sin(p.x*.24+p.z*.25+clock*.45)+cos(p.x*.46-clock*.3);
-        float n=sin(p.z*3.3+a*1.3+clock*.92)+sin(r*2.3+a);
-        vec3 c=mix(vec3(.06,.36,.47),vec3(.32,.73,.67),.24+a*.09+.46*smoothstep(49.,84.,r));
-        c+=.14*smoothstep(1.4,2.,n)+.34*exp(-abs(r-6.+.42*n)*2.);
-        c+=vec3(.17,.14,.13)*smoothstep(35.,81.,r);
-        c*=1.-.43*exp(-abs(p.x-.34*p.z+.51*n)*.36)*smoothstep(0.,7.,p.z)*(1.-smoothstep(9.,19.,p.z));
+        vec2 q=p.xz*.11;
+        float f=silk(q+vec2(clock*.045,-clock*.032));
+        float g=silk(q*2.3-f*1.1+vec2(-clock*.05,clock*.04));
+        float shoal=smoothstep(48.,82.,r);
+        vec3 deep=vec3(.048,.24,.36), shallow=vec3(.24,.69,.63);
+        vec3 c=mix(deep,shallow,.22+.36*f+.42*shoal);
+        float caustic=smoothstep(.64,.92,f*.55+g*.45);
+        c+=vec3(.32,.56,.49)*caustic*(.28+.32*shoal);
+        float ringWave=sin(r*1.85-clock*1.4+f*4.5);
+        float shoreFoam=exp(-abs(r-5.4+.55*f)*1.9)*(.55+.45*ringWave);
+        float outerFoam=smoothstep(74.,82.,r+f*2.5)*.38;
+        c+=vec3(.72,.92,.88)*(shoreFoam*.48+outerFoam);
+        c+=vec3(.24,.21,.10)*smoothstep(.58,.86,g)*(1.-shoal*.4);
+        c*=1.-.38*exp(-abs(p.x-.34*p.z+.6*f)*.34)*smoothstep(0.,7.,p.z)*(1.-smoothstep(9.,19.,p.z));
         gl_FragColor=vec4(c,1.);
       }`,
   }))

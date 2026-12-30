@@ -54,7 +54,7 @@ export function queensWay(w:Site){
 }
 
 export function tower(w:Site){
-  w.home=shot([18,13,-26],[1.6,8.28,0])
+  w.home=shot([16,13.5,-22],[1.8,8.5,0])
   w.entry=shot([2,1.65,18],[2,7.8,0])
   w.island(0,0,13.5,13,1.12)
   const stone=[0x918085,0xc19981,0x877984,0xad988a,0x8a8283]
@@ -74,21 +74,23 @@ export function tower(w:Site){
     if(j%3===0) w.beam(at(y*.28,0,a,.92,y),at(y*.28,0,a,.92,y+1),.047,iron,true)
     w.beam(at(y*.28,0,a,.92,y+1),at(y*.28+.051,0,a+.26,.92,y+1.18),.067,bark,true)
   }
-  for(let j=0;j<133;j++){
-    const a=j*2.4,r=3.57+8.6*w.rng(),vine:Point[]=[]
+  for(let j=0;j<108;j++){
+    const a=j*2.4,r=3.5+8.2*w.rng(),vine:Point[]=[]
     for(let k=0;k<7;k++){
-      const y=1.06+(r<5?k*.91:.37+.46*sin(k*1.41))
-      const p=at(.28*y,0,a+.088*k,r+sin(k)*.44,y)
+      const y=1.02+(r<5?k*.86:.35+.48*sin(k*1.35))
+      const p=at(.28*y,0,a+.11*k,r+sin(k*1.2)*.48,y)
       vine.push(p)
-      w.piece('leaf',p,[.091,.47,.12],0x392739,[.63,a,k])
-      if(k===3) w.piece('stone',p,[.23,.19,.18],plum)
+      w.piece('leaf',p,[.14,.42,.15],w.pick([0x3c2539,0x493541,0x334736]),[.63,a,k])
+      if(k===3) w.piece('stone',p,[.28,.22,.24],w.pick([plum,moss]))
     }
-    w.path(vine,.108,0x372632,.93)
+    w.path(vine,.155,0x3a2434,.9)
   }
   for(let i=0;i<15;i++){
     const x=3.22+i*.2
-    w.path([[x,16.88,-2.77],[x-.53,15.49,-3.46],[x+.24,14.8-w.rng()*1.67,-3.51]],.14,w.pick([plum,0xb3443d,0xb98a58]))
+    w.path([[x,16.88,-2.77],[x-.53,15.49,-3.46],[x+.24,14.8-w.rng()*1.67,-3.51]],.16,w.pick([plum,0xb3443d,0xb98a58]))
   }
+  w.beam([3.1,16.95,-2.7],[6.1,16.95,-2.7],.18,bark,true)
+  w.lamp([5.7,16.6,-3.2],1.15)
   for(const s of [-1,1]) w.beam([4.33+s*.84,15.87,-3.37],[4.21+s*.86,11.28,-4.36],.041,bark,true)
   for(let i=0;i<10;i++) w.piece('ring',[4.21,10.36+i*.11,-4.36],[.89+i*.018,1,.89+i*.018],i%2?oak:brass)
   w.piece('disk',[4.21,10.32,-4.36],[.89,.11,.89],oak)
