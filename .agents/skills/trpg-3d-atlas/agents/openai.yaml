@@ -1,0 +1,4 @@
+interface:
+  display_name: "TRPG 三维沙盘与地图重建"
+  short_description: "从地图标定到多尺度三维沙盘建模、剖层导览、渲染优化与交互验收"
+  default_prompt: "使用 $trpg-3d-atlas 根据当前项目的资料和目标，评审三维沙盘的空间还原、导览与渲染表现，按影响列出证据和改进建议。"
