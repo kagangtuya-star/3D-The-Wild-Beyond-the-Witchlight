@@ -118,6 +118,7 @@ export function create(renderer:T.WebGLRenderer):Stage {
     air.water.position.y=tide*cell
     floating.position.y=tide
     secret.visible=get('gm').checked
+    panel.querySelector<HTMLButtonElement>('[title="环境与展示"]')!.dataset.gm=String(secret.visible)
     cover.visible=!secret.visible
     get('ghost').parentElement!.hidden=!secret.visible
     if(!secret.visible) get('ghost').checked=false

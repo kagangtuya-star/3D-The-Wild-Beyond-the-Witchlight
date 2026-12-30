@@ -109,6 +109,7 @@ export function create(renderer:T.WebGLRenderer,id:string,openCottage:()=>void,s
     air.water.position.y=tide
     if(id==='well') w.root.getObjectByName('fountain')!.visible=input('gush').checked
     input('ghost').parentElement!.hidden=!input('gm').checked
+    panel.querySelector<HTMLButtonElement>('[title="环境与展示"]')!.dataset.gm=String(input('gm').checked)
     if(!input('gm').checked) input('ghost').checked=false
     lines.position.y=(w.deckHeights[Math.max(0,cut-1)]??Math.max(.01,tide))+.094
     w.upper.forEach((g,i)=>g.visible=!cut||i+1<cut)

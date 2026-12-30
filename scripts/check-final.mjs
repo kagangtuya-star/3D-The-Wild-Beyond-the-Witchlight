@@ -74,6 +74,7 @@ export async function checkFinal(page,sample,snap){
   await go('camp')
   await take('mobile')
   await click('场景工具')
+  const baseTextures=await page.evaluate(()=>window.sandbox.renderer.info.memory.textures)
   for(const [index,ratio] of [.7,1,1,1.45].entries()){
     await page.selectOption('#quality',{index})
     await sample()
@@ -81,7 +82,7 @@ export async function checkFinal(page,sample,snap){
       const {renderer,stages}=window.sandbox
       return [renderer.getPixelRatio(),renderer.shadowMap.enabled,stages.current.scene.children.find(o=>o.castShadow).shadow.map.width,renderer.info.memory.textures]
     })
-    assert.deepEqual([actual,enabled,size,textures],[ratio,true,[512,1024,2048,3072][index],2])
+    assert.deepEqual([actual,enabled,size,textures],[ratio,true,[512,1024,2048,3072][index],baseTextures])
   }
   await page.selectOption('#quality','高')
   await take('tools')

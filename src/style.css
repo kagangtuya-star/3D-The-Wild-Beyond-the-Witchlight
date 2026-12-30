@@ -54,7 +54,7 @@ output { right: 24px; top: 90px; padding: 9px; max-width: 80vw }
 #pins { position:fixed; inset:0; pointer-events:none }
 #pins button { position:absolute; transform:translate(-50%,-100%); color:#ffebc9; white-space:nowrap; width:auto; height:32px; font:600 14px "STKaiti","KaiTi",serif; background:#172c39ed; border:1px solid #ffd491aa; border-radius:4px; padding:0 11px; pointer-events:auto; box-shadow:0 2px 12px #1820385c }
 #pins button::after { content:''; position:absolute; bottom:-5px; width:8px; height:8px; background:#ffd589; transform:rotate(45deg) }
-#pins button[data-place=bavlorna], #pins button:hover { background:#ffe0a3; color:#194241 }
+#pins button:hover { background:#ffe0a3; color:#194241 }
 #pins button[data-place=carnival] { background:#743454; color:white }
 body:not(.world) #atlas { top:auto; bottom:24px }
 body.world :is([title="五尺网格"],[title="地面漫游"]) { display:none }

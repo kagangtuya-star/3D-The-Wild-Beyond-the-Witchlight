@@ -55,6 +55,7 @@ export function create(renderer:T.WebGLRenderer,id:string,site=id):Stage{
   const shadow=()=>renderer.shadowMap.needsUpdate=true
   function change(){
     const gm=input('gm').checked
+    panel.querySelector<HTMLButtonElement>('[title="环境与展示"]')!.dataset.gm=String(gm)
     input('ghost').parentElement!.hidden=!gm
     room.parentElement!.hidden=!gm||!large
     if(!gm){
