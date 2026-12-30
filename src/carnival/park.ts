@@ -193,7 +193,9 @@ export function park(w:Workshop,f:Fabric,night:{value:number}){
       gl_FragColor=vec4(c,1.);
     }`,
   })
-  w.root.add(new T.Mesh(water,mat))
+  const stream=new T.Mesh(water,mat)
+  stream.name='water'
+  w.root.add(stream)
   for(let j=0;j<=30;j++){
     const x=42.3+j*.56,h=bridge(x,5)
     w.box([x,h-.04,5],[.556,.29,4.6])

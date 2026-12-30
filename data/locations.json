@@ -1069,6 +1069,55 @@
           "pdfPage": 198
         }
       }
+    },
+    {
+      "id": "river",
+      "chapter": 2,
+      "zh": "沼泽河道",
+      "en": "Hither River",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-17 Hither River 20x16.jpg"
+      ],
+      "templateFeetPerCell": 5,
+      "status": "verified"
+    },
+    {
+      "id": "camp",
+      "chapter": 2,
+      "zh": "长休营地",
+      "en": "Long Rest",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-15 Hither Long Rest Night 20x16.jpg",
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/2-16 Hither Long Rest Day 20x16.jpg"
+      ],
+      "templateFeetPerCell": 5,
+      "status": "verified"
+    },
+    {
+      "id": "mushrooms",
+      "chapter": 3,
+      "zh": "蘑菇小径",
+      "en": "Mushroom Path",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/3-17 Thither Mushroom Path 20x16.jpg"
+      ],
+      "templateFeetPerCell": 5,
+      "status": "verified"
+    },
+    {
+      "id": "chasm",
+      "chapter": 4,
+      "zh": "峡谷吊桥",
+      "en": "Chasm Bridge",
+      "pdfPage": null,
+      "maps": [
+        "maps/more-others-Maps/Maps JPG Grid 100ppi/4-19 Yon Chasm Bridge 20x16.jpg"
+      ],
+      "templateFeetPerCell": 5,
+      "status": "verified"
     }
   ],
   "maps": {

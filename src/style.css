@@ -52,6 +52,29 @@ body.world :is([title="五尺网格"],[title="地面漫游"]) { display:none }
   #pins button { font-size:12px; padding:0 6px }
 }
 body:not(.world) .directory { top:auto; bottom:0 }
+#studio, #distance strong { background:#10282cf5; border:1px solid #fce0a85c; border-radius:7px }
+#studio { position:fixed; top:90px; right:24px; width:216px; padding:12px; z-index:5; max-height:calc(100dvh - 120px); overflow:auto }
+#studio label { display:flex; align-items:center; justify-content:space-between; margin-bottom:9px }
+#studio select { color:inherit; background:#264449; border:0; border-radius:4px; width:108px; padding:7px; font:inherit }
+#studio div { border-top:1px solid #e2ca9240; padding-top:6px }
+#studio button:not([hidden]) { display:flex; align-items:center; justify-content:start; width:100%; gap:12px; font:inherit }
+#studio button:disabled { opacity:.5 }
+#studio button[hidden], body.world [title="平面测距"], :is(.clean,.travelling) :is(#studio,#distance) { display:none }
+#distance { position:fixed; height:3px; background:#fff1a1; transform-origin:left center; box-shadow:0 0 3px #361e10; pointer-events:none }
+#distance::before,#distance::after { content:''; position:absolute; top:-4px; width:7px; height:7px; border:2px solid #fff3bf; border-radius:50%; background:#a65537 }
+#distance::before { left:-5px }
+#distance::after { right:-5px }
+#distance strong { white-space:nowrap; position:absolute; left:50%; padding:6px 9px; font-weight:500 }
+@media(max-width:680px){
+  #studio { right:72px;top:146px;max-height:calc(100dvh - 226px) }
+  output { top:295px }
+  aside button { width:36px; height:36px }
+}
+@media(max-height:510px){
+  #studio { top:58px; max-height:calc(100dvh - 70px) }
+  aside button { height:30px; width:32px }
+  .cuts button { height:32px }
+}
 #carnival { position:fixed;left:26px;top:94px;padding:5px;background:#10282cee;border:1px solid #fce0a85c;border-radius:7px;display:flex;gap:2px }
 .clean #carnival,.travelling #carnival { display:none }
 @media(max-width:680px) {

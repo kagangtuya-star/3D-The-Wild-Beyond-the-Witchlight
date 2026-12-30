@@ -17,6 +17,7 @@ export class Model extends Site {
   scenery=this.layer()
   active=0
   extent=60
+  encounter=false
   defaultLevel=0
   effectName=''
   fog=.005
@@ -38,7 +39,7 @@ export function display(renderer:T.WebGLRenderer,id:string,w:Model,scene:T.Scene
   lighting:(camera:T.Camera,cut:number,fog:number,storm:boolean)=>void,storm=false):Stage{
   const {zh,en}=places.find(p=>p.id===id)!
   w.flush()
-  const lines=grid(Math.ceil(w.extent*2/1.524))
+  const lines=w.encounter?grid(20,0,16):grid(Math.ceil(w.extent*2/1.524))
   scene.add(w.root,lines)
   const range=w.extent*6
   const panel=document.createElement('section')
@@ -80,7 +81,7 @@ export function display(renderer:T.WebGLRenderer,id:string,w:Model,scene:T.Scene
     buttons.forEach((b,i)=>b.ariaPressed=String(i===cut))
     if(roof) roof.ariaPressed=String(hidden||!!cut)
     if(effect) effect.ariaPressed=String(w.effect.visible)
-    lines.position.y=(w.levels[cut-1]?.y??0)+.065
+    lines.position.y=w.encounter?.41:(w.levels[cut-1]?.y??0)+.065
     renderer.shadowMap.needsUpdate=true
   }
   function floor(n:number,index=-1){

@@ -21,8 +21,12 @@ export function random(seed: number) {
   return () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296)
 }
 
-export function grid(size: number, y = 0) {
+export function grid(size: number, y = 0, rows = size) {
   const lines = new T.GridHelper(size * 1.524, size, 0xffda93, 0xffefbe)
+  if(rows!==size){
+    const position=lines.geometry.getAttribute('position'),half=rows*1.524/2
+    for(let i=0;i<position.count;i++) position.setZ(i,T.MathUtils.clamp(position.getZ(i),-half,half))
+  }
   lines.material.transparent = true
   lines.material.opacity = 0.42
   lines.material.depthWrite = false

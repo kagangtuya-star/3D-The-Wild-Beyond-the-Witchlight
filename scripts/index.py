@@ -59,6 +59,12 @@ places = [
 aliases = dict(prismeer="普里斯米尔", hither="彼岸沼泽", downfall="倾圮镇", bavlorna="巴甫洛娜女巫小屋",
                thither="幽林", loomlurch="织暗树屋", yon="极巅", motherhorn="母角剧场", palace="心愿宫殿")
 rooms = dict(downfall="D", bavlorna="B", loomlurch="L", motherhorn="M", palace="P")
+encounters = [
+    (2, "river", "沼泽河道", "Hither River", ("2-17 ",)),
+    (2, "camp", "长休营地", "Long Rest", ("2-15 ", "2-16 ")),
+    (3, "mushrooms", "蘑菇小径", "Mushroom Path", ("3-17 ",)),
+    (4, "chasm", "峡谷吊桥", "Chasm Bridge", ("4-19 ",)),
+]
 
 
 def scan_maps():
@@ -126,6 +132,11 @@ def main():
                     heading = doc[garden["pdfPage"] - 1].get_text()
                     garden["zh"] = re.search(r"L5\.\s*(\S+?)Granny", heading).group(1)
             locations.append(entry)
+        for chapter, key, zh, en, prefixes in encounters:
+            refs = [p for p in maps if Path(p).name.startswith(prefixes)]
+            assert len(refs) == len(prefixes) and all(maps[p]["grid"] == [20, 16] for p in refs)
+            locations.append(dict(id=key, chapter=chapter, zh=zh, en=en, pdfPage=None,
+                                  maps=refs, templateFeetPerCell=5, status=status.get(key, "indexed")))
         result = dict(pdf=PDF.name, pageCount=len(doc), locations=locations, maps=maps, sizing=notes)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

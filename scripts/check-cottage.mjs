@@ -10,7 +10,7 @@ export async function checkCottage(page, sample) {
   await page.getByTitle('环境与展示').click()
   await page.locator('#gm').check()
   await sample()
-  await page.locator('summary').click()
+  await page.locator('#cottage summary').click()
   const file=page.getByLabel('本地参考图')
   await file.setInputFiles({name:'bad.jpg',mimeType:'image/jpeg',buffer:Buffer.from('not an image')})
   await page.waitForFunction(()=>document.querySelector('details [role=status]').textContent.length>0)

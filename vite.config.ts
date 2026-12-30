@@ -16,6 +16,11 @@ export default defineConfig({
   plugins: [{
     name: 'private-inputs',
     enforce: 'pre',
+    configureServer(server) {
+      server.watcher.on('change',path=>{
+        if(path.replaceAll('\\','/').endsWith('/data/locations.json')) void server.restart()
+      })
+    },
     load(id) {
       if (/(^|[/\\])(reference|artifacts|data)[/\\]/i.test(id) && !id.includes('/node_modules/')) {
         throw Error('Private build input')

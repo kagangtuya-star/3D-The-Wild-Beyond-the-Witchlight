@@ -1,8 +1,8 @@
 # WitchlightAstra · 2026-12-30
 
-**M0 至 M3e 通过。下一步 M4 遭遇沙盘及综合打磨。** 默认加载棱境全图，`#bavlorna` 可直接打开小屋，`#carnival` 进入嘉年华，`#big-top` 直达主帐，`#downfall` 直达破落镇，`#loomlurch` 直达纺车树，`#motherhorn` 直达主母峰，`#palace` 直达心愿宫，`?stage=m0` 为测试星仪。五章 41 处核心地点、128 个编号区域、179 张图与 4 份尺寸说明均已索引。PDF 页号从 1 起，中文以书签为准，路线图异名保留在 alias。grid 是图格数，未标定的地图为 null，不能按默认五尺套用。
+**M0 至 M4 通过。** 默认加载棱境全图，`#bavlorna` 可直接打开小屋，`#carnival` 进入嘉年华，`#big-top` 直达主帐，`#downfall` 直达破落镇，`#loomlurch` 直达纺车树，`#motherhorn` 直达主母峰，`#palace` 直达心愿宫，`?stage=m0` 为测试星仪。五章 41 处核心地点、4 个遭遇模板、128 个编号区域、179 张图与 4 份尺寸说明均已索引。PDF 页号从 1 起，中文以书签为准，路线图异名保留在 alias。grid 是图格数，未标定的地图为 null，不能按默认五尺套用。
 
-**追加交付**：用户要求全部完成后制作妖精荒野梦幻风展示视频。待 M4 通过后再用完整实景、镜头导览与雾转场制作和检视，本机有 `/usr/bin/ffmpeg`。不包含参考原图或背景音乐。
+**下一步**：用十段实景导览、星尘与雾转场制作和检视展示视频。不包含参考原图或背景音乐。
 
 - WSL 在本目录运行 `npm run dev`。当前使用本机已有包的未跟踪链接，不曾联网安装。新环境需手动 `npm install`、`npx playwright install chromium`；仅重新索引需要 `python3 -m pip install pymupdf Pillow` 和 `npm run index`。
 - M0 的 `npm run build` 通过，571916 字节，主包体积提示，未包含 Reference；开发服务直取资料返回 403。`npm run screenshots -- m0` 针对最新 dist。M0 见 `artifacts/screenshots/m0/{orbit,iso,mobile}.jpg`、`report.json`。
@@ -70,3 +70,11 @@
 - 已读 PDF 167–202、P1–51，目视核对 091/092/100/101、社区双层及 Towers 与插画。官方 42×57 格，100 px/格，每格 10 尺；缩至宽 1450 后 P31 中心 (708,898)，两层同轴，北向 -Z。社区 14 图以 5 尺格标定。花园 -6.096 米、主层 0、层距 9.144 米、P51 豆茎塔 24.384 米。
 - `#palace` 有 G、1F、2F、3F、4F、藤六个切面，主持人可定位 69 个区域（含子区），含 P13 四条跨空梯、P18/P32 通高宴厅、P22 坩埚、P33 四十玻璃像、P40 五色客房和塔顶。宫墙曲线、雕像和陈设为艺术化简化，非全 NPC 或解谜模拟。层间手动切换，不模拟所有楼梯及道具碰撞。
 - `npm run screenshots -- m3e` 三轮各 20 张全部看图，修正基座穿出、隔墙缺失、近景遮挡、三楼构图与跨层石阶，补充花园、门楼、塔顶细节。最终 `artifacts/screenshots/m3e-palace/` 19 张 1920×1080、1 张 390×844、report.json，过程 `artifacts/review/m3e-{1,2,3}-{0,1,2,3}.jpg`。Chromium SwiftShader 全景主通道 123 次绘制、889992 三角面，控制台、WebGL、失败请求均 0；5 次切换旧舞台、场景与网格弱引用回收，宫殿 26 几何/2 纹理，全境 15/2。未测硬件帧率和长期堆占用。`npm run build` 通过，847815 字节，无 Reference，主包有体积提示。
+
+## M4 综合交付
+
+- 对照社区图 2-17、2-15/16、3-17、4-19，新增 `#river` 沼泽河道、`#camp` 昼夜共享营地、`#mushrooms` 蘑菇小径和 `#chasm` 峡谷吊桥。五图实测 2000×1600、100 px/格，20×16 格，无原书页码或英尺图尺；`templateFeetPerCell: 5` 是沙盘约定。三境入口仍为全境区域定位。
+- 右上“场景工具”包含四档画质、天气、同层双点测距、GLB 静态导出与十镜电影导览，点画布或 Escape 退出。导出保留可见实体和实例颜色，不烘焙动画、天空、参考图、特效或实时水面着色器。实测 GLB 回读河道 4042516 字节、小屋首层 3771724 字节，无底图或外部纹理；等距测距 8.32 米与投影一致。
+- `npm run screenshots -- m4` 各轮实拍均逐格检查。调整河岸入口、栈桥、积水、正交粒子、手机菜单、桥灯和导览镜位，修复测距因浮点高度重置及低档阴影采样错误。最终 27 张，Chromium SwiftShader 河道、营地、小径、吊桥全景分别 12/13/15/18 次绘制、158550/121346/219960/109242 三角面。7 次切换旧场景、舞台、网格弱引用均回收，营地两次均 12 几何/2 纹理。未测 Windows 真机帧率、长期内存和显存占用。
+- `npm run build` 通过，917115 字节，主包有体积提示，未含 Reference。`npm run smoke` 九组均通过，见 `artifacts/screenshots/smoke.json`。最终各组控制台、网络错误为 0。
+- 验收索引（`artifacts/screenshots/` 下各目录含 `report.json`，共 156 张）：`m0/` 3、`m1-bavlorna/` 12、`m2-world/` 9、`m3a-carnival/` 22、`m3b-hither/` 23、`m3c-thither/` 20、`m3d-yon/` 20、`m3e-palace/` 20、`m4-encounters/` 27。生成物仅保存在本机。

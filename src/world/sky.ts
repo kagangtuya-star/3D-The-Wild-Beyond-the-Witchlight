@@ -109,28 +109,45 @@ export function mirror(clock:{value:number}){
 }
 
 export function veil(){
-  const opacity={value:0}
+  const opacity={value:0},film={value:0}
   const scene=new T.Scene(),camera=new T.Camera()
   const sheet=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-    uniforms:{opacity},transparent:true,depthTest:false,depthWrite:false,
+    uniforms:{opacity,film},transparent:true,depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 coord;void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-    fragmentShader:`uniform float opacity;varying vec2 coord;${cloud}
+    fragmentShader:`uniform float opacity,film;varying vec2 coord;${cloud}
       void main(){
         vec2 q=coord-.5;
-        float f=silk(q*(7.-opacity*4.)+opacity*1.2);
-        float n=silk(q*7.+f*2.);
-        float a=smoothstep(.14,1.22,opacity*1.95+length(q)*.62+n*.56-.59);
-        gl_FragColor=vec4(mix(vec3(.53,.68,.85),vec3(1.,.963,.878),n*.67+f*.53),a);
+        vec3 c=vec3(0.);float a=0.;
+        if(opacity>0.){
+          float f=silk(q*(7.-opacity*4.)+opacity*1.2);
+          float n=silk(q*7.+f*2.);
+          a=smoothstep(.14,1.22,opacity*1.95+length(q)*.62+n*.56-.59);
+          c=mix(vec3(.53,.68,.85),vec3(1.,.963,.878),n*.67+f*.53);
+        }
+        if(film>0.){
+          vec2 p=q*vec2(19.,11.)+vec2(sin(film*.37)*.33,-film*.32);
+          float seed=hash(floor(p));
+          vec2 star=abs(fract(p)-.25-vec2(seed,hash(floor(p)+31.))*.5);
+          float blink=pow(.5+.5*sin(seed*93.+film*2.1),3.);
+          float glow=(1.-smoothstep(.0,.11,length(star)+min(star.x,star.y)*5.))+.23*(1.-smoothstep(.0,.17,length(star)));
+          float k=min(1.,glow*blink)*smoothstep(.06,.46,length(q));
+          c=mix(c,vec3(1.,.92,.63),k/max(.001,a+k));a=max(k,a);
+        }
+        gl_FragColor=vec4(c,a);
       }`,
   }))
   sheet.frustumCulled=false
   scene.add(sheet)
   return {
-    draw(renderer:T.WebGLRenderer,fraction:number){
+    draw(renderer:T.WebGLRenderer,fraction:number,seconds=0){
       opacity.value=fraction
-      renderer.autoClear=false
-      renderer.render(scene,camera)
-      renderer.autoClear=true
+      film.value=seconds
+      const {autoClear}=renderer,reset=renderer.info.autoReset
+      renderer.autoClear=renderer.info.autoReset=false
+      try{renderer.render(scene,camera)}finally{
+        renderer.autoClear=autoClear
+        renderer.info.autoReset=reset
+      }
     },
     dispose(){sheet.geometry.dispose();sheet.material.dispose()},
   }

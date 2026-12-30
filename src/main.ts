@@ -9,9 +9,15 @@ import photo from 'lucide-static/icons/camera.svg?raw'
 import hide from 'lucide-static/icons/eye-off.svg?raw'
 import crest from 'lucide-static/icons/compass.svg?raw'
 import stats from 'lucide-static/icons/activity.svg?raw'
+import options from 'lucide-static/icons/settings-2.svg?raw'
+import film from 'lucide-static/icons/clapperboard.svg?raw'
+import download from 'lucide-static/icons/download.svg?raw'
+import measure from 'lucide-static/icons/ruler.svg?raw'
+import { climate, estimate, quality, ruler } from './presentation'
+import { frame, reel } from './tour'
 import { Rig, type Mode } from './camera'
 import { Scenes } from './scene'
-import { atlas, focusShot, forestSites, hitherSites, places, yonSites } from './atlas'
+import { atlas, encounters, focusShot, forestSites, hitherSites, places, yonSites } from './atlas'
 import { veil } from './world/sky'
 import './style.css'
 
@@ -30,6 +36,8 @@ const basic=params.get('stage')==='m0'
 const directory=basic?undefined:atlas(id=>void travel(id))
 const mist=veil()
 let current='',busy=false
+let touring=false,stop=false
+let lighting:ReturnType<typeof climate>
 let lastView=''
 let queued: string|undefined
 function route(){
@@ -37,7 +45,7 @@ function route(){
   return basic?'m0':places.some(p=>p.id===id)?id:params.get('stage')==='m1'?'bavlorna':'prismeer'
 }
 const fair=(id:string)=>places.some(p=>p.id===id&&p.chapter===1)
-const world=(id:string)=>id!=='bavlorna'&&id!=='m0'&&id!=='palace'&&!fair(id)&&!hitherSites.has(id)&&!forestSites.has(id)&&!yonSites.has(id)
+const world=(id:string)=>id!=='bavlorna'&&id!=='m0'&&id!=='palace'&&!fair(id)&&!encounters.has(id)&&!hitherSites.has(id)&&!forestSites.has(id)&&!yonSites.has(id)
 document.querySelector('#crest')!.innerHTML = crest
 
 function button(parent: HTMLElement, label: string, icon: string, action: () => void) {
@@ -67,10 +75,9 @@ const gridButton = button(tools, '五尺网格', grid, () => {
   g.visible = !g.visible
   gridButton.ariaPressed = String(g.visible)
 })
+const distance=ruler(canvas,button(tools,'平面测距',measure,()=>{}),()=>rig.camera,()=>stages.current!.grid.position.y)
 button(tools, '导出画面', photo, () => {
-  const stage = stages.current!
-  stage.update(last / 1000, rig.camera, true)
-  renderer.render(stage.scene, rig.camera)
+  render(last,true)
   const a = document.createElement('a')
   a.href = canvas.toDataURL()
   a.download = `${stages.current!.title}.png`
@@ -78,10 +85,48 @@ button(tools, '导出画面', photo, () => {
 })
 button(tools, '渲染统计', stats, () => output.hidden = !output.hidden)
 button(tools, '隐藏界面', hide, () => document.body.classList.add('clean'))
-canvas.addEventListener('dblclick', () => document.body.classList.remove('clean'))
+const menu=document.createElement('section')
+menu.id='studio'
+menu.hidden=true
+menu.innerHTML=`<label>画质<select id="quality"><option>低</option><option>中</option><option selected>高</option><option>极高</option></select></label>
+  <label>光照<select id="period"><option>原景</option><option>日出</option><option>正午</option><option>黄昏</option><option>夜晚</option></select></label>
+  <label>天气<select id="weather"><option>原景</option><option>降雨</option><option>雷阵雨</option></select></label><div></div><p role="alert" hidden>导出失败</p>`
+document.body.append(menu)
+const [preset,period,weather]=menu.querySelectorAll('select')
+const presets=menu.querySelector('div')!
+const setup=button(tools,'场景工具',options,()=>toggleStudio(menu.hidden===true))
+function toggleStudio(show:boolean){
+  menu.hidden=!show
+  setup.ariaExpanded=String(show)
+}
+preset.onchange=()=>{
+  quality(stages.current!.scene,renderer,preset.selectedIndex)
+  resize()
+}
+const play=button(presets,'电影导览',film,()=>void tour())
+play.append('电影导览')
+play.hidden=basic
+const glb=button(presets,'导出 GLB',download,async()=>{
+  const warning=menu.querySelector('p')!
+  warning.hidden=true
+  glb.disabled=true
+  try{
+    const {saveModel}=await import('./export')
+    const stage=stages.current!
+    stage.update(last/1000,rig.camera,true)
+    await saveModel(stage.scene,stage.title)
+    toggleStudio(false)
+  }catch(e){warning.hidden=false;console.error(e)}
+  finally{glb.disabled=false}
+})
+glb.append('导出 GLB')
+const dbl=()=>{if(touring) stop=true;else document.body.classList.remove('clean')}
+const dismiss=()=>{toggleStudio(false);if(touring) stop=true}
+canvas.addEventListener('dblclick',dbl)
+canvas.addEventListener('pointerdown',dismiss)
 function keydown(e: KeyboardEvent) {
   if (e.repeat || e.ctrlKey || e.metaKey) return
-  if(e.code==='Escape') directory?.close()
+  if(e.code==='Escape'){directory?.close();dismiss();distance.clear()}
   if(e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || busy) return
   if (e.code === 'KeyH') document.body.classList.toggle('clean')
   if (e.code === 'Escape') document.body.classList.remove('clean')
@@ -89,7 +134,7 @@ function keydown(e: KeyboardEvent) {
   if (e.code === 'KeyF'||(basic&&e.code==='Home')) view('orbit')
 }
 function resize() {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75))
+  renderer.setPixelRatio([.7,Math.min(1,devicePixelRatio),Math.min(devicePixelRatio,1.75),Math.min(devicePixelRatio*1.45,2.5)][preset.selectedIndex])
   renderer.setSize(innerWidth, innerHeight)
   rig.resize()
 }
@@ -111,7 +156,7 @@ function arrive(id:string,restore:boolean){
   const site=fair(id)?places.find(p=>p.id===id):undefined
   document.querySelector('h1')!.textContent = site?.zh??stage.title
   document.querySelector('small')!.textContent = site?.en??stage.subtitle
-  rig.framing=id==='prismeer'?1.37:1.03
+  rig.framing=id==='prismeer'?1.37:encounters.has(id)?1.22:1.03
   rig.setHome(world(id)&&id!=='prismeer'?focusShot(id):stage.focus?.(id)??stage.home,stage.range)
   if(restore){
     const query=new URLSearchParams(location.hash.split('?')[1])
@@ -124,13 +169,16 @@ function arrive(id:string,restore:boolean){
 async function load(id=route(),restore=false) {
   const stage = await stages.load(async () => basic ? (await import('./stage')).create()
     : world(id)? (await import('./world')).create(id=>void travel(id))
+    : encounters.has(id)? (await import('./encounters')).create(renderer,id)
     : hitherSites.has(id)? (await import('./hither')).create(renderer,id,()=>void travel('bavlorna'))
     : forestSites.has(id)? (await import('./thither')).create(renderer,id)
     : yonSites.has(id)? (await import('./yon')).create(renderer,id)
     : id==='palace'? (await import('./palace')).create(renderer)
     : fair(id)? (await import('./carnival')).create(renderer) : (await import('./cottage')).create(renderer))
   if (!stage) return
-  renderer.shadowMap.needsUpdate=true
+  distance.clear()
+  lighting=climate(stage.scene)
+  quality(stage.scene,renderer,preset.selectedIndex)
   document.body.classList.toggle('world',world(id))
   stage.mount?.(rig)
   arrive(id,restore)
@@ -138,12 +186,46 @@ async function load(id=route(),restore=false) {
 }
 let cloud=0
 const stepped=params.has('check') && params.has('step')
-function animate(duration:number,frame:(t:number)=>void){
+async function prepare(index:number){
+  const {id,effect}=reel[index]
+  await load(id)
+  if(effect) document.querySelector<HTMLButtonElement>(`[title="${effect}"]`)!.click()
+  rig.controls.enabled=false
+}
+function compose(index:number,t:number){
+  cloud=frame(rig,index,t)
+}
+async function tour(){
+  if(busy||basic) return
+  saveView()
+  touring=busy=true;stop=false
+  directory?.close();toggleStudio(false)
+  period.selectedIndex=weather.selectedIndex=0
+  document.body.classList.add('clean','travelling')
+  try{
+    await animate(520,t=>cloud=t)
+    for(let i=0;i<reel.length&&!stop;i++){
+      await prepare(i)
+      compose(i,0)
+      await animate(5900,t=>compose(i,t),true)
+    }
+    if(!stop) await animate(650,t=>cloud=1-t)
+  }finally{
+    cloud=0
+    touring=busy=false
+    rig.controls.enabled=true
+    document.body.classList.remove('clean','travelling')
+    if(queued!==undefined){queued=undefined;void travel(route(),true)}
+    else {history.pushState(null,'',`#${current}`);lastView='';saveView()}
+  }
+}
+function animate(duration:number,frame:(t:number)=>void,linear=false){
   return new Promise<void>(resolve=>{
     const start=performance.now()
     function tick(ms:number){
       const t=T.MathUtils.clamp((ms-start)/duration,0,1)
-      frame(t*t*(3-2*t))
+      if(touring&&stop){resolve();return}
+      frame(linear?t:t*t*(3-2*t))
       if(stepped) draw(ms)
       if(t<1) requestAnimationFrame(tick)
       else resolve()
@@ -153,9 +235,11 @@ function animate(duration:number,frame:(t:number)=>void){
 }
 async function travel(id:string,restore=false){
   if(basic||!stages.current) return
-  if(busy){queued=location.hash;return}
+  if(busy){queued=location.hash;if(touring) stop=true;return}
   if(!restore) saveView()
   busy=true
+  toggleStudio(false)
+  distance.clear()
   directory?.close()
   document.body.classList.add('travelling')
   const from=rig.camera.position.clone(),target=rig.controls.target.clone()
@@ -193,24 +277,30 @@ const back=()=>void travel(route(),true)
 window.addEventListener('popstate',back)
 let last = 0, frames = 0, start = 0
 let lastSync=0
+function render(ms:number,clean:boolean){
+  const stage=stages.current!
+  stage.update(ms/1000,rig.camera,clean)
+  lighting(ms/1000,rig.camera,period.selectedIndex,weather.selectedIndex,()=>renderer.render(stage.scene,rig.camera))
+}
 function draw(ms: number) {
   const stage = stages.current!
   if(!busy) rig.tick(Math.min(0.1, (ms - last) / 1000))
   last = ms
-  stage.update(ms / 1000, rig.camera, document.body.classList.contains('clean'))
-  renderer.render(stage.scene, rig.camera)
-  if(cloud>0) mist.draw(renderer,cloud)
+  render(ms,document.body.classList.contains('clean'))
+  distance.draw()
+  if(cloud>0||touring) mist.draw(renderer,cloud,touring?ms/1000:0)
   if(ms-lastSync>350){saveView();lastSync=ms}
   frames++
   if (ms - start > 750) {
     const {render, memory} = renderer.info
-    output.textContent = `${Math.round(frames * 1000 / (ms - start))} FPS · ${render.calls} 次绘制 · ${render.triangles} 三角面 · ${memory.geometries} 几何 · ${memory.textures} 纹理`
+    if(!output.hidden) output.textContent = `${Math.round(frames * 1000 / (ms - start))} FPS · ${render.calls} 次绘制 · ${render.triangles} 三角面 · ${memory.geometries} 几何 · ${memory.textures} 纹理 · 几何与阴影约 ${estimate(stage.scene)} MiB`
     start = ms
     frames = 0
   }
 }
 load(route(),true).then(() => {
-  if (params.has('check')) Object.assign(window, {sandbox: {renderer, rig, stages, load, draw, travel, saveView}})
+  if (params.has('check')) Object.assign(window, {sandbox: {renderer, rig, stages, load, draw, travel, saveView,
+    reel,prepare,compose(index:number,t:number){touring=busy=true;compose(index,t)}}})
   if (!stepped) renderer.setAnimationLoop(draw)
 })
 if (import.meta.hot) import.meta.hot.dispose(() => {
@@ -218,6 +308,10 @@ if (import.meta.hot) import.meta.hot.dispose(() => {
   window.removeEventListener('keydown', keydown)
   window.removeEventListener('popstate',back)
   directory?.dispose()
+  menu.remove()
+  distance.dispose()
+  canvas.removeEventListener('dblclick',dbl)
+  canvas.removeEventListener('pointerdown',dismiss)
   mist.dispose()
   renderer.setAnimationLoop(null)
   stages.dispose()
