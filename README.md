@@ -3,7 +3,39 @@
 > 《巫光之外的荒野》（*The Wild Beyond the Witchlight*）浏览器端交互式三维世界与 TRPG 立体沙盘  
 > Interactive Browser-Based 3D World & TRPG Diorama Atlas for *The Wild Beyond the Witchlight*
 
-[中文](#中文) | [English](#english) | [版权声明](#版权与免责声明) | [Disclaimer](#copyright--disclaimer)
+[中文](#中文) | [English](#english) | [实机预览 / Preview](#实机预览--preview) | [版权声明](#版权与免责声明) | [Disclaimer](#copyright--disclaimer)
+
+---
+
+## 实机预览 / Preview
+
+> 以下为开启「梦核色调（Dreamcore）」后的实机画面（100% 浏览器端实时程序化生成）。默认仅展示**第一章·巫光嘉年华**，玩家可安全浏览。  
+> Real-time WebGL 2 captures with **Dreamcore** grading enabled. Only **Chapter 1: Witchlight Carnival** is shown by default (spoiler-free for players).
+
+### 第一章 · 巫光嘉年华（玩家无剧透 / Spoiler-Free）
+
+<!-- 玩家无剧透分享版视频位置：在 GitHub 网页编辑器中将 WitchlightAstra-Trailer-SpoilerFree-720p.mp4 拖入下方 -->
+> 🎬 **玩家无剧透实机预告（40s）**：*（待上传 `WitchlightAstra-Trailer-SpoilerFree-720p.mp4`）*
+
+![巫光嘉年华 · Witchlight Carnival](media/dream-carnival.jpg)
+
+<details>
+<summary><strong>⚠️ 剧透警告：点击展开后续章节（第 2–5 章）精选画面与完整版预告（仅建议主持人查看） / Spoiler Warning: Ch. 2–5 Previews &amp; Full Trailer (DM View)</strong></summary>
+
+<!-- 全境完整版视频位置：在 GitHub 网页编辑器中将 WitchlightAstra-Trailer-Full-720p.mp4 拖入下方 -->
+> 🎬 **全境完整版实机预告（90s · 含剧透）**：*（待上传 `WitchlightAstra-Trailer-Full-720p.mp4`）*
+
+![棱境全境 · Prismeer Overworld](media/dream-prismeer.jpg)
+
+| 此境 · 巴弗洛娜的小屋剖切 · Bavlorna's Cottage | 彼境 · 纺车树 · Loomlurch |
+| :---: | :---: |
+| ![巴弗洛娜的小屋](media/dream-cottage.jpg) | ![纺车树](media/dream-thither.jpg) |
+
+| 他境 · 妖精烽火台 · Fey Beacons | 心愿宫 · Palace of Heart's Desire |
+| :---: | :---: |
+| ![妖精烽火台](media/dream-yon.jpg) | ![心愿宫](media/dream-palace.jpg) |
+
+</details>
 
 ---
 
@@ -20,25 +52,32 @@
 
 按需加载独立 3D 沙盘，切换时带镜头俯冲与迷雾转场，并自动释放旧场景显存资源：
 
-- **棱境全境与区域缩景**（`#prismeer` / `#hither` / `#thither` / `#yon`）：普里斯米尔全境与三境独立微缩地图。
 - **Ch.1 巫光嘉年华**（`#carnival`，17 个园内入口）：主帐、旋转木独角兽、天鹅船、气泡茶壶、幻象大厅、皮克精王国等，含动态设施、夜景与隐篷。
+- **全书其余章节与遭遇战**：共涵盖全书 5 大章节与 80 个程序化社区遭遇沙盘（不含任何 2D 原图）。
+
+<details>
+<summary><strong>⚠️ 剧透警告：点击展开第 2–5 章详细地点清单（仅建议主持人查看）</strong></summary>
+
+- **棱境全境与区域缩景**（`#prismeer` / `#hither` / `#thither` / `#yon`）：普里斯米尔全境与三境独立微缩地图。
 - **Ch.2 此境 (Hither)**：破落镇、**巴弗洛娜的小屋**（1F–3F 剖切）、女王之路、歪塔、特乐米山、强盗收费路、道路尽头旅店、鬼火井（涨/落潮）、被淹没的战场。
 - **Ch.3 彼境 (Thither)**：**纺车树**（三塔多层剖切）、妖精之环（纯净/腐化切换）、小橡树、随心湖、尼布的洞穴、祖父之树。
 - **Ch.4 他境 (Yon)**：**主母峰**（B1–3F 剧场剖切）、洛克伯里巨石阵、妖精烽火台、布嘎矿井、奥布德洞穴。
 - **Ch.5 心愿宫**（`#palace`）：花园、高塔与 `G / 1F / 2F / 3F / 4F / 藤` 六层剖切，主持人模式支持定位 69 个区域。
-- **社区遭遇战沙盘**（`#1-01` ~ `#4-xx`）：80 个程序化 3D 遭遇沙盘与共享场景特写/状态入口（不含任何 2D 原图）。
+- **社区遭遇战沙盘**（`#1-01` ~ `#4-xx`）：80 个程序化 3D 遭遇沙盘与共享场景特写/状态入口。
+
+</details>
 
 ### 主要功能与操作
 
 - **四种相机**：轨道观察 / 等距沙盘 / 自由飞行 / 地面漫游（含简化边界碰撞及移动端虚拟摇杆）。
 - **跑团展示**：多楼层剖切、隐顶、五尺网格（`1.524 m`）、双点测距（米/英尺）、昼夜与天气切换、梦核色调、四档画质。
 - **防剧透机制**：默认**玩家展示模式**，隐藏房间编号与穿墙开关；开启**主持人模式**解锁编号标注、房间跳转与穿墙。
-- **导航与导出**：中英文/别名/图号搜索、本地收藏、URL Hash 直链（如 `#bavlorna`、`#1-12`）、PNG 截图、静态 GLB 导出、十镜头电影导览。
+- **导航与导出**：中英文/别名/图号搜索、本地收藏、URL Hash 直链（如 `#carnival`、`#1-12`）、PNG 截图、静态 GLB 导出、十镜头电影导览。
 
 | 快捷键 | 说明 |
 | :--- | :--- |
 | `WASD` / `Q` `E` / `Left Shift` | 漫游或飞行移动 / 升降 / 加速（拖拽转向） |
-| `F` / `Home` | 复位当前视角 / 返回棱境全境 |
+| `F` / `Home` | 复位当前视角 / 返回全境总览 |
 | `H` / `Esc` | 隐藏或恢复界面（双击画布或触屏轻触可恢复）/ 关闭面板与测距 |
 
 ### 快速开始
@@ -60,6 +99,7 @@ npm run preview   # 本地预览构建产物
 
 ```text
 ├── data/locations.json   # 91 个地点的中英文名称、章节与比例尺索引
+├── media/                # README 展示用梦核滤镜精选截图（不进入构建产物）
 ├── src/                  # 前端核心（相机、目录、剖层、着色器、GLB 导出与各章节 3D 生成器）
 ├── scripts/              # 构建隔离检查、Playwright 视觉/冒烟验收与预告片脚本
 └── vite.config.ts        # 构建配置（注入地点目录并阻断私有参考资料访问）
@@ -87,25 +127,32 @@ npm run preview   # 本地预览构建产物
 
 Scenes load on demand via dive-in camera & Feywild mist transitions, disposing GPU resources on every switch:
 
-- **Prismeer & Regional Maps** (`#prismeer`, `#hither`, `#thither`, `#yon`): Miniature overworld and dedicated regional overview maps.
 - **Ch. 1 — Witchlight Carnival** (`#carnival`, 17 entries): Big Top, Carousel, Gondola Swans, Bubble-Pop Teapot, Hall of Illusions, Pixie Kingdom, etc., with animated rides, night mode, and tent cutaways.
+- **Full Campaign & Encounters**: Covers all 5 chapters plus 80 procedural community encounter dioramas (no 2D map textures bundled).
+
+<details>
+<summary><strong>⚠️ Spoiler Warning: Click to reveal Chapters 2–5 location list (DM View)</strong></summary>
+
+- **Prismeer & Regional Maps** (`#prismeer`, `#hither`, `#thither`, `#yon`): Miniature overworld and dedicated regional overview maps.
 - **Ch. 2 — Hither**: Downfall, **Bavlorna's Cottage** (1F–3F cutaway), The Queen's Way, Slanty Tower, Telemy Hill, Brigands' Tollway, Inn at the End of the Road, O'-well (tide variants), Waterlogged Battlefield.
 - **Ch. 3 — Thither**: **Loomlurch** (3-tower multi-floor cutaway), Fairy Ring (clean/corrupted toggle), Little Oak, Wayward Pool, Nib's Cave, Grandfather Tree.
 - **Ch. 4 — Yon**: **Motherhorn** (B1–3F cutaway), Lockbury Henge, Fey Beacons, Brigganock Mine, Obud's Grotto.
 - **Ch. 5 — Palace of Heart's Desire** (`#palace`): Gardens, spires, and 6 cutaway slices (`G`, `1F`, `2F`, `3F`, `4F`, Beanstalk) with 69 GM-locatable zones.
-- **Community Encounter Dioramas** (`#1-01` – `#4-xx`): 80 procedural 3D encounter dioramas and shared-scene views (no 2D map textures bundled).
+- **Community Encounter Dioramas** (`#1-01` – `#4-xx`): 80 procedural 3D encounter dioramas and shared-scene views.
+
+</details>
 
 ### Features & Controls
 
 - **4 Camera Modes**: Orbit, Isometric Diorama (`Iso`), Free Fly, and Ground Walk (simplified wall/floor collision + mobile touch joystick).
 - **Tabletop Toolkit**: Multi-floor cutaways, roof toggle, 5-ft grid (`1.524 m`), 2-point planar ruler (`m`/`ft`), lighting/weather presets, Dreamcore grading, and 4 quality tiers.
 - **Spoiler-Safe Presentation**: Defaults to **Player View** (hides room codes & noclip); **GM Mode** enables room pins, room jump, and walk noclip.
-- **Atlas & Export**: Bilingual/alias/sheet search, local favorites, URL hash deep links (`#bavlorna`, `#1-12`), clean PNG capture, static GLB export, and a 10-shot Cinematic Tour.
+- **Atlas & Export**: Bilingual/alias/sheet search, local favorites, URL hash deep links (`#carnival`, `#1-12`), clean PNG capture, static GLB export, and a 10-shot Cinematic Tour.
 
 | Shortcut | Action |
 | :--- | :--- |
 | `WASD` / `Q` `E` / `Left Shift` | Move / Descend & Ascend (Fly) / Sprint (drag to look) |
-| `F` / `Home` | Reset view / Return to Prismeer overworld |
+| `F` / `Home` | Reset view / Return to overworld |
 | `H` / `Esc` | Toggle UI-free mode (double-click or tap to restore) / Close panels & ruler |
 
 ### Getting Started
@@ -127,6 +174,7 @@ Optional dev/QA scripts (not required at runtime):
 
 ```text
 ├── data/locations.json   # Catalogue of 91 bilingual locations, chapters & scales
+├── media/                # Curated Dreamcore showcase screenshots for README (excluded from dist)
 ├── src/                  # Core viewer (camera, atlas, cutaways, shaders, GLB export & realm builders)
 ├── scripts/              # Dist isolation check, Playwright verification, smoke & trailer pipeline
 └── vite.config.ts        # Vite config (injects catalogue & denies private inputs)
