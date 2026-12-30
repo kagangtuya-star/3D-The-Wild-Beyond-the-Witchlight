@@ -9,10 +9,10 @@ import { Site, shot, v, type Point, type Shot } from './hither/craft'
 import './cottage/style.css'
 
 export class Model extends Site {
-  levels:{name:string,y:number,view:Shot,entry:Shot,base:T.Group,high:T.Group,
+  levels:{name:string,y:number,view:Shot,entry:Shot,base:T.Group,high:T.Group,interior:T.Group,
     ground:((x:number,z:number)=>boolean)[],walls:((x:number,z:number)=>boolean)[]}[]=[]
   rooms:{code:string,level:number,center:Point,r:number}[]=[]
-  through:{group:T.Group,level:number,also:number}[]=[]
+  through:{group:T.Group,level:number,also:number,interiorOnly?:boolean}[]=[]
   effect=this.layer()
   scenery=this.layer()
   active=0
@@ -26,7 +26,7 @@ export class Model extends Site {
   fog=.005
   heights:(n:number,x:number,z:number)=>number=(n,x,z)=>this.levels[n]?.y??this.height(x,z)
   level(name:string,y:number,view:Shot,entry:Shot){
-    this.active=this.levels.push({name,y,view,entry,high:this.layer(),base:this.layer(),ground:[],walls:[]})-1
+    this.active=this.levels.push({name,y,view,entry,high:this.layer(),interior:this.layer(),base:this.layer(),ground:[],walls:[]})-1
   }
   get deck(){return this.levels[this.active]}
   mark(code:string,x:number,z:number,r:number){
@@ -75,6 +75,7 @@ export function display(renderer:T.WebGLRenderer,id:string,w:Model,scene:T.Scene
   w.effect.visible=w.effectOn
   function change(){
     const gm=input('gm').checked
+    panel.querySelector<HTMLButtonElement>('[title="环境与展示"]')!.dataset.gm=String(gm)
     input('ghost').parentElement!.hidden=!gm
     room.parentElement!.hidden=!gm||!w.rooms.length
     if(!gm){
@@ -141,8 +142,9 @@ export function display(renderer:T.WebGLRenderer,id:string,w:Model,scene:T.Scene
       w.levels.forEach((l,i)=>{
         show(l.base,!slice||i===slice-1)
         show(l.high,!slice||rig?.mode==='walk'&&i===slice-1)
+        show(l.interior,slice?i===slice-1:(hidden||rig?.mode==='walk'))
       })
-      for(const {group,level,also} of w.through) show(group,!slice||slice===level||slice===also)
+      for(const {group,level,also,interiorOnly} of w.through) show(group,interiorOnly?(slice===level||slice===also||hidden||rig?.mode==='walk'):(!slice||slice===level||slice===also))
       lighting(camera,slice,+input('mist').value,storm&&input('storm').checked)
       for(const move of w.moving) move(t,slice)
       camera.updateMatrixWorld()

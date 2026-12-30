@@ -106,18 +106,19 @@ export class Mason extends Model{
     this.group=base
   }
   spire(x:number,z:number,y:number,r:number,h:number,lean:number,colors:number[]){
-    const rows=12,n=32
+    const rows=9,n=22
     const p=(i:number,j:number)=>{
       const t=(Math.floor(j/2)+(j%2)*.99)/rows,a=i*tau/n
       const rad=r*(.04+.96*(1-t)**1.7)*(1+.042*cos(8*a)+(j%2?-.11:0))
       return at(x+lean*t*t,z+.12*r*sin(t*4),a,rad,y+t*h+.06*r*sin(a*3+t))
     }
-    this.profile(2*rows-1,n,p,(i,j)=>j%2?this.edge:colors[(Math.floor(j/2)+Math.floor(i/4))%colors.length])
-    for(let i=0;i<n;i+=4){
-      for(let j=0;j<rows;j++) this.beam(p(i,j*2),p(i,Math.min(23,j*2+2)),r*.017,this.trim,true)
+    const lastRow=2*rows-1
+    this.profile(lastRow,n,p,(i,j)=>j%2?this.edge:colors[(Math.floor(j/2)+Math.floor(i/3))%colors.length])
+    for(let i=0;i<n;i+=3){
+      for(let j=0;j<rows;j++) this.beam(p(i,j*2),p(i,Math.min(lastRow,j*2+2)),r*.017,this.trim,true)
       this.piece('leaf',p(i,0),[r*.078,.18*r,r*.078],this.trim)
     }
-    const [a,b,c]=p(0,23)
+    const [a,b,c]=p(0,lastRow)
     this.piece('round',[a,b,c],[r*.081,r*.081,r*.081],this.trim)
     this.piece('leaf',[a,b+r*.27,c],[.043*r,r*.33,.043*r],this.trim)
   }

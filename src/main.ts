@@ -24,6 +24,8 @@ import './style.css'
 
 const canvas = document.querySelector('canvas')!
 const renderer = new T.WebGLRenderer({canvas, antialias: true})
+renderer.toneMapping = T.ACESFilmicToneMapping
+renderer.toneMappingExposure = 1.08
 renderer.shadowMap.enabled = true
 renderer.shadowMap.type = T.PCFShadowMap
 renderer.shadowMap.autoUpdate = false

@@ -79,12 +79,53 @@ export class Site extends Workshop {
     for(let j=0;j<=rows;j++){
       const row=Array.from({length:cols},(_,i)=>point(i,j))
       if(j) for(let i=0;i<cols;i++){
-        const k=(i+1)%cols,c=new T.Color(tint(i,j-1)).multiplyScalar(.86+.26*this.rng())
+        const k=(i+1)%cols,c=new T.Color(tint(i,j-1)).multiplyScalar(.93+.12*this.rng())
         batch.pos.push(...last[i],...last[k],...row[i],...row[i],...last[k],...row[k])
         for(let n=0;n<6;n++) batch.rgb.push(c.r,c.g,c.b)
       }
       last=row
     }
+  }
+  // Smooth indexed terrain surface with painterly world-space micro-detail (no radial checkerboard seams).
+  surface(rows:number,cols:number,point:(i:number,j:number)=>Point,tint:(x:number,y:number,z:number,i:number,j:number)=>T.Color,
+    closed=true){
+    const pos:number[]=[],rgb:number[]=[],idx:number[]=[]
+    const stride=cols+(closed?0:1)
+    for(let j=0;j<=rows;j++){
+      for(let i=0;i<stride;i++){
+        const p=point(i,j)
+        pos.push(...p)
+        const c=tint(p[0],p[1],p[2],i,j)
+        rgb.push(c.r,c.g,c.b)
+      }
+    }
+    for(let j=0;j<rows;j++){
+      for(let i=0;i<cols;i++){
+        const k=closed?(i+1)%cols:i+1
+        const a=j*stride+i,b=j*stride+k,c=(j+1)*stride+i,d=(j+1)*stride+k
+        idx.push(a,b,c,c,b,d)
+      }
+    }
+    const geo=new T.BufferGeometry()
+    geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+    geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+    geo.setIndex(idx)
+    geo.computeVertexNormals()
+    const mat=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.88,metalness:.02})
+    mat.onBeforeCompile=shader=>{
+      shader.vertexShader=`varying vec3 surfPos;\n`+shader.vertexShader.replace('#include <worldpos_vertex>',
+        `#include <worldpos_vertex>\nsurfPos=(modelMatrix*vec4(transformed,1.)).xyz;`)
+      shader.fragmentShader=`varying vec3 surfPos;\n`+shader.fragmentShader.replace('#include <color_fragment>',
+        `#include <color_fragment>
+        float s1=sin(surfPos.x*.43+sin(surfPos.z*.37))*cos(surfPos.z*.41-surfPos.x*.29);
+        float s2=sin(surfPos.x*2.1+surfPos.z*1.7)*cos(surfPos.z*2.3-surfPos.x*1.5);
+        float s3=sin(surfPos.x*7.4-surfPos.z*6.1)*cos(surfPos.z*8.2+surfPos.x*5.9);
+        diffuseColor.rgb*=.92+.09*s1+.05*s2+.03*s3;`)
+    }
+    const mesh=new T.Mesh(geo,mat)
+    mesh.receiveShadow=true
+    this.group.add(mesh)
+    return mesh
   }
   flush(){
     for(const [layer,{pos,rgb}] of this.batches){
@@ -92,7 +133,17 @@ export class Site extends Workshop {
       geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
       geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
       geo.computeVertexNormals()
-      const mesh=new T.Mesh(geo,new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true}))
+      const mat=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,flatShading:true,roughness:.8,metalness:.05})
+      mat.onBeforeCompile=shader=>{
+        shader.vertexShader=`varying vec3 profPos;\n`+shader.vertexShader.replace('#include <worldpos_vertex>',
+          `#include <worldpos_vertex>\nprofPos=(modelMatrix*vec4(transformed,1.)).xyz;`)
+        shader.fragmentShader=`varying vec3 profPos;\n`+shader.fragmentShader.replace('#include <color_fragment>',
+          `#include <color_fragment>
+          float p1=sin(profPos.x*1.3+sin(profPos.z*1.1+profPos.y*.9))*cos(profPos.z*1.4-profPos.y*.8);
+          float p2=sin(profPos.x*5.7+profPos.y*4.3)*cos(profPos.z*6.1-profPos.x*3.9);
+          diffuseColor.rgb*=.95+.055*p1+.025*p2;`)
+      }
+      const mesh=new T.Mesh(geo,mat)
       mesh.castShadow=mesh.receiveShadow=true
       layer.add(mesh)
     }
@@ -102,12 +153,17 @@ export class Site extends Workshop {
   island(x:number,z:number,rx:number,rz:number,h=.8,exclude?:(x:number,z:number)=>number){
     const n=48,phase=this.rng()*tau
     const edge=(a:number)=>1+.069*sin(5*a+phase)+.054*cos(7*a-phase)+.042*sin(11*a)
-    this.profile(9,n,(i,j)=>{
+    const mudA=new T.Color(0x5d4847),mudB=new T.Color(0x7c6452)
+    const grassA=new T.Color(0x5f8c44),grassB=new T.Color(0x88a443)
+    this.surface(9,n,(i,j)=>{
       const a=i*tau/n,r=edge(a)*(j===0?1:j===1?1.03:1-(j-1)/8)
       const y=j===0?-2:j===1?.04:h*(1-.48*r**5)+.12*r*sin(a*9+j)
       const u=x+sin(a)*rx*r,d=z+cos(a)*rz*r
       return [u,exclude&&exclude(u,d)<1?-1.4:y,d]
-    },(_,j)=>this.pick(j<2?[0x594448,0x736052,0x835f46]:[0x699040,0x7f9f41,0x8d9d42,0x68954c]))
+    },(u,_y,d,_i,j)=>{
+      const t=T.MathUtils.clamp(.5+.28*sin(u*.42+cos(d*.38))+.22*cos(d*.48-u*.31),0,1)
+      return j<2?mudA.clone().lerp(mudB,t):grassA.clone().lerp(grassB,t)
+    })
     this.surfaces.push((u,b)=>{
       const a=(u-x)/rx,c=(b-z)/rz,r=hypot(a,c)/edge(Math.atan2(a,c))
       return r<1&&(!exclude||exclude(u,b)>0)?h*(1-.48*r**5):undefined

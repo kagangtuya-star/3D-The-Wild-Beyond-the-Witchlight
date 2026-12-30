@@ -112,7 +112,7 @@ export function terrain(w:Workshop,only?:Region) {
   ground.setAttribute('position',new T.Float32BufferAttribute(positions,3))
   ground.setAttribute('color',new T.Float32BufferAttribute(colors,3))
   ground.computeVertexNormals()
-  const mesh=new T.Mesh(ground,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}))
+  const mesh=new T.Mesh(ground,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true,roughness:.84,metalness:.03}))
   mesh.receiveShadow=mesh.castShadow=true
   w.root.add(mesh)
 }
