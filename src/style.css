@@ -70,6 +70,12 @@ body:not(.world) .directory { top:auto; bottom:0 }
 #studio { position:fixed; top:90px; right:24px; width:216px; padding:12px; z-index:5; max-height:calc(100dvh - 120px); overflow:auto }
 #studio label { display:flex; align-items:center; justify-content:space-between; margin-bottom:9px }
 #studio select { color:inherit; background:#264449; border:0; border-radius:4px; width:108px; padding:7px; font:inherit }
+#studio .dream { min-height:36px; cursor:pointer }
+#dream { appearance:none; width:40px; height:23px; border-radius:14px; margin:0; padding:3px; background:#355256; cursor:pointer }
+#dream::before { content:""; display:block; width:17px; height:17px; border-radius:50%; background:#fff5dc; transition:transform .16s }
+#dream:checked { background:#f7d697 }
+#dream:checked::before { transform:translateX(17px); background:#193133 }
+#dream:focus-visible { outline:2px solid #fff5dc; outline-offset:3px }
 #studio div { border-top:1px solid #e2ca9240; padding-top:6px }
 #studio button:not([hidden]) { display:flex; align-items:center; justify-content:start; width:100%; gap:12px; font:inherit }
 #studio button:disabled { opacity:.5 }

@@ -15,6 +15,7 @@ import download from 'lucide-static/icons/download.svg?raw'
 import measure from 'lucide-static/icons/ruler.svg?raw'
 import more from 'lucide-static/icons/ellipsis.svg?raw'
 import { climate, estimate, quality, ruler } from './presentation'
+import { dreamPass } from './dream'
 import { frame, reel } from './tour'
 import { Rig, type Mode } from './camera'
 import { Scenes } from './scene'
@@ -93,8 +94,16 @@ menu.id='studio'
 menu.hidden=true
 menu.innerHTML=`<label>画质<select id="quality"><option>低</option><option>中</option><option selected>高</option><option>极高</option></select></label>
   <label>光照<select id="period"><option>原景</option><option>日出</option><option>正午</option><option>黄昏</option><option>夜晚</option></select></label>
-  <label>天气<select id="weather"><option>原景</option><option>降雨</option><option>雷阵雨</option></select></label><div></div><p role="alert" hidden>导出失败</p>`
+  <label>天气<select id="weather"><option>原景</option><option>降雨</option><option>雷阵雨</option></select></label>
+  <label class="dream">梦核色调<input type="checkbox" role="switch" id="dream"></label>
+  <div></div><p role="alert" hidden>导出失败</p>`
 document.body.append(menu)
+const dream=menu.querySelector<HTMLInputElement>('#dream')!
+let filter:ReturnType<typeof dreamPass>|undefined
+dream.onchange=()=>{
+  filter?.dispose()
+  filter=dream.checked?dreamPass(renderer):undefined
+}
 const [preset,period,weather]=menu.querySelectorAll('select')
 const presets=menu.querySelector('div')!
 const setup=button(tools,'场景工具',options,()=>toggleStudio(menu.hidden===true))
@@ -310,6 +319,7 @@ function render(ms:number,clean:boolean){
   const stage=stages.current!
   stage.update(ms/1000,rig.camera,clean)
   lighting(ms/1000,rig.camera,period.selectedIndex,weather.selectedIndex,()=>renderer.render(stage.scene,rig.camera))
+  filter?.draw()
 }
 function draw(ms: number) {
   const stage = stages.current!
@@ -329,6 +339,11 @@ function draw(ms: number) {
 }
 load(route(),true).then(() => {
   if (params.has('check')) Object.assign(window, {sandbox: {renderer, rig, stages, load, draw, travel, saveView,
+    filmFrame(ms:number,fog:number,gm=false){
+      render(ms,!gm)
+      distance.draw()
+      if(fog>0) mist.draw(renderer,fog,ms/1000)
+    },
     reel,prepare,compose(index:number,t:number){touring=busy=true;compose(index,t)}}})
   if (!stepped) renderer.setAnimationLoop(draw)
 })
@@ -344,6 +359,7 @@ if (import.meta.hot) import.meta.hot.dispose(() => {
   canvas.removeEventListener('pointerdown',dismiss)
   canvas.removeEventListener('pointerup',restoreTouch)
   mist.dispose()
+  filter?.dispose()
   renderer.setAnimationLoop(null)
   stages.dispose()
   rig.dispose()
