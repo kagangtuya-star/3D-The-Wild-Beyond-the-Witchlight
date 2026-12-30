@@ -25,14 +25,15 @@ export function water(w:Mason,X:number,Z:number){
     uniforms:{clock:w.clock},vertexShader:`varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`uniform float clock;varying vec2 p;${cloud}
       void main(){
-        vec2 q=p*vec2(.31,.72);float t=clock*.21;
-        float f=silk(q*.67+t*.33),v=silk(q-f-t*.4);
-        vec3 c=mix(vec3(.035,.18,.29),vec3(.12,.74,.68),smoothstep(.13,.87,f*.61+v*.39));
-        c+=vec3(.58,.74,.71)*smoothstep(.94,1.,sin(52.*v+f*7.+t))*smoothstep(.38,.7,v);
-        vec2 uv=p*.37,cell=floor(uv);
-        float r=fract(sin(dot(cell,vec2(42.,17.)))*4373.+t);
+        vec2 q=p*vec2(.26,.48);float t=clock*.16;
+        float f=silk(q*.85+vec2(t*.35,-t*.22)),v=silk(q*1.85-f*1.1+vec2(-t*.32,t*.28));
+        vec3 c=mix(vec3(.04,.20,.30),vec3(.14,.64,.62),smoothstep(.15,.85,f*.62+v*.38));
+        float caustic=smoothstep(.62,.92,f*.5+v*.5);
+        c+=vec3(.34,.72,.68)*caustic*.34;
+        vec2 uv=p*.34,cell=floor(uv);
+        float r=fract(sin(dot(cell,vec2(42.,17.)))*4373.+t*.8);
         float d=length(fract(uv)-.5);
-        c+=vec3(.44,.86,.83)*(1.-r)*smoothstep(.96,1.,cos((d-.45*r)*12.))*smoothstep(.78,.91,f+.3*v);
+        c+=vec3(.48,.86,.84)*(1.-r)*smoothstep(.92,1.,cos((d-.45*r)*12.))*smoothstep(.76,.92,f+.28*v)*.45;
         gl_FragColor=vec4(c,1.);
       }`,
   }))
@@ -66,7 +67,7 @@ export function landscape(w:Mason,options:Landscape){
   }
   geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
   geo.computeVertexNormals()
-  const mat=new T.MeshLambertMaterial({vertexColors:true})
+  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,metalness:.02})
   mat.onBeforeCompile=shader=>{
     shader.vertexShader='varying vec2 groundUV;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ngroundUV=position.xz;')
     shader.fragmentShader=`varying vec2 groundUV;\n${cloud}\n`+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>

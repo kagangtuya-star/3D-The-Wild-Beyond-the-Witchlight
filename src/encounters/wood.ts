@@ -206,7 +206,11 @@ export function grove(w:Mason,id:string){
     w.entry=shot([.6,1.65,6.4],[2.71,.16,1.45])
     for(let j=0;j<17;j++){
       const x=1+j*.24,z=6-j*.62
-      for(const s of [-1,1]) w.piece('ring',[x+s*.31,w.ground(x,z)+.04,z+s*.12],[.13,.49,.19],0x573341)
+      for(const s of [-1,1]){
+        const hx=x+s*.34+(j%2?.05:-.05),hz=z+s*.13+(j%2?-.08:.08),hy=w.ground(hx,hz)
+        w.piece('disk',[hx,hy+.018,hz],[.13,.022,.16],0x53392e,[0,-.37,0])
+        w.piece('disk',[hx+.02,hy+.024,hz-.03],[.09,.02,.11],0x3b2720,[0,-.37,0])
+      }
     }
     w.path([[-1,.21,-3],[-1.4,1.3,-3],[-.74,2.6,-3]],.061,brass)
     w.beam([-1,.21,-3],[-.74,2.6,-3],.018,milk,true)

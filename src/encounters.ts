@@ -28,36 +28,50 @@ function terrain(w:Mason,id:string){
     if(ravine) return Math.abs(x+1.67)<edge(z)?-13+n:.12+n
     return Math.max(-2,Math.min(.21,shore(x,z)*.61)+n*(camp&&hypot(x,z)<5?.27:.82))
   }
-  const geo=new T.PlaneGeometry(X*2,Z*2,120,96).rotateX(-Math.PI/2).toNonIndexed()
+  const geo=new T.PlaneGeometry(X*2,Z*2,96,76).rotateX(-Math.PI/2)
   const p=geo.getAttribute('position'),rgb=[]
-  for(let i=0;i<p.count;i+=3){
+  const baseCol=new T.Color(ravine?0x665e82:forest?0x457548:0x5d8d44)
+  const lightCol=new T.Color(ravine?0x8a82a3:forest?0x6e9c46:0x89ab46)
+  const bankCol=new T.Color(0x97775b),campCol=new T.Color(0xbc884d)
+  for(let i=0;i<p.count;i++){
     const x=p.getX(i),z=p.getZ(i),d=shore(x,z)
-    const c=new T.Color(ravine?w.pick(w.colors):d<.64?0x93735b:camp&&hypot(x-1.4,z)<4?0xbb884c:
-      forest?0x487447:0x689444).multiplyScalar(.88+.18*sin(x+sin(z))+.2*w.rng())
-    for(let j=i;j<i+3;j++){
-      p.setY(j,ground(p.getX(j),p.getZ(j)))
-      rgb.push(...c.toArray())
-    }
+    p.setY(i,ground(x,z))
+    const n=T.MathUtils.clamp(.46+.24*sin(x*.48+cos(z*.42))+.18*cos(z*.57-x*.34)+.12*sin(x*1.1+z*.9),0,1)
+    const c=baseCol.clone().lerp(lightCol,n)
+    if(!ravine) c.lerp(bankCol,T.MathUtils.clamp(1-d*.95,0,1)*.82)
+    if(camp) c.lerp(campCol,T.MathUtils.clamp(1-hypot(x-1.4,z)/4.8,0,1)*.85)
+    rgb.push(c.r,c.g,c.b)
   }
   geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
   geo.computeVertexNormals()
-  const land=new T.Mesh(geo,new T.MeshLambertMaterial({vertexColors:true}))
+  const groundMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,metalness:.02})
+  groundMat.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec2 groundUV;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ngroundUV=position.xz;')
+    shader.fragmentShader=`varying vec2 groundUV;\n${cloud}\n`+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      float grit=silk(groundUV*3.6)+.32*silk(groundUV*14.);
+      diffuseColor.rgb*=.72+.38*grit+.12*smoothstep(.82,.98,grit);`)
+  }
+  const land=new T.Mesh(geo,groundMat)
   land.receiveShadow=true
   w.root.add(land)
   const bottom=ravine?-14:-3.1
-  w.profile(5,432,(i,j)=>{
-    const k=i%216,a=k<120?k*.254-X:X,b=k<120?-Z:(k-120)*.254-Z
-    const x=i<216?a:-a,z=i<216?b:-b,r=[1,1,1,.993,.969,0][j]
+  w.profile(5,344,(i,j)=>{
+    const k=i%172,a=k<96?k*(2*X/96)-X:X,b=k<96?-Z:(k-96)*(2*Z/76)-Z
+    const x=i<172?a:-a,z=i<172?b:-b,r=[1,1,1,.993,.969,0][j]
     return [x*r,[Math.max(ground(x,z),ravine?-13:0),bottom+.61,bottom+.5,bottom+.13,bottom,bottom][j],z*r]
   },(_,j)=>[ravine?0x484064:0x48303a,brass,0x184354,brass,0x352d45][j])
   if(!ravine){
     const water=new T.Mesh(new T.PlaneGeometry(X*2,Z*2).rotateX(-Math.PI/2),new T.ShaderMaterial({
       uniforms:{clock:w.clock},vertexShader:`varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
       fragmentShader:`uniform float clock;varying vec2 p;${cloud}
-        void main(){vec2 q=p*vec2(.43,.8);float f=silk(q+.09*clock);
-        float v=silk(q*1.7-f-.08*clock),line=sin(54.*v+clock);
-        vec3 c=mix(vec3(.055,.24,.31),vec3(.12,.68,.66),smoothstep(.23,.86,f));
-        gl_FragColor=vec4(c+vec3(.39,.68,.71)*smoothstep(.8,1.,line)*smoothstep(.4,.71,v),1.);}`,
+        void main(){vec2 q=p*vec2(.32,.52);float t=clock*.14;
+        float f=silk(q+vec2(t,-t*.7));
+        float v=silk(q*2.1-f*1.1+vec2(-t*.8,t*.6));
+        vec3 c=mix(vec3(.042,.20,.29),vec3(.14,.62,.62),smoothstep(.18,.84,f*.65+v*.35));
+        float caustic=smoothstep(.64,.93,f*.5+v*.5);
+        c+=vec3(.34,.68,.66)*caustic*.34;
+        c+=vec3(.65,.88,.84)*smoothstep(.82,.97,v*f+.22)*.24;
+        gl_FragColor=vec4(c,1.);}`,
     }))
     water.name='water'
     w.root.add(water)
@@ -190,17 +204,18 @@ function fireflies(w:Mason,scene:T.Scene){
       gl_FragColor=vec4(.97,.83,.29,k*pow(1.-smoothstep(.0,.5,length(q)),2.));}`,
   })))
 }
-function glimmer(scene:T.Scene,w:Mason){
-  const sun=new T.DirectionalLight(0xffecac,2.45)
+function glimmer(scene:T.Scene,w:Mason,cave=false){
+  const sun=new T.DirectionalLight(cave?0xd8c4ff:0xffecac,cave?1.55:2.45)
   sun.position.set(-17,26,16);sun.castShadow=true
   sun.shadow.mapSize.set(2048,2048)
   Object.assign(sun.shadow.camera,{left:-23,right:23,top:23,bottom:-23,near:1,far:82})
   sun.shadow.normalBias=.035
   sun.shadow.camera.updateProjectionMatrix()
-  const sky=new T.HemisphereLight(0xffefdf,0xbc93ce,1.65),rim=new T.DirectionalLight(0x71eafa,1.39)
+  const sky=new T.HemisphereLight(cave?0xa592d6:0xffefdf,cave?0x463260:0xbc93ce,cave?1.35:1.65)
+  const rim=new T.DirectionalLight(cave?0x9f7aff:0x71eafa,cave?1.2:1.39)
   rim.position.set(12,9,-16)
-  const fog=scene.fog=new T.FogExp2(0x82b8b3,.014)
-  const night={value:0}
+  const fog=scene.fog=new T.FogExp2(cave?0x261d3b:0x82b8b3,.014)
+  const night={value:cave?1:0}
   const dome=new T.Mesh(new T.SphereGeometry(255,32,16),new T.ShaderMaterial({
     uniforms:{clock:w.clock,night},side:T.BackSide,depthWrite:false,
     vertexShader:`varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -212,12 +227,14 @@ function glimmer(scene:T.Scene,w:Mason){
   scene.add(dome,sun,sky,rim)
   fireflies(w,scene)
   return (camera:T.Camera,_cut:number,density:number)=>{
-    const on=w.effect.visible||w.columns===10
+    const on=cave||w.effect.visible||w.columns===10
     night.value=Number(on)
     dome.position.copy(camera.position)
-    sun.intensity=on?.39:2.45;sky.intensity=on?.68:1.65;rim.intensity=on?.96:1.39
-    sky.color.set(on?0x849bff:0xffefdf);sun.color.set(on?0x8694e8:0xffecac)
-    fog.color.set(on?0x4c448a:0x82b8b3)
+    if(!cave){
+      sun.intensity=on?.39:2.45;sky.intensity=on?.68:1.65;rim.intensity=on?.96:1.39
+      sky.color.set(on?0x849bff:0xffefdf);sun.color.set(on?0x8694e8:0xffecac)
+      fog.color.set(on?0x4c448a:0x82b8b3)
+    }
     fog.density=density*Math.min(1,27/Math.max(camera.position.length(),1))
   }
 }
@@ -237,7 +254,7 @@ export function create(renderer:T.WebGLRenderer,id:string,site=id){
     else if(chapter===2) fen(w,id)
     else if(id==='warren'||id==='tunnels'){
       const ceiling=caverns(w,id==='tunnels')
-      const light=glimmer(scene,w)
+      const light=glimmer(scene,w,true)
       return display(renderer,id,w,scene,(camera,cut,fog)=>{
         const inside=camera.position.y<(id==='tunnels'?2.65:3.32)
         if(inside!==ceiling.visible) renderer.shadowMap.needsUpdate=true
