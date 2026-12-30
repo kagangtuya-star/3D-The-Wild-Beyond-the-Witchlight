@@ -3,12 +3,13 @@ import sys
 from pathlib import Path
 from PIL import Image
 
-if 'mobile' in sys.argv or 'community' in sys.argv:
+if len(sys.argv)>2 and sys.argv[2] in ('mobile','community','community-touch'):
     import json
     stage=sys.argv[2]
     root=Path('artifacts/screenshots')/stage
     names=sys.argv[3:] or list(json.loads((root/'report.json').read_text())['readings'])
-    w,h,cols,rows=(440,550,3,3) if stage=='mobile' else (520,293,3,4)
+    w,h,cols,rows={'mobile':(440,550,3,3),'community':(520,293,3,4),
+                   'community-touch':(300,650,5,2)}[stage]
     for j in range(0,len(names),cols*rows):
         batch=names[j:j+cols*rows]
         sheet=Image.new('RGB',(w*cols,h*((len(batch)+cols-1)//cols)),'#112331')

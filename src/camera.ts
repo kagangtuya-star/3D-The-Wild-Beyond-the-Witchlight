@@ -62,6 +62,8 @@ export class Rig {
       this.camera.position.sub(target).multiplyScalar(scale(aspect)/scale(this.perspective.aspect)).add(target)
     }
     this.perspective.aspect = aspect
+    // Widen portrait walks without moving the player backwards through walls.
+    this.perspective.fov = this.mode==='walk' ? 44 + 18*T.MathUtils.clamp((1-aspect)*2,0,1) : 44
     this.perspective.updateProjectionMatrix()
     const h = this.height / Math.min(1, aspect)
     Object.assign(this.orthographic, { left: -h * aspect, right: h * aspect, top: h, bottom: -h })

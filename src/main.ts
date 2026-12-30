@@ -96,7 +96,10 @@ document.body.append(menu)
 const [preset,period,weather]=menu.querySelectorAll('select')
 const presets=menu.querySelector('div')!
 const setup=button(tools,'场景工具',options,()=>toggleStudio(menu.hidden===true))
-const expand=button(tools,'显示工具',more,()=>expand.ariaExpanded=String(expand.ariaExpanded!=='true'))
+const expand=button(tools,'显示工具',more,()=>{
+  toggleStudio(false)
+  expand.ariaExpanded=String(expand.ariaExpanded!=='true')
+})
 expand.ariaExpanded='false'
 if(matchMedia('(pointer:coarse)').matches) preset.selectedIndex=1
 function toggleStudio(show:boolean){
@@ -129,6 +132,18 @@ const dismiss=()=>{toggleStudio(false);expand.ariaExpanded='false';if(touring) s
 function restoreTouch(e:PointerEvent){
   if(e.pointerType==='touch'&&!touring) document.body.classList.remove('clean')
 }
+function closeOtherPanels(e:PointerEvent){
+  if(!(e.target instanceof Element)||!matchMedia('(any-pointer:coarse)').matches) return
+  if(!e.target.closest('aside,#studio')){
+    toggleStudio(false)
+    expand.ariaExpanded='false'
+  }
+  if(!e.target.closest('.settings,#cottage>button')){
+    const settings=document.querySelector<HTMLElement>('#cottage .settings:not([hidden])')
+    if(settings) settings.hidden=true
+  }
+}
+document.addEventListener('pointerdown',closeOtherPanels)
 canvas.addEventListener('pointerup',restoreTouch)
 canvas.addEventListener('dblclick',dbl)
 canvas.addEventListener('pointerdown',dismiss)
@@ -322,6 +337,7 @@ if (import.meta.hot) import.meta.hot.dispose(() => {
   directory?.dispose()
   menu.remove()
   distance.dispose()
+  document.removeEventListener('pointerdown',closeOtherPanels)
   canvas.removeEventListener('dblclick',dbl)
   canvas.removeEventListener('pointerdown',dismiss)
   canvas.removeEventListener('pointerup',restoreTouch)

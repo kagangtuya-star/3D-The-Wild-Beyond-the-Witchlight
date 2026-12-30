@@ -1,3 +1,4 @@
+import { PointLight } from 'three'
 import { Mason,type XY } from '../masonry'
 import { bark,brass,cos,hypot,milk,oak,shot,sin } from '../hither/craft'
 import { crystals,landscape } from './land'
@@ -45,7 +46,12 @@ export function caverns(w:Mason,narrow:boolean){
     clear:()=>0})
   w.allows=(x,z)=>Math.abs(x)<15&&Math.abs(z)<12&&edge(x,z)<-.087
   w.home=shot([1,35,8],[0,1,0])
-  w.entry=narrow?shot([-10.32,1.65,3],[-6,1.36,3]):shot([5,1.65,7],[7,.53,3])
+  w.entry=narrow?shot([-6.56,1.65,3],[-10,1.06,3]):shot([5,1.65,7],[7,.53,3])
+  if(narrow){
+    const glow=new PointLight(0xffa44c,7,5)
+    glow.position.set(-10.28,1.24,3.52)
+    w.root.add(glow)
+  }
   const gems=[0xff4076,0x77ebbd,0xaf70ff,0x67afff,0xffc653]
   for(let i=0;i<4200;i++){
     const x=w.rng()*30-15,z=w.rng()*24-12,d=edge(x,z)

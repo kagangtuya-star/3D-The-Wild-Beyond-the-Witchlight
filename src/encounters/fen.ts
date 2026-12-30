@@ -149,6 +149,7 @@ export function fen(w:Mason,id:string){
       w.mushroom(x,.17,z,.31+w.rng()**3*2.63,w.pick([0xca1939,0x922138,0xff3226]))
     }
     w.home=shot([6,8,13],[0,1,0])
+    w.entry=shot([0,1.65,10],[0,1,-1])
   }else{
     for(let i=0;i<5;i++){
       const [x,,z]=at(0,0,i*tau/5+.5,4.3,0)

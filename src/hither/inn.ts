@@ -3,7 +3,7 @@ import { Site, bark, brass, iron, jade, milk, oak, plum, shot, wood, type Point 
 
 export function inn(w:Site){
   w.home=shot([17,11,26],[0,7.38,0])
-  w.entry=shot([0,1.65,10],[0,4.26,4])
+  w.entry=shot([0,1.65,11.35],[0,3.06,4])
   w.deckHeights=[2.4,5.6,8.8]
   for(const x of [-6,-2,2,6]) for(const s of [-1,1]){
     const dx=x*.27

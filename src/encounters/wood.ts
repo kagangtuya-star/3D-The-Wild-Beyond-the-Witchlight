@@ -179,12 +179,13 @@ export function grove(w:Mason,id:string){
       if(i%3===0) w.mushroom(x,.3,z+1.24,1.18,0xe9862d)
     }
     w.home=shot([7,16,19],[0,0,-1])
+    w.entry=shot([-6,1.65,1.9],[1,.91,-2])
   }else if(id==='village') village(w)
   else if(id==='theatre') stage(w)
   else if(dark){
     web(w,-9,-6,2.54,false)
     w.home=shot([2,15,12],[-7,0,-4])
-    w.entry=shot([-9,1.65,-2],[-9,.18,-6])
+    w.entry=shot([-9,1.65,-3.21],[-9,-1.94,-6])
     for(let j=0;j<12;j++){
       const a=tau*j/12
       w.path([at(-9,-6,a,2.42,.35),at(-9,-6,a,2.09,-.44),at(-9,-6,a+.4,1.84,-2.97)],.14,bark,.8)
@@ -202,6 +203,7 @@ export function grove(w:Mason,id:string){
     w.entry=shot([0,1.65,4],[0,0,0])
   }else if(id==='centaur'){
     w.home=shot([1,14,17],[4,.4,-4])
+    w.entry=shot([.6,1.65,6.4],[2.71,.16,1.45])
     for(let j=0;j<17;j++){
       const x=1+j*.24,z=6-j*.62
       for(const s of [-1,1]) w.piece('ring',[x+s*.31,w.ground(x,z)+.04,z+s*.12],[.13,.49,.19],0x573341)
@@ -229,6 +231,7 @@ export function grove(w:Mason,id:string){
     w.entry=shot([-2,1.65,7.5],[0,1.69,-2])
   }
   else if(id==='butter'){
+    w.entry=shot([.4,1.65,7],[.44,1.04,0])
     cauldron(w,1.4,0,.87,0x51d4c5)
     w.mushroom(-.84,.26,-.53,1.86,0xeb9133)
     w.piece('stone',[-.64,.48,.78],[.91,.53,.82],0x836177)

@@ -79,6 +79,7 @@ export function grandfather(w:Grove){
 
 export function littleOak(w:Grove){
   w.home=shot([11,9.3,18],[0,6.28,0])
+  w.entry=shot([2.1,1.65,17],[0,4.2,1])
   w.cuts=[shot([0,17,6],[0,6.2,0])]
   w.deckHeights=[6.1]
   w.focus=[[0,6.1,0]]
@@ -127,6 +128,7 @@ export function littleOak(w:Grove){
 
 export function cave(w:Grove){
   w.home=shot([1.3,2.8,11],[0,1.72,1])
+  w.entry=shot([.45,1.65,7],[0,1.22,0])
   w.cuts=[shot([1,12,6],[0,.55,-1])]
   w.focus=[[0,0,-1]]
   w.deckHeights=[0]
@@ -144,7 +146,9 @@ export function cave(w:Grove){
   for(let i=0;i<61;i++){
     const a=i*2.4,r=Math.sqrt(i)*.94,y=3.5-2.9*(r/8)**2
     if(cos(a)>.71&&r>4.2) continue
-    w.piece('stone',at(0,-1,a,r,y),[2.1,1.96,2.13],w.pick(leaf))
+    // Keep the passage from the stone arch to the wheel clear at eye level.
+    const passage=r<3.3||(r<4.9&&cos(a)>.25)
+    w.piece('stone',at(0,-1,a,r,passage?3.84:y),[2.1,passage?1.18:1.96,2.13],w.pick(leaf))
   }
   for(let i=-6;i<=6;i++) w.piece('stone',[2.8*sin(i*.24),.51+2.89*cos(i*.24),3.14],[1,.92,1.36],w.pick([0x715357,0x584854,0xa47b62]))
   w.group=w.root

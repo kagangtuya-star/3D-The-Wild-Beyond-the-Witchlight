@@ -246,7 +246,7 @@ export function ridge(w:Mason,id:string){
       }
     }
     w.home=shadow?shot([6,8,13],[0,1,2]):shot([7,13,22],[0,4,-2])
-    w.entry=shadow?shot([1,1.65,7],[0,.32,3]):shot([2,1.65,10],[0,5,-3])
+    w.entry=shadow?shot([-1.5,1.65,8],[-1.5,.14,2.7]):shot([1,1.65,11],[4,5,-2])
   }else if(id==='guides'){
     peak(w,0,-1,-.17,3.28,2.21,.76,0)
     w.platform(0,-1,2.38,2.05)

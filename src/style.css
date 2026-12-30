@@ -106,7 +106,7 @@ button,summary { touch-action:manipulation; user-select:none }
     --dock:calc(var(--b) + 62px);
   }
   #touch:is([data-mode=walk],[data-mode=fly]) { display:block }
-  body:is(.clean,.travelling) #touch, body:has(.directory:not([hidden]),.settings:not([hidden]),#studio:not([hidden])) #touch { display:none }
+  body:is(.clean,.travelling) #touch, body:has(.directory:not([hidden]),.settings:not([hidden]),[title="显示工具"][aria-expanded=true]) #touch { display:none }
   #stick,#lift { position:fixed;bottom:calc(var(--dock) + 68px);touch-action:none;user-select:none }
   #stick { width:96px;aspect-ratio:1;left:var(--l);border:1px solid #fee2a682;border-radius:50%;display:grid;place-items:center;background:#10282c73 }
   #stick i { width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#10282ce6;color:#ffdf9b;border:1px solid #fee2a682 }
@@ -141,6 +141,9 @@ button,summary { touch-action:manipulation; user-select:none }
   #district { background:#10282c }
   #cottage .settings { right:var(--r);bottom:calc(var(--dock) + 60px);max-height:calc(100dvh - var(--dock) - var(--t) - 64px);z-index:4 }
 }
+@media(any-pointer:coarse) and (max-width:559px) {
+  body:has(#studio:not([hidden]),.settings:not([hidden])) :is(header,.cuts,#carnival) { visibility:hidden }
+}
 @media(any-pointer:coarse) and (min-width:560px) {
   :root { --dock:var(--b) }
   nav { left:56% }
@@ -148,7 +151,8 @@ button,summary { touch-action:manipulation; user-select:none }
   #cottage .cuts,#carnival { top:var(--t);left:auto;right:calc(var(--r) + 64px);max-width:calc(100vw - var(--l) - var(--r) - 307px);justify-content:end }
   header { max-width:234px }
   aside { flex-direction:row-reverse;overflow:visible }
-  body:has([title="显示工具"][aria-expanded=true]) :is(.cuts,#carnival) { visibility:hidden }
+  #studio { top:calc(var(--t) + 62px);right:var(--r);max-height:calc(100dvh - var(--t) - var(--dock) - 124px) }
+  body:has([title="显示工具"][aria-expanded=true],.settings:not([hidden])) :is(.cuts,#carnival) { visibility:hidden }
 }
 @media(any-pointer:coarse) and (min-width:560px) and (max-width:619px) {
   nav { left:59% }

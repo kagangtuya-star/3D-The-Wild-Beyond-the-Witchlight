@@ -2,7 +2,7 @@ import { Site, at, bark, brass, iron, jade, milk, shot, tau } from './craft'
 
 export function battlefield(w:Site){
   w.home=shot([3,3.45,7],[0,.91,0])
-  w.entry=shot([0,1.65,5.74],[0,1.43,0])
+  w.entry=shot([0,1.65,10.8],[0,1.12,0])
   w.profile(20,60,(i,j)=>{
     const a=i*tau/60,r=(20-j)*.73*(1+.11*Math.sin(a*5))
     return at(0,0,a,r,-.072+.14*Math.sin(r*2.13)*Math.cos(a*6.2)-.48*(r/15)**6)

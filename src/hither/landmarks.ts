@@ -55,7 +55,7 @@ export function queensWay(w:Site){
 
 export function tower(w:Site){
   w.home=shot([18,13,-26],[1.6,8.28,0])
-  w.entry=shot([-3,1.65,11],[.74,5,0])
+  w.entry=shot([2,1.65,18],[2,7.8,0])
   w.island(0,0,13.5,13,1.12)
   const stone=[0x918085,0xc19981,0x877984,0xad988a,0x8a8283]
   for(let j=0;j<36;j++){
@@ -156,7 +156,7 @@ export function tollway(w:Site){
 
 export function telemy(w:Site){
   w.home=shot([2.6,10.8,20],[0,6.4,2])
-  w.entry=shot([0,1.65,12],[0,7,3])
+  w.entry=shot([.9,1.65,11],[0,1.1,4])
   w.island(0,0,22,21,4.5)
   for(let j=0;j<15;j++){
     const a=.93+j*.312,r=12+5*w.rng()
@@ -172,10 +172,26 @@ export function telemy(w:Site){
       w.piece('stone',[sin(a)*(r+.51),y+.77,z+cos(a)*(d+.56)],[.91,1.47,.84],w.pick([0x746358,0x8b786a,0x746668]))
     }
     w.group=w.roof
-    w.piece('round',[0,y+2.94,z],[r+2.8,1.13,d+1.33],0x7a9a4d)
+    const front=z===-1
+    w.piece('round',[0,y+(front?3.84:2.94),z],[r+2.8,1.13,d+(front ? .95 : 1.33)],0x7a9a4d)
+    if(front){
+      // The stone arch rises above the six-foot ceiling inside the hill.
+      const ceiling=y+.11+1.8288
+      w.piece('disk',[0,ceiling+.55,z],[r+.24,1.1,d+.14],0x624334)
+      for(let j=-5;j<=5;j++){
+        const a=j*.206,x=1.29*sin(a),h=y+2.3+1.29*cos(a)
+        w.piece('round',[x,h,4.614],[.047,.047,.034],brass)
+        if(j%2===0) continue
+        const drop=h-.37-.12*cos(a*5)
+        w.beam([x,h,4.61],[x,drop,4.61],.014,brass,true)
+        w.piece('ring',[x,drop-.084,4.61],[.093,1,.093],brass,[PI/2,0,0])
+        w.box([x,drop-.31,4.61],[.041,.29,.047],brass)
+        w.box([x+.04,drop-.41,4.61],[.12,.056,.046],brass)
+      }
+    }
     for(let i=0;i<50;i++){
       const a=i*2.4
-      if(z===-1&&cos(a)>.84) continue
+      if(front&&cos(a)>.84) continue
       w.piece('stone',[sin(a)*(r+1.65),y+1.46,z+cos(a)*(d+.97)],[1.88,2.37,1.31],w.pick([moss,jade,0x869f59,0x6d965e]))
     }
     w.group=w.root

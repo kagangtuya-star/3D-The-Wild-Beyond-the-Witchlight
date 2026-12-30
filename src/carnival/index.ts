@@ -6,7 +6,7 @@ import { Workshop } from '../cottage/workshop'
 import { bigTop, Fabric, halos } from './fabric'
 import { bridge, park } from './park'
 import { rides } from './rides'
-import { venues } from './venues'
+import { finishVenues, venues } from './venues'
 import type { Rig } from '../camera'
 
 const home:Shot={eye:[20,273,271],target:[-5,0,17]}
@@ -14,19 +14,33 @@ const shots:Record<string,Shot>={
   ticket:{eye:[51,10,19],target:[37,5.1,1]},
   'big-top':{eye:[-15,16,13],target:[-48,11,-31]},
   teapot:{eye:[-7,4.7,49],target:[-10,3,38]},
-  calliope:{eye:[-2,4.4,5],target:[3,4.35,-5]},
-  carousel:{eye:[58,7,-55],target:[47,6.6,-79]},
+  calliope:{eye:[-2,6.4,6],target:[3,4.35,-5]},
+  carousel:{eye:[57,13,-55],target:[47,6.6,-79]},
   dragonfly:{eye:[85,12,-64],target:[103,3,-88]},
   orchard:{eye:[42,17,-102],target:[52,1,-124]},
-  swans:{eye:[3,3.4,-115],target:[.6,1,-121.65]},
+  swans:{eye:[4,3.4,-113],target:[1.2,1,-121.65]},
   illusions:{eye:[-77,12,53],target:[-91,6,24]},
-  'lost-property':{eye:[29,3.2,-3],target:[24,2,-12]},
+  'lost-property':{eye:[26,5.2,-2],target:[24,2,-12]},
   'mystery-mine':{eye:[14,16,145],target:[-6,3,120]},
   pixies:{eye:[-30,9,82],target:[-39,5,62]},
   silversong:{eye:[-12,7,-86],target:[-21,3,-104]},
-  stalls:{eye:[28,4,-18],target:[36,2.6,-32]},
+  stalls:{eye:[35,7,-18],target:[36,2.6,-32]},
   snails:{eye:[-56,6.3,89],target:[-72,2,77]},
   staff:{eye:[-68,30,-35],target:[-76,0,-56]},
+}
+
+// The overview may be outside the river or behind scenery at eye level.
+const entries:Record<string,Shot>={
+  ticket:{eye:[37,1.65,19],target:[37,4,0]},
+  teapot:{eye:[-6,1.65,55],target:[-11,2.65,38]},
+  calliope:{eye:[-4,1.65,10],target:[3,4,-4]},
+  swans:{eye:[7,1.65,-109],target:[1.4,1,-121.65]},
+  illusions:{eye:[-91,1.65,55],target:[-91,4,36]},
+  'lost-property':{eye:[29,1.65,1],target:[24,2,-12]},
+  'mystery-mine':{eye:[-23,1.65,137],target:[-23,4.6,120]},
+  silversong:{eye:[-20,1.65,-80],target:[-21,3,-103]},
+  snails:{eye:[-64,1.65,94],target:[-69,1.6,77]},
+  staff:{eye:[-76,1.65,-50],target:[-76,1.28,-56]},
 }
 
 function twilight(w:Workshop,night:{value:number}){
@@ -77,6 +91,7 @@ export function create(renderer:T.WebGLRenderer):Stage{
   bigTop(w,tent,stars)
   venues(w,f,hall)
   const move=rides(w,f)
+  const fire=finishVenues(w)
   f.sew(root)
   w.flush()
   halos(root,night)
@@ -111,18 +126,19 @@ export function create(renderer:T.WebGLRenderer):Stage{
     hemi.color.setHex(night.value?0xa69bef:0xfce4ff)
     haze.color.setHex(night.value?0x5b5095:0xc18bb7)
   }
-  let rig:Rig|undefined,focus=home
+  let rig:Rig|undefined,site=''
   return {
     scene,grid:lines,title:'巫光嘉年华',subtitle:'Witchlight Carnival',home,range:1200,
-    focus(id){return focus=shots[id]??home},
+    focus(id){site=id;return shots[id]??home},
     mount(r){
       document.body.append(panel)
       rig=r
       r.surface={
-        start:()=>focus===home?{eye:[23,1.65,5],target:[-46,9,-25]}:
-          focus===shots.ticket?{eye:[45,1.65,15],target:focus.target}:
-          focus===shots['mystery-mine']?{eye:[-10,1.65,136],target:[2,3,119]}:{
-          eye:[focus.eye[0],1.65,focus.eye[2]],target:focus.target},
+        start(){
+          const shot=shots[site]
+          if(!shot) return {eye:[23,1.65,5],target:[-46,9,-25]}
+          return entries[site]??{eye:[shot.eye[0],1.65,shot.eye[2]],target:shot.target}
+        },
         allows:(x,z)=>bridge(x,z)>.5?Math.abs(z-5)<2:contains(x,z),
         elevation:bridge,
       }
@@ -131,6 +147,7 @@ export function create(renderer:T.WebGLRenderer):Stage{
       sky.position.copy(camera.position)
       w.clock.value=t
       move(t)
+      fire(t)
       for(const s of stars) s.rotation.y=t*.61
       const {x,y,z}=camera.position
       haze.density=.0033*Math.min(1,85/Math.max(1,y))

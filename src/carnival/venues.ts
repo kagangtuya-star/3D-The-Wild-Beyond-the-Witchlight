@@ -54,8 +54,7 @@ function staff(w:Workshop){
     if(i%3===0) w.piece('round',polar(x,z,a,16,3.4),[.27,.27,.31],rose)
   }
   w.beam([x-1,2.44,z+15.2],[x+1,2.44,z+15.2],.14,bark,true)
-  for(let i=0;i<7;i++) w.piece('stone',polar(x,z,i*2.4,1,.32),[.5,.46,.43],bark)
-  for(let j=0;j<5;j++) w.piece('leaf',polar(x,z,j*1.3,.25,.8),[.24,.84,.28],gold,[.32,j,0],'light')
+  for(let i=0;i<12;i++) w.piece('stone',polar(x,z,i*tau/12,.98,.19),[.36,.24,.31],i%2?0x756065:0x544054,[.16,i,.14])
 }
 
 function booths(w:Workshop,f:Fabric){
@@ -116,7 +115,7 @@ function illusion(w:Workshop,f:Fabric,roof:T.Group){
       const t=(j+u)/12
       return [x+17*(t-.5),6+4*v*Math.sin(t*Math.PI),z+15*side]
     })
-  for(const k of [-1,0,1]) canopy(w,cover,x,z+k*9.6,5.61,8.4,k?7:10,[grape,milk,blue,milk],16,1,1.53)
+  for(const k of [-1,0,1]) canopy(w,cover,x,z+k*9.1,5.61,8.4,k?7:10,[grape,milk,blue,milk],16,1,1.53)
   cover.sew(roof)
   w.group=w.root
   canopy(w,f,x-4,z+18,2.57,3.85,3.63,[rose,milk],16,1,1.26)
@@ -126,6 +125,61 @@ function illusion(w:Workshop,f:Fabric,roof:T.Group){
   w.piece('stone',[x-4,1.3,z+18],[.66,1.14,.55],rose)
   w.piece('round',[x-4,2.56,z+18],[.54,.54,.48],milk)
   for(const s of [-1,1]) w.beam([x-4+s,0,z+19],[x-4+s,4,z+19],.079,brass,true)
+}
+
+// Keep the decorative pass after the seeded layout so it cannot move the trees.
+export function finishVenues(w:Workshop){
+  for(let j=-7;j<=7;j++){
+    const x=3+j*.312,z=-4+j*.113,top=8.16-Math.abs(j)*.352
+    for(const y of [1.57,top-.48,top-.67]) w.piece('disk',[x,y,z],[.151,.085,.151],y<2?grape:gold)
+    w.piece('leaf',[x-.045,top-.94,z+.13],[.083,.187,.05],j%2?grape:jade,[0,-.35,0])
+    bulb(w,[x-.1,1.39,z+.27],.068)
+  }
+  for(const y of [1,1.82,2.21]) w.box([3,y,-4.18],[4.91,.115,.24],y===1?bark:grape,-.35)
+  for(const s of [-1,1]){
+    const x=3+s*2.42,z=-4+s*.88
+    w.beam([x,.99,z],[x,2.39,z],.103,bark,true)
+    w.piece('ring',[x,2.67,z],[.37,.8,.37],brass,[1.57,-.35,0])
+    star(w,x,2.67,z+.04,.27)
+  }
+  for(const side of [-1,1]){
+    const at=(u:number,y:number,d:number)=>polar(24+u*cos(.22),-12-u*sin(.22),.22,d*side,y)
+    for(const s of [-1,1]){
+      w.box(at(s*1.56,2.14,1.4),[1,.058,.065],bark,.22)
+      w.piece('ring',at(s*1.94,.66,1.39),[.49,.57,.49],rose,[1.57,.22,0])
+      w.piece('round',at(s*1.94,.66,1.43),[.158,.158,.125],brass)
+      for(let k=0;k<5;k++){
+        const p=at(s*1.56+.45*cos(k*.78),2.7+.26*sin(k*.78),1.38)
+        w.piece('leaf',p,[.094,.134,.078],gold,[0,.22,k*.78])
+      }
+    }
+    w.piece('ring',at(0,2.18,1.45),[.32,.75,.32],brass,[1.57,.22,0])
+    w.piece('leaf',at(0,2.18,1.46),[.16,.25,.06],milk,[0,.22,0],'light')
+    for(let i=0;i<3;i++) w.box(at(0,.83-i*.27,1.57+i*.29),[1.18,.13,.35],bark,.22)
+  }
+  const x=-76,z=-56
+  for(let j=0;j<7;j++){
+    const a=j*tau/7
+    w.beam(polar(x,z,a,.81,.28),polar(x,z,a+.48,.13,.76),.14,bark,true)
+    w.beam(polar(x,z,a,.82,.28),polar(x,z,a,.84,.27),.117,brass,true)
+  }
+  const glow=new T.PointLight(0xff7835,22,9,1.5)
+  glow.position.set(x,1.23,z)
+  w.root.add(glow)
+  const flames=w.layer()
+  flames.position.set(x,.44,z)
+  for(let i=0;i<26;i++){
+    const r=.48*Math.sqrt(i/26),a=i*2.4
+    w.piece('leaf',polar(0,0,a,r,.41-r*.46),[.18,1.12-r*1.35,.15],
+      i%3?0xf74a17:0xffaa32,[.19,a,.26*sin(i)],'light')
+    w.piece('leaf',polar(0,0,a,r,1.1+w.rng()*1.46),[.018,.046,.019],gold,undefined,'light')
+  }
+  w.group=w.root
+  return (t:number)=>{
+    flames.scale.y=.92+.12*sin(8*t)+.09*cos(17*t)
+    flames.rotation.y=t*.46
+    glow.intensity=24*flames.scale.y
+  }
 }
 
 function race(w:Workshop){
